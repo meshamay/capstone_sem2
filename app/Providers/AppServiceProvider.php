@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate; // <-- IMPORT THIS
+use App\Models\User; // <-- IMPORT THIS
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,8 +13,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        // Remove this line — no longer needed in Laravel 12
-        // app()->loadDefaultMigrations();
+        //
     }
 
     /**
@@ -20,6 +21,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // 1. Define a Gate for "Restricted Admin Content"
+        // Returns TRUE if user is Admin or Super Admin.
+        // Returns FALSE if user is Staff or Resident.
+        Gate::define('view-restricted-content', function (User $user) {
+            return in_array($user->user_type, ['admin', 'super admin']);
+        });
+
+        // 2. Optional: Define a Gate specifically for Super Admin features (like deleting admins)
+        Gate::define('is-superadmin', function (User $user) {
+            return $user->user_type === 'super admin';
+        });
     }
 }

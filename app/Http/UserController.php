@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;   // <--- FIX 1: Added Log
+use Illuminate\Support\Facades\Auth;  // <--- FIX 2: Added Auth
 
 class UserController extends \Illuminate\Routing\Controller
 {
@@ -14,8 +16,17 @@ class UserController extends \Illuminate\Routing\Controller
         $this->middleware(['auth']);
 
         $this->middleware(function ($request, $next) {
-            $user = auth()->user();
+            // FIX 3: Changed auth()->user() to Auth::user() for better stability
+            $user = Auth::user();
 
+            // Safety check: if for some reason user is null (logged out), let auth middleware handle it
+            if (!$user) {
+                return $next($request);
+            }
+
+            // Check if user is authorized
+            // Note: Ensure your database column is 'user_type'.
+            // If you used 'role' in the previous step, change this to $user->role
             if (!in_array($user->user_type, ['admin', 'super admin'])) {
                 abort(403, 'Unauthorized action.');
             }
@@ -30,17 +41,16 @@ class UserController extends \Illuminate\Routing\Controller
         return view('users.index', compact('users'));
     }
 
-    
     public function create()
     {
         return view('users.create');
     }
 
-
     public function store(Request $request)
     {
-        \Log::info('Store Request Data:', $request->all());
-        \Log::info('Store Request Files:', $request->files->all());
+        // Now this works because we imported Log at the top
+        Log::info('Store Request Data:', $request->all());
+        Log::info('Store Request Files:', $request->allFiles()); // Changed files->all() to allFiles() for Laravel best practice
 
         $validated = $request->validate([
             'last_name' => 'required|string|max:255',
@@ -91,23 +101,21 @@ class UserController extends \Illuminate\Routing\Controller
         return redirect()->route('users.index')->with('success', 'User created successfully!');
     }
 
-    
     public function show(User $user)
     {
         return view('users.show', compact('user'));
     }
 
-    
     public function edit(User $user)
     {
         return view('users.edit', compact('user'));
     }
 
-    
     public function update(Request $request, User $user)
     {
-        \Log::info('Update Request Data:', $request->all());
-        \Log::info('Update Request Files:', $request->files->all());
+        // Now this works because we imported Log
+        Log::info('Update Request Data:', $request->all());
+        Log::info('Update Request Files:', $request->allFiles());
 
         $validated = $request->validate([
             'last_name' => 'required|string|max:255',
@@ -165,7 +173,6 @@ class UserController extends \Illuminate\Routing\Controller
         return redirect()->route('users.index')->with('success', 'User updated successfully!');
     }
 
-    
     public function destroy(User $user)
     {
         Storage::disk('public')->delete([$user->profile_photo, $user->id_front_photo, $user->id_back_photo]);
@@ -175,7 +182,6 @@ class UserController extends \Illuminate\Routing\Controller
         return redirect()->route('users.index')->with('success', 'User deleted successfully!');
     }
 
-    
     public function restore($id)
     {
         $user = User::withTrashed()->findOrFail($id);
@@ -184,7 +190,8 @@ class UserController extends \Illuminate\Routing\Controller
         return redirect()->route('users.index')->with('success', 'User restored successfully!');
     }
 
-    
+    // --- Status Functions ---
+
     public function approve($id)
     {
         return $this->setStatus($id, 'approved', 'User registration approved.');
@@ -205,7 +212,6 @@ class UserController extends \Illuminate\Routing\Controller
         return $this->setStatus($id, 'archived', 'User archived.');
     }
 
-    
     private function setStatus($id, $status, $message)
     {
         $user = User::findOrFail($id);

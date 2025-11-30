@@ -16,13 +16,11 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Check if the user is authenticated and if their user_type is 'admin' or 'super_admin'
-        if (Auth::check() && in_array(Auth::user()->user_type, ['admin', 'super admin'])) {
-            // If they are an admin, allow them to proceed to the requested page
+        // Update the array to include 'staff'
+        if (Auth::check() && in_array(Auth::user()->user_type, ['staff', 'admin', 'super admin'])) {
             return $next($request);
         }
 
-        // If they are not an admin, redirect them to the user homepage
-        return redirect()->route('home')->with('error', 'You do not have permission to access this page.');
+        return redirect()->route('home')->with('error', 'Unauthorized access.');
     }
 }
