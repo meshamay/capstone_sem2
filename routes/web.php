@@ -65,7 +65,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user-document-request', function () {
         return view('user-document-request');
     });
-    Route::post('/user/document-request', [DocumentRequestController::class, 'store'])->name('user.document.store');
+    //Route::post('/user/document-request', [DocumentRequestController::class, 'store'])->name('user.document.store');
 });
 
 // ---------------------- ADMIN ROUTES ----------------------
