@@ -26,7 +26,7 @@
 <body class="bg-gray-100 overflow-hidden" style="font-family: 'Poppins', sans-serif;">
 
 <!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-[80px] font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
+<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
 
 
 
@@ -266,8 +266,8 @@
   <!-- =============================== -->
 
  <!-- MODAL 1: Barangay Certificate -->
-<div id="modalCertificate" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border-1 border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+<div id="modalCertificate" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 
     <!-- Header -->
     <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
@@ -330,8 +330,8 @@
 
 
   <!-- MODAL 2: Barangay Clearance -->
-  <div id="modalClearance" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border-1 border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+  <div id="modalClearance" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 
      <!-- Header -->
     <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
@@ -391,8 +391,8 @@
   </div>
 </div>
 <!-- MODAL 3: Indigency -->
- <div id="modalIndigency" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border-1 border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+ <div id="modalIndigency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 
    <!-- Header -->
     <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
@@ -460,8 +460,8 @@
 
 
   <!-- MODAL 4: Barangay Residency -->
-  <div id="modalResidency" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border-1 border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+  <div id="modalResidency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 
      <!-- Header -->
     <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
@@ -522,7 +522,7 @@
 </div>
 
 <!-- SUCCESS MODAL -->
-<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none flex items-center justify-center z-50">
+<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none items-center justify-center z-50">
 
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 

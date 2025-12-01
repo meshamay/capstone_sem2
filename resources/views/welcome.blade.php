@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Complaint Dashboard</title>
+  <title>Document Request Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="//unpkg.com/alpinejs" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,11 +19,13 @@
       }
     }
     </script>
+
+
 </head>
 
 <body class="bg-gray-100 overflow-hidden" style="font-family: 'Poppins', sans-serif;">
 
-  <!-- TOP NAVBAR -->
+<!-- TOP NAVBAR -->
 <nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
 
 
@@ -168,7 +170,8 @@
     </nav>
 
   <!-- PAGE CONTENT -->
-    <div id="pageContent" class="max-w-6xl mx-auto p-8 mt-1 transition-all duration-300 pt-32">
+
+<div id="pageContent" class="max-w-6xl mx-auto p-8 mt-[90px] transition-all duration-300">
 
 <!-- Status Cards -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
@@ -191,162 +194,334 @@
 </div>
 
 
+
     <!-- Dropdown and Table -->
     <div class="flex justify-between items-center mb-5 relative">
-      <h3 class="text-lg font-bold text-gray-800">List of Complaints</h3>
-      <button id="addButton" class="bg-[#A2C4D9] text-black px-4 py-1 text-sm rounded-md font-semibold hover:bg-[#cbd4e0]" onclick="openModal('modalGeneralComplaint')">
-        File a Complaint +
-      </button>
+      <h3 class="text-lg font-bold text-gray-800">List of Document Request</h3>
+
+      <div class="relative inline-block text-left">
+        <button id="dropdownButton" class="bg-[#A2C4D9] text-black px-4 py-2 text-sm rounded-md font-semibold hover:bg-[#cbd4e0] focus:outline-none">
+          Document Request⏷
+        </button>
+
+        <div id="dropdownMenu" class="hidden absolute mt-2 w-full bg-white border border-gray-300 rounded-md shadow-lg z-50">
+          <ul class="text-gray-700 text-sm">
+            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalCertificate')">Barangay Certificate</li>
+            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalClearance')">Barangay Clearance</li>
+            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalIndigency')">Barangay Indigency</li>
+            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalResidency')">Barangay Residency</li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <!-- Table -->
-  <div class="bg-white shadow-md rounded-lg overflow-hidden">
-  <table class="table table-zebra w-full text-md">
+  <!-- Table -->
+  <div class="bg-white shadow-lg rounded-xl overflow-hidden">
+  <table class="table table-zebra w-full text-md border-collapse">
     <thead style="background-color: #134573; color: white;">
       <tr class="text-sm whitespace-nowrap">
             <th class="px-4 py-2 border-b border-gray-200">TRANSACTION ID</th>
             <th class="px-4 py-2 border-b border-gray-200">LAST NAME</th>
             <th class="px-4 py-2 border-b border-gray-200">FIRST NAME</th>
-            <th class="px-4 py-2 border-b border-gray-200">COMPLAINT TYPE</th>
-            <th class="px-4 py-2 border-b border-gray-200">DATE FILED</th>
-            <th class="px-4 py-2 border-b border-gray-200">DATE RESOLVE</th>
+            <th class="px-4 py-2 border-b border-gray-200">DOCUMENT TYPE</th>
+            <th class="px-4 py-2 border-b border-gray-200">PURPOSE</th>
+            <th class="px-4 py-2 border-b border-gray-200">DATE REQUESTED</th>
             <th class="px-4 py-2 border-b border-gray-200">STATUS</th>
           </tr>
         </thead>
         <tbody>
-           <tr class="text-sm font-thin">
-            <td class="px-4 py-2 border-b border-gray-200">CMP-CMI-T9634</td>
+          <tr class="text-sm font-thin text-center">
+            <td class="px-4 py-2 border-b border-gray-200">DOC-RC-I7391</td>
             <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
             <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-            <td class="px-4 py-2 border-b border-gray-200">Community Issue</td>
+            <td class="px-4 py-2 border-b border-gray-200">Resident Certificate</td>
+            <td class="px-4 py-2 border-b border-gray-200">Employment</td>
             <td class="px-4 py-2 border-b border-gray-200">10/20/2025</td>
-            <td class="px-4 py-2 border-b border-gray-200">--/--/----</td>
             <td class="px-4 py-2 border-b border-gray-200 text-yellow-600 font-medium">Pending</td>
           </tr>
-           <tr class="text-sm font-thin">
-            <td class="px-4 py-2 border-b border-gray-200">CMP-NGD-Y7629</td>
+          <tr class="text-sm font-thin text-center">
+            <td class="px-4 py-2 border-b border-gray-200">DOC-BC-X2057</td>
             <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
             <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-            <td class="px-4 py-2 border-b border-gray-200">Physical Violence</td>
+            <td class="px-4 py-2 border-b border-gray-200">Barangay Certificate</td>
+            <td class="px-4 py-2 border-b border-gray-200">Good Moral Character</td>
             <td class="px-4 py-2 border-b border-gray-200">09/15/2025</td>
-            <td class="px-4 py-2 border-b border-gray-200">09/25/2025</td>
             <td class="px-4 py-2 border-b border-gray-200 text-green-600 font-medium">Completed</td>
           </tr>
-        </tbody>
       </table>
     </div>
 
-    <div class="flex justify-end mt-40">
-  <button onclick="window.location.href='/user/homepage'"
-        class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
-  BACK
-</button>
-
+    <!-- Back Button -->
+    <div id="backButton" class="flex justify-end mt-40">
+      <a href="http://127.0.0.1:8000/user/homepage">
+      <button class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
+        BACK
+      </button>
+      </a>
     </div>
   </div>
 
+  <!-- =============================== -->
+  <!-- MODALS -->
+  <!-- =============================== -->
 
-  <!-- MODAL: General Complaint -->
-  <div id="modalGeneralComplaint" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/40 backdrop-blur-sm">
-    <div class="bg-[#f5f0e8] w-[520px] rounded-3xl border border-black overflow-hidden flex flex-col pointer-events-auto">
+ <!-- MODAL 1: Barangay Certificate -->
+<div id="modalCertificate" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 
-      <!-- Header -->
-      <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
-        <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
-      </div>
+    <!-- Header -->
+    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
+      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
+    </div>
 
-      <!-- BODY -->
-      <div class="px-8 py-6 flex-1 overflow-y-auto">
-        <h2 class="text-center text-lg font-bold text-gray-800 mb-6 tracking-wide">
-          GENERAL COMPLAINT FORM
+    <!-- Body -->
+    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
+
+
+      <div>
+        <h2 class="text-center text-medium font-bold mb-10 text-gray-900">
+          APPLICATION FORM FOR BARANGAY CERTIFICATE
         </h2>
 
-        <form class="space-y-4">
-
-          <!-- Incident Date -->
+        <form class="space-y-8">
           <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Incident Date:</label>
-            <input type="date" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
           </div>
 
-          <!-- Incident Time -->
           <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Incident Time:</label>
-            <input type="time" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
           </div>
 
-          <!-- Defendant Name -->
           <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Defendant's Name:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
-          </div>
-
-          <!-- Defendant Address -->
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Defendant's Address:</label>
-            <input type="text" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
-          </div>
-
-          <!-- Level of Urgency -->
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Level of Urgency:</label>
-            <select id="levelOfUrgency" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
+            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
               onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
               <option value="" disabled selected hidden>Select</option>
-              <option value="normal">Low(Non-urgent)</option>
-              <option value="moderate">Medium(Normal)</option>
-              <option value="priority">High(Urgent)</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
             </select>
           </div>
 
-          <!-- Types of Complaints -->
           <div class="flex items-center justify-between">
-            <label for="description" class="text-sm font-medium text-gray-800 w-[45%]">Types of Complaints:</label>
-            <select id="description" name="description" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
-              onchange="toggleSpecifyField(); this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
-              <option value="" disabled selected hidden>Types of Complaints</option>
-              <option value="Community Issues">Community Issues (e.g., noise, garbage, vandalism etc.)</option>
-              <option value="Minor Fights">Physical Harrasments (e.g., Unwanted touching, punching, hitting etc.)</option>
-              <option value="Neighbor Disputes">Neighbor Disputes (e.g., arguments, boundary issues, property damage etc.)</option>
-              <option value="Money Problems">Money Problems (e.g., unpaid debts, rent issues, loan disputes etc.)</option>
-              <option value="Minor Fights">Misbehavior  (e.g., insults, verbal arguing or shouting, bullying etc.)</option>
-              <option value="Others">Others (please specify)</option>
-            </select>
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
           </div>
-
-          <!-- Hidden Others -->
-          <div id="specifyField" class="hidden mt-1.5 ml-[45%] w-[55%]">
-            <input type="text" id="specifyInput" name="specifyInput" class="border-b border-gray-400 focus:border-black w-full outline-none transition-all duration-300" placeholder="Please specify..." onfocus="removePlaceholder()" onblur="restorePlaceholder()">
-          </div>
-
-          <!-- Complaint Statement -->
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Complaint Statement:</label>
-            <textarea placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm resize-none focus:ring-blue-500 focus:outline-none h-22 bg-white"></textarea>
-          </div>
-
-          <div class="flex items-start mt-2">
-            <input type="checkbox" class="mt-0.8 mr-2 border-gray-400 rounded">
+        <br>
+          <div class="flex items-start mb-6">
+            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
             <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
           </div>
-
         </form>
       </div>
 
- <!-- FOOTER BUTTONS -->
-    <div class="flex justify-end gap-3 bg-[#F6F1E7] border-t border-gray-300 px-8 py-3 rounded-b-2xl">
-      <button type="button" onclick="closeModal('modalGeneralComplaint')"
-             class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
-      <button type="button" onclick="submitRequest('modalGeneralComplaint')"
-              class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
-      </div>
-    </div>
 
+      <!-- Footer buttons -->
+      <div class="flex justify-end gap-2 mt-6">
+        <button type="button" onclick="closeModal('modalCertificate')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
+        <button type="button" onclick="submitRequest('modalCertificate')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
+      </div>
+
+    </div>
   </div>
 </div>
 
-  <!-- SUCCESS MODAL -->
+
+  <!-- MODAL 2: Barangay Clearance -->
+  <div id="modalClearance" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+
+     <!-- Header -->
+    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
+      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
+    </div>
+
+    <!-- Body -->
+    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
+
+
+      <div>
+        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
+          APPLICATION FORM FOR BARANGAY CLEARANCE
+        </h2>
+
+        <form class="space-y-8">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
+            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
+              <option value="" disabled selected hidden>Select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+        <br>
+          <div class="flex items-start mb-6">
+            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
+            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer buttons -->
+            <div class="flex justify-end gap-2 mt-6">
+        <button type="button" onclick="closeModal('modalClearance')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
+        <button type="button" onclick="submitRequest('modalClearance')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- MODAL 3: Indigency -->
+ <div id="modalIndigency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+
+   <!-- Header -->
+    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
+      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
+    </div>
+
+    <!-- Body -->
+    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
+
+
+      <div>
+        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
+          APPLICATION FORM FOR BARANGAY INDIGENCY
+        </h2>
+
+        <form class="space-y-8">
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">
+                Certificate of being<br>
+                <span class="text-gray-800 inline">Indigent:</span>
+            </label>
+            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
+              <option value="" disabled selected hidden>Select</option>
+              <option value="">Medical</option>
+              <option value="">Educational</option>
+              <option value="">Burial</option>
+              <option value="">Legal</option>
+              <option value="">Financial</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Other Purpose: </label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Proof of Request:</label>
+            <input type="file" class="w-[57%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+          <br>
+          <div class="flex items-start mt-2">
+            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
+            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
+          </div>
+        </form>
+      </div>
+
+       <!-- Footer buttons -->
+            <div class="flex justify-end gap-2 mt-6">
+        <button type="button" onclick="closeModal('modalIndigency')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
+        <button type="button" onclick="submitRequest('modalIndigency')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- MODAL 4: Barangay Residency -->
+  <div id="modalResidency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
+  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
+
+     <!-- Header -->
+    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
+      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
+    </div>
+
+    <!-- Body -->
+    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
+
+
+      <div>
+        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
+          APPLICATION FORM FOR BARANGAY RESIDENCY
+        </h2>
+
+        <form class="space-y-8">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
+            <select id="levelOfUrgency" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
+              <option value="" disabled selected hidden>Select</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
+          </div>
+        <br>
+          <div class="flex items-start mb-6">
+            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
+            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer buttons -->
+            <div class="flex justify-end gap-2 mt-6">
+        <button type="button" onclick="closeModal('modalResidency')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
+        <button type="button" onclick="submitRequest('modalResidency')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
 <div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none items-center justify-center z-50">
 
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
@@ -363,13 +538,13 @@
         REQUEST SUBMITTED SUCCESSFULLY!
       </h2>
 
-      <p class="text-sm text-black leading-relaxed mb-1">
-        Thank you, your Complaint has been received.
+      <p class="text-xs text-black leading-relaxed mb-1">
+        Thank you, your Document Request has been received.
       </p>
-      <br>
-      <p class="text-sm text-black leading-relaxed">
-        Barangay officials will review your complaint and get back to you as soon as possible.
-        Expect an initial response within 24-48 hours.
+     <br>
+      <p class="text-xs text-black leading-relaxed">
+        Your request will be processed within 1 day. You may claim your
+        document at the barangay once it’s ready for release.
       </p>
 
       <button onclick="closeSuccessModal()"
@@ -393,61 +568,95 @@
 
 
 
-
-
-
-
-
-
  <!-- =============================== -->
   <!-- JavaScript -->
   <!-- =============================== -->
 
-  <script>
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-      document.getElementById('pageContent').classList.add('blur-sm');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-      const anyOpen = Array.from(document.querySelectorAll('[id^="modal"]'))
-                       .some(mod => !mod.classList.contains('hidden'));
-      if (!anyOpen) document.getElementById('pageContent').classList.remove('blur-sm');
-    }
-    function submitRequest(modalId) {
-      closeModal(modalId);
-      document.getElementById("successModal").classList.remove("hidden");
-      document.getElementById('pageContent').classList.add('blur-sm');
-    }
-    function closeSuccessModal() {
-      document.getElementById("successModal").classList.add("hidden");
-      document.getElementById('pageContent').classList.remove('blur-sm');
-    }
+<script>
+const dropdownButton = document.getElementById('dropdownButton');
+const dropdownMenu = document.getElementById('dropdownMenu');
+const pageContent = document.getElementById('pageContent');
 
-    function toggleSpecifyField() {
-      const select = document.getElementById('description');
-      const specify = document.getElementById('specifyField');
-      specify.classList.toggle('hidden', select.value !== 'Others');
-    }
-    function removePlaceholder() {
-      document.getElementById('specifyInput').placeholder = '';
-    }
-    function restorePlaceholder() {
-      document.getElementById('specifyInput').placeholder = 'Please specify...';
-    }
+// Dropdown toggle
+dropdownButton.addEventListener('click', (e) => {
+  e.stopPropagation();
+  dropdownMenu.classList.toggle('hidden');
+});
 
+// Close dropdown when clicking outside
+window.addEventListener('click', (e) => {
+  if (!dropdownButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
+    dropdownMenu.classList.add('hidden');
+  }
+});
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const profileIcon = document.getElementById('profileIcon');
-      if (profileIcon) {
-        profileIcon.addEventListener('click', () => {
-          console.log('Profile icon clicked! Redirecting...');
-          window.location.href = 'user-profile';
-        });
-      }
+// Open modal and add blur to background
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove('hidden');
+  pageContent.classList.add('blur-sm'); // Add slight blur
+  dropdownMenu.classList.add('hidden');
+}
+
+// Close modal and remove blur if no other modals are open
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add('hidden');
+
+  // Check if any other modals are still open
+  const anyOpen = Array.from(document.querySelectorAll('[id^="modal"]'))
+                        .some(mod => !mod.classList.contains('hidden'));
+  if (!anyOpen) {
+    pageContent.classList.remove('blur-sm');
+  }
+}
+
+// Close modal if user clicks outside modal content
+document.querySelectorAll('[id^="modal"]').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal(modal.id);
+    }
+  });
+});
+
+// Submit request: close modal and show success modal
+function submitRequest(modalId) {
+  closeModal(modalId);
+  document.getElementById("successModal").classList.remove("hidden");
+  pageContent.classList.add('blur-sm'); // keep blur while success modal is open
+}
+
+// Close success modal and remove blur
+function closeSuccessModal() {
+  document.getElementById("successModal").classList.add("hidden");
+  pageContent.classList.remove('blur-sm');
+}
+
+// Profile icon redirect
+document.addEventListener('DOMContentLoaded', () => {
+  const profileIcon = document.getElementById('profileIcon');
+  if (profileIcon) {
+    profileIcon.addEventListener('click', () => {
+      console.log('Profile icon clicked! Redirecting...');
+      window.location.href = 'user-profile';
     });
+  }
+});
 
-  </script>
+// Back button redirect
+document.addEventListener('DOMContentLoaded', () => {
+  const backButton = document.getElementById('backButton');
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      window.location.href = 'user-homepage';
+    });
+  }
+});
+</script>
+
+
 
 </body>
+
 </html>
