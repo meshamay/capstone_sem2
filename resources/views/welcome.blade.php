@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Panel</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="//unpkg.com/alpinejs" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complaint Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
     tailwind.config = {
       theme: {
@@ -20,18 +20,18 @@
     }
     </script>
 </head>
-<body class="font-poppins bg-gray-100 text-slate-800 min-h-screen flex flex-col">
 
+<body class="bg-gray-100 overflow-hidden" style="font-family: 'Poppins', sans-serif;">
 
-<!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-[80px] font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
+  <!-- TOP NAVBAR -->
+<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
 
 
 
     <!-- LEFT SIDE: LOGOS + TEXT -->
     <div class="flex items-center gap-4">
 
-        <!-- LOGOS SIDE BY SIDE-->
+        <!-- LOGOS SIDE BY SIDE (NO OVERLAP) -->
         <div class="flex items-center space-x-3">
         <label for="sidebar-toggle" class="cursor-pointer md:hidden">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -167,211 +167,285 @@
       </div>
     </nav>
 
-   <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <!-- PAGE CONTENT -->
+    <div id="pageContent" class="max-w-6xl mx-auto p-8 mt-1 transition-all duration-300 pt-32">
+
+<!-- Status Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
+
+  <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
+      <p class="text-3xl font-bold text-black" x-text="stats.totalMale">0</p>
+      <p class="text-medium font-semibold text-black mt-1">PENDING</p>
+  </div>
+
+  <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
+      <p class="text-3xl font-bold text-black" x-text="stats.totalFemale">0</p>
+      <p class="text-medium font-semibold text-black mt-1">IN PROGRESS</p>
+  </div>
+
+  <div class="p-5 rounded-lg shadow-md" style="background-color: #EBF0F4;">
+      <p class="text-3xl font-bold text-black" x-text="stats.totalArchived">0</p>
+      <p class="text-medium font-semibold text-black mt-1">COMPLETED</p>
+  </div>
+
+</div>
 
 
+    <!-- Dropdown and Table -->
+    <div class="flex justify-between items-center mb-5 relative">
+      <h3 class="text-lg font-bold text-gray-800">List of Complaints</h3>
+      <button id="addButton" class="bg-[#A2C4D9] text-black px-4 py-1 text-sm rounded-md font-semibold hover:bg-[#cbd4e0]" onclick="openModal('modalGeneralComplaint')">
+        File a Complaint +
+      </button>
+    </div>
 
-<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-blue-50 to-indigo-50 border border-blue-100 shadow-sm group mt-24">
-            <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white opacity-0 rounded-full blur-3xl"></div>
+    <!-- Table -->
+  <div class="bg-white shadow-md rounded-lg overflow-hidden">
+  <table class="table table-zebra w-full text-md">
+    <thead style="background-color: #134573; color: white;">
+      <tr class="text-sm whitespace-nowrap">
+            <th class="px-4 py-2 border-b border-gray-200">TRANSACTION ID</th>
+            <th class="px-4 py-2 border-b border-gray-200">LAST NAME</th>
+            <th class="px-4 py-2 border-b border-gray-200">FIRST NAME</th>
+            <th class="px-4 py-2 border-b border-gray-200">COMPLAINT TYPE</th>
+            <th class="px-4 py-2 border-b border-gray-200">DATE FILED</th>
+            <th class="px-4 py-2 border-b border-gray-200">DATE RESOLVE</th>
+            <th class="px-4 py-2 border-b border-gray-200">STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+           <tr class="text-sm font-thin">
+            <td class="px-4 py-2 border-b border-gray-200">CMP-CMI-T9634</td>
+            <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
+            <td class="px-4 py-2 border-b border-gray-200">Juan</td>
+            <td class="px-4 py-2 border-b border-gray-200">Community Issue</td>
+            <td class="px-4 py-2 border-b border-gray-200">10/20/2025</td>
+            <td class="px-4 py-2 border-b border-gray-200">--/--/----</td>
+            <td class="px-4 py-2 border-b border-gray-200 text-yellow-600 font-medium">Pending</td>
+          </tr>
+           <tr class="text-sm font-thin">
+            <td class="px-4 py-2 border-b border-gray-200">CMP-NGD-Y7629</td>
+            <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
+            <td class="px-4 py-2 border-b border-gray-200">Juan</td>
+            <td class="px-4 py-2 border-b border-gray-200">Physical Violence</td>
+            <td class="px-4 py-2 border-b border-gray-200">09/15/2025</td>
+            <td class="px-4 py-2 border-b border-gray-200">09/25/2025</td>
+            <td class="px-4 py-2 border-b border-gray-200 text-green-600 font-medium">Completed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-            <div class="relative p-8 md:p-10">
-                <h1 class="text-3xl md:text-4xl font-bold mb-3 text-[#134573]">Welcome back, Juan!</h1>
-                    <p class="text-slate-600 text-lg leading-relaxed">
-                        Access your barangay services quickly. Manage requests, file complaints, and view your history all in one place.
-                    </p>
-                    <br>
+    <div class="flex justify-end mt-40">
+  <button onclick="window.location.href='/user/homepage'"
+        class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
+  BACK
+</button>
 
-                <div class="flex flex-wrap gap-4 md:gap-8 text-sm font-medium text-white inline-flex px-6 py-3 rounded-xl shadow-sm backdrop-blur-sm border border-white/40 bg-[#4A6F95]">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z" clip-rule="evenodd" />
-                        </svg>
-                        <span>45-B Sen. Neptali Gonzales St.</span>
-                    </div>
-                    <div class="w-px h-4 bg-slate-400 hidden md:block"></div>
-                    <div class="flex items-center gap-2">
-                         <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd" />
-                        </svg>
-                        <span class="tracking-wider text-white font-bold">RS-00001</span>
-                    </div>
-                </div>
-            </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: General Complaint -->
+  <div id="modalGeneralComplaint" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/40 backdrop-blur-sm">
+    <div class="bg-[#f5f0e8] w-[520px] rounded-3xl border border-black overflow-hidden flex flex-col pointer-events-auto">
+
+      <!-- Header -->
+      <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
+        <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
+      </div>
+
+      <!-- BODY -->
+      <div class="px-8 py-6 flex-1 overflow-y-auto">
+        <h2 class="text-center text-lg font-bold text-gray-800 mb-6 tracking-wide">
+          GENERAL COMPLAINT FORM
+        </h2>
+
+        <form class="space-y-4">
+
+          <!-- Incident Date -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Incident Date:</label>
+            <input type="date" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+          </div>
+
+          <!-- Incident Time -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Incident Time:</label>
+            <input type="time" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+          </div>
+
+          <!-- Defendant Name -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Defendant's Name:</label>
+            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+          </div>
+
+          <!-- Defendant Address -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Defendant's Address:</label>
+            <input type="text" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm focus:ring-blue-500 focus:outline-none bg-white">
+          </div>
+
+          <!-- Level of Urgency -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Level of Urgency:</label>
+            <select id="levelOfUrgency" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
+              <option value="" disabled selected hidden>Select</option>
+              <option value="normal">Low(Non-urgent)</option>
+              <option value="moderate">Medium(Normal)</option>
+              <option value="priority">High(Urgent)</option>
+            </select>
+          </div>
+
+          <!-- Types of Complaints -->
+          <div class="flex items-center justify-between">
+            <label for="description" class="text-sm font-medium text-gray-800 w-[45%]">Types of Complaints:</label>
+            <select id="description" name="description" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
+              onchange="toggleSpecifyField(); this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
+              <option value="" disabled selected hidden>Types of Complaints</option>
+              <option value="Community Issues">Community Issues (e.g., noise, garbage, vandalism etc.)</option>
+              <option value="Minor Fights">Physical Harrasments (e.g., Unwanted touching, punching, hitting etc.)</option>
+              <option value="Neighbor Disputes">Neighbor Disputes (e.g., arguments, boundary issues, property damage etc.)</option>
+              <option value="Money Problems">Money Problems (e.g., unpaid debts, rent issues, loan disputes etc.)</option>
+              <option value="Minor Fights">Misbehavior  (e.g., insults, verbal arguing or shouting, bullying etc.)</option>
+              <option value="Others">Others (please specify)</option>
+            </select>
+          </div>
+
+          <!-- Hidden Others -->
+          <div id="specifyField" class="hidden mt-1.5 ml-[45%] w-[55%]">
+            <input type="text" id="specifyInput" name="specifyInput" class="border-b border-gray-400 focus:border-black w-full outline-none transition-all duration-300" placeholder="Please specify..." onfocus="removePlaceholder()" onblur="restorePlaceholder()">
+          </div>
+
+          <!-- Complaint Statement -->
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-800 w-[45%]">Complaint Statement:</label>
+            <textarea placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1 text-sm resize-none focus:ring-blue-500 focus:outline-none h-22 bg-white"></textarea>
+          </div>
+
+          <div class="flex items-start mt-2">
+            <input type="checkbox" class="mt-0.8 mr-2 border-gray-400 rounded">
+            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
+          </div>
+
+        </form>
+      </div>
+
+ <!-- FOOTER BUTTONS -->
+    <div class="flex justify-end gap-3 bg-[#F6F1E7] border-t border-gray-300 px-8 py-3 rounded-b-2xl">
+      <button type="button" onclick="closeModal('modalGeneralComplaint')"
+             class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
+      <button type="button" onclick="submitRequest('modalGeneralComplaint')"
+              class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  <!-- SUCCESS MODAL -->
+<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none items-center justify-center z-50">
+
+  <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
+
+      <div class="flex justify-center mb-4">
+        <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </div>
+      </div>
 
+      <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">
+        REQUEST SUBMITTED SUCCESSFULLY!
+      </h2>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <p class="text-sm text-black leading-relaxed mb-1">
+        Thank you, your Complaint has been received.
+      </p>
+      <br>
+      <p class="text-sm text-black leading-relaxed">
+        Barangay officials will review your complaint and get back to you as soon as possible.
+        Expect an initial response within 24-48 hours.
+      </p>
 
-            <div class="lg:col-span-2 space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-                        <svg class="w-6 h-6 text-[#4A6F95]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        Recent Activity
-                    </h2>
-                    <a href="#" class="text-sm text-[#4A6F95] font-bold hover:underline">View All</a>
-                </div>
+      <button onclick="closeSuccessModal()"
+              class="mt-7 bg-[#A2C4D9] hover:bg-[#94B8CC] px-7 py-1 rounded-2xl text-sm font-semibold text-black transition">
+        CLOSE
+      </button>
+  </div>
 
-
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="divide-y divide-gray-100">
-
-                        <div class="p-5 hover:bg-[#f3f6f9] transition duration-150 group">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Noise Disturbance Complaint</h3>
-                                    <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
-                                        <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">CMP-T9634</span>
-                                        <span>&bull;</span>
-                                        <span>Filed Oct 22, 2025</span>
-                                    </div>
-                                </div>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#4A6F95]/10 text-[#4A6F95]">
-                                    In Progress
-                                </span>
-                            </div>
-                        </div>
-
-
-                        <div class="p-5 hover:bg-[#f3f6f9] transition duration-150 group">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Request: Resident Certificate</h3>
-                                    <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
-                                        <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">DOC-RES-17391</span>
-                                        <span>&bull;</span>
-                                        <span>Req Oct 20, 2025</span>
-                                    </div>
-                                </div>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800">
-                                    Pending Approval
-                                </span>
-                            </div>
-                        </div>
-
-
-                        <div class="p-5 hover:bg-[#f3f6f9] transition duration-150 group">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Request: Barangay Certificate</h3>
-                                    <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
-                                        <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">DOC-CER-X2057</span>
-                                        <span>&bull;</span>
-                                        <span>Req Sep 15, 2025</span>
-                                    </div>
-                                </div>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800">
-                                    Completed
-                                </span>
-                            </div>
-                        </div>
-
-
-                        <div class="p-5 hover:bg-[#f3f6f9] transition duration-150 group">
-                            <div class="flex justify-between items-start">
-                                <div>
-                                    <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Request: Barangay Clearance</h3>
-                                    <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
-                                        <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">DOC-CLE-M4812</span>
-                                        <span>&bull;</span>
-                                        <span>Req Aug 02, 2025</span>
-                                    </div>
-                                </div>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800">
-                                    Completed
-                                </span>
-                            </div>
-                        </div>
-
-
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="space-y-4">
-                <h2 class="text-xl font-bold text-slate-800">Quick Actions</h2>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                    <a href="http://127.0.0.1:8000/user/document-req" class="group block p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:border-[#4A6F95] hover:shadow-md transition-all duration-200 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-16 h-16 bg-[#A9C5D6] opacity-20 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
-
-                        <div class="relative">
-                            <div class="w-12 h-12 bg-[#e0ecf3] rounded-lg flex items-center justify-center text-[#4A6F95] mb-4 group-hover:bg-[#4A6F95] group-hover:text-white transition-colors">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-800 group-hover:text-[#4A6F95]">Request Document</h3>
-                            <p class="text-sm text-slate-500 mt-1">Request certificates, and clearances online.</p>
-                        </div>
-                    </a>
-
-
-                    <a href="http://127.0.0.1:8000/user/complaint-files" class="group block p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:border-red-500 hover:shadow-md transition-all duration-200 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-16 h-16 bg-red-100 opacity-50 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
-
-                        <div class="relative">
-                            <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center text-red-600 mb-4 group-hover:bg-red-600 group-hover:text-white transition-colors">
-                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-800 group-hover:text-red-700">File a Complaint</h3>
-                            <p class="text-sm text-slate-500 mt-1">File issues and problems in the barangay.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-
-        </div>
-    </main>
+</div>
 
 
 
-  <!-- =============================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- =============================== -->
   <!-- JavaScript -->
   <!-- =============================== -->
+
   <script>
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('pageContent').classList.add('blur-sm');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      const anyOpen = Array.from(document.querySelectorAll('[id^="modal"]'))
+                       .some(mod => !mod.classList.contains('hidden'));
+      if (!anyOpen) document.getElementById('pageContent').classList.remove('blur-sm');
+    }
+    function submitRequest(modalId) {
+      closeModal(modalId);
+      document.getElementById("successModal").classList.remove("hidden");
+      document.getElementById('pageContent').classList.add('blur-sm');
+    }
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.add("hidden");
+      document.getElementById('pageContent').classList.remove('blur-sm');
+    }
+
+    function toggleSpecifyField() {
+      const select = document.getElementById('description');
+      const specify = document.getElementById('specifyField');
+      specify.classList.toggle('hidden', select.value !== 'Others');
+    }
+    function removePlaceholder() {
+      document.getElementById('specifyInput').placeholder = '';
+    }
+    function restorePlaceholder() {
+      document.getElementById('specifyInput').placeholder = 'Please specify...';
+    }
+
+
     document.addEventListener('DOMContentLoaded', () => {
       const profileIcon = document.getElementById('profileIcon');
       if (profileIcon) {
         profileIcon.addEventListener('click', () => {
+          console.log('Profile icon clicked! Redirecting...');
           window.location.href = 'user-profile';
         });
       }
-
-      const requestBtn = document.getElementById('requestDocumentBtn');
-      if (requestBtn) {
-        requestBtn.addEventListener('click', () => {
-          window.location.href = 'user-document-request';
-        });
-      }
-
-       const fileComplaintBtn = document.getElementById('fileComplaintBtn');
-      if (fileComplaintBtn) {
-        fileComplaintBtn.addEventListener('click', () => {
-          window.location.href = 'user-complaint';
-        });
-      }
-
     });
-
-      // <!-- Navbar Scroll Effect -->
-
-  const navbar = document.getElementById('top-navbar');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 0) {
-      // Remove transparency when scrolling
-      navbar.style.backgroundColor = '#134573';
-    } else {
-      // Restore original transparent background at top
-      navbar.style.backgroundColor = '#134573CC';
-    }
-  });
 
   </script>
 
