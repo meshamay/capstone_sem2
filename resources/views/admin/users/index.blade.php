@@ -1,4 +1,4 @@
-@extends('superadmin.layouts.app')
+@extends('layouts.app')
 
 
 @section('content')
@@ -309,7 +309,7 @@
 <!-- =============================== -->
 
 <!-- ARCHIVE MODAL -->
-<div id="archiveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-60">
+<div id="archiveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
       <div class="flex justify-center mb-4">
         <div class="w-20 h-20 rounded-full border-4 border-gray-500 flex items-center justify-center">
@@ -345,7 +345,7 @@
 <!--Approved Modal-->
 
 
-<div id="approvedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-60">
+<div id="approvedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
 
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 
@@ -382,7 +382,7 @@ Once approved, they will gain access to the system according to their role.
 <!--Reject Modal-->
 
 
-<div id="rejectModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-60">
+<div id="rejectModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
 
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 

@@ -5,139 +5,74 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class ResidentManagementController extends Controller
 {
-    /**
-     * ---------------------------------------------------------
-     * CONSTRUCTOR (SECURITY)
-     * ---------------------------------------------------------
-     */
     public function __construct()
     {
         $this->middleware('auth');
-        $this->middleware('check.admin'); 
+        $this->middleware('check.admin');
     }
 
-    /**
-     * Display the blade view for the Users page.
-     * This is the function that returns your HTML page.
-     */
-    public function showUsersPage()
-    {
-        return view('admin.users.index'); // This loads your 'index.blade.php' file
-    }
-
-    //---------------------------------------------------------
-    //  INDEX (API - LISTING USERS & STATS)
-    //---------------------------------------------------------
     public function index(Request $request)
     {
-        // --- 1. Data for Stat Cards (from your UI) ---
-        $totalResidents = User::where('user_type', 'resident')->count();
-        $totalMale = User::where('user_type', 'resident')->where('gender', 'Male')->count();
-        $totalFemale = User::where('user_type', 'resident')->where('gender', 'Female')->count();
-        $totalArchived = User::where('user_type', 'resident')->where('status', 'archived')->count();
+        // 1. Fetch Stats for your Cards
+        $stats = [
+            'totalResidents' => User::where('user_type', 'resident')->count(),
+            'totalMale' => User::where('user_type', 'resident')->where('gender', 'Male')->count(),
+            'totalFemale' => User::where('user_type', 'resident')->where('gender', 'Female')->count(),
+            'totalArchived' => User::where('user_type', 'resident')->where('status', 'archived')->count(),
+        ];
 
-        // --- 2. Data for Table (with Filters) ---
-        $query = User::query();
+        // 2. Fetch the Users for the Table
+        $query = User::query()->where('user_type', 'resident');
 
-        // Apply status filter
-        if ($request->query('status')) {
-            $query->where('status', $request->query('status'));
-        }
-        
-        // Apply gender filter
-        if ($request->query('gender')) {
-            $query->where('gender', $request->query('gender'));
-        }
-        
-        // Apply search filter
-        if ($request->query('search')) {
-            $search = $request->query('search');
-            $query->where(function($q) use ($search) {
-                $q->where('first_name', 'LIKE', "%{$search}%")
-                  ->orWhere('last_name', 'LIKE', "%{$search}%")
-                  ->orWhere('resident_id', 'LIKE', "%{$search}%");
+        // Optional: Search & Filter Logic
+        if ($request->search) {
+            $query->where(function ($q) use ($request) {
+                $q->where('first_name', 'LIKE', "%{$request->search}%")
+                    ->orWhere('last_name', 'LIKE', "%{$request->search}%")
+                    ->orWhere('resident_id', 'LIKE', "%{$request->search}%");
             });
         }
-
-        // Get paginated users
-        $users = $query->latest()->paginate(10); 
-        
-        // --- 3. Return all data as JSON ---
-        return response()->json([
-            'stats' => [
-                'totalResidents' => $totalResidents,
-                'totalMale' => $totalMale,
-                'totalFemale' => $totalFemale,
-                'totalArchived' => $totalArchived
-            ],
-            'users' => $users->items(),
-            'pagination' => [
-                'total' => $users->total(),
-                'per_page' => $users->perPage(),
-                'current_page' => $users->currentPage(),
-                'last_page' => $users->lastPage(),
-            ]
-        ]);
-    }
-
-    //---------------------------------------------------------
-    //  SHOW (API - VIEW ACTION - Blue Eye Icon)
-    //---------------------------------------------------------
-    public function show(User $user)
-    {
-        // Returns the full user object including all details for the view modal
-        return response()->json($user);
-    }
-    
-    //---------------------------------------------------------
-    //  ACCEPT (API - ACCEPT ACTION - Green Check Icon)
-    //---------------------------------------------------------
-    public function accept(User $user)
-    {
-        if ($user->status === 'accepted') {
-            return response()->json(['message' => 'User is already accepted.'], 400); 
+        if ($request->status) {
+            $query->where('status', $request->status);
+        }
+        if ($request->gender) {
+            $query->where('gender', $request->gender);
         }
 
-        $user->status = 'accepted';
-        $user->save();
+        // Sort: Pending users first, then newest
+        $users = $query->orderByRaw("FIELD(status, 'pending', 'accepted', 'archived')")
+            ->latest()
+            ->paginate(10);
 
-        return response()->json([
-            'message' => "Resident {$user->resident_id} has been successfully accepted and can now log in.",
-            'user' => $user
-        ]);
+        return view('admin.users.index', compact('users', 'stats'));
     }
 
-    //---------------------------------------------------------
-    //  ARCHIVE (API - ARCHIVE ACTION - Yellow Folder Icon)
-    //---------------------------------------------------------
-    public function archive(User $user)
-    {
-        if ($user->status === 'archived') {
-            return response()->json(['message' => 'User is already archived.'], 400); 
-        }
-        
-        $user->status = 'archived';
-        $user->save();
+    // --- ACTIONS ---
 
-        return response()->json([
-            'message' => "Resident {$user->resident_id}'s account has been successfully archived.",
-            'user' => $user
-        ]);
+    public function accept($id)
+    {
+        User::where('id', $id)->update(['status' => 'accepted']);
+        return redirect()->back()->with('success', 'Resident approved successfully.');
     }
 
-    //---------------------------------------------------------
-    //  DESTROY (API - DELETE/REJECT ACTION - Red X Icon)
-    //---------------------------------------------------------
-    public function destroy(User $user)
+    public function archive($id)
     {
-        $user->delete();
+        User::where('id', $id)->update(['status' => 'archived']);
+        return redirect()->back()->with('success', 'Resident archived successfully.');
+    }
 
-        return response()->json([
-            'message' => "Resident {$user->resident_id}'s registration has been permanently rejected and deleted.",
-        ]);
+    public function destroy($id)
+    {
+        User::destroy($id);
+        return redirect()->back()->with('success', 'Resident registration rejected.');
+    }
+
+    public function show($id)
+    {
+        $user = User::findOrFail($id);
+        return view('admin.users.show', compact('user'));
     }
 }

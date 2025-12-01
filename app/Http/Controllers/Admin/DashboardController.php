@@ -17,26 +17,21 @@ class DashboardController extends Controller
 
     public function index()
     {
-        // 1. Data for Stat Cards
         $totalUsers = User::where('user_type', 'resident')->count();
         $totalRequests = DocumentRequest::count();
-        $totalComplaints = 0;
+        $totalComplaints = 0; // Update if you track complaints separately
         $totalCompleted = DocumentRequest::where('status', 'completed')->count();
 
-        // 2. Data for Recent Activity
         $recentActivity = DocumentRequest::with('resident:id,first_name,last_name')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
-        // 3. *** FIX: Point to your specific folder and file ***
-        // Folder: admin/dahboard
-        // File:   index.blade.php
-        return view('admin.dahboard.index', [
-            'totalUsers' => $totalUsers,
-            'totalRequests' => $totalRequests,
-            'totalComplaints' => $totalComplaints,
-            'totalCompleted' => $totalCompleted,
-            'recentActivity' => $recentActivity
-        ]);
+        return view('admin.dashboard.index', compact(
+            'totalUsers',
+            'totalRequests',
+            'totalComplaints',
+            'totalCompleted',
+            'recentActivity'
+        ));
     }
 }

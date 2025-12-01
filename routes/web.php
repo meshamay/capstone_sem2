@@ -20,15 +20,10 @@ use App\Http\Controllers\Admin\AnnouncementController;
 |--------------------------------------------------------------------------
 */
 
-// ========================================================================
-// 1. PUBLIC ROUTES (No Login Required)
-// ========================================================================
-
-// --- LANDING PAGE ---
+// ---------------------- PUBLIC ROUTES ----------------------
 Route::get('/', function () {
     $now = Carbon::today();
 
-    // Fetch only Active & Ongoing announcements
     $announcements = Announcement::where('status', 'active')
         ->where('start_date', '<=', $now)
         ->where('end_date', '>=', $now)
@@ -38,84 +33,60 @@ Route::get('/', function () {
     return view('welcome', compact('announcements'));
 })->name('landing');
 
-// --- PRIVACY POLICY ---
 Route::get('/privacy-policy', function () {
     return view('pages.privacy-policy');
 })->name('privacy.policy');
 
-// --- AUTHENTICATION ---
+// AUTH
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// --- REGISTRATION ---
+// REGISTRATION
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register/step1', [RegisterController::class, 'processStep1'])->name('register.step1.submit');
 Route::get('/register/back', [RegisterController::class, 'backToStep1'])->name('register.back');
 Route::post('/register/submit', [RegisterController::class, 'register'])->name('register.submit');
 
-
-// ========================================================================
-// 2. LOGGED-IN RESIDENT ROUTES
-// ========================================================================
+// ---------------------- LOGGED-IN RESIDENT ROUTES ----------------------
 Route::middleware(['auth'])->group(function () {
     Route::get('/home', function () {
         return view('user-homepage');
     })->name('home');
+
     Route::get('/user-homepage', function () {
         return view('user-homepage');
     });
+
     Route::get('/user-profile', function () {
         return view('user-profile');
     });
 
-    // Document Requests
     Route::get('/user-document-request', function () {
         return view('user-document-request');
     });
     Route::post('/user/document-request', [DocumentRequestController::class, 'store'])->name('user.document.store');
 });
 
-
-// ========================================================================
-// 3. ADMIN WEB PAGES (The Views - HTML)
-// ========================================================================
+// ---------------------- ADMIN ROUTES ----------------------
 Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->group(function () {
 
-    // Dashboard Page
+    // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Users Page
-    Route::get('/users', [ResidentManagementController::class, 'showUsersPage'])->name('users.page');
+    // User Management
+    Route::get('/users', [ResidentManagementController::class, 'index'])->name('users.index');
+    Route::get('/users/{id}', [ResidentManagementController::class, 'show'])->name('users.show');
+    Route::put('/users/{id}/accept', [ResidentManagementController::class, 'accept'])->name('users.accept');
+    Route::put('/users/{id}/archive', [ResidentManagementController::class, 'archive'])->name('users.archive');
+    Route::delete('/users/{id}', [ResidentManagementController::class, 'destroy'])->name('users.destroy');
 
-    // Document Request Page
+    // Document Requests
     Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.page');
 
-    // Announcement Page
+    // Announcements
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
-
-    // Announcement Actions (Store/Delete)
     Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
     Route::delete('/announcements/{id}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
 });
 
-
-// ========================================================================
-// 4. ADMIN API (The Data - JSON)
-// ========================================================================
-Route::middleware(['auth', 'check.admin'])->prefix('api/admin')->name('admin.api.')->group(function () {
-
-    // Resident Management API
-    Route::get('/residents', [ResidentManagementController::class, 'index'])->name('residents.index');
-    Route::get('/residents/{user}', [ResidentManagementController::class, 'show'])->name('residents.show');
-    Route::put('/residents/{user}/accept', [ResidentManagementController::class, 'accept'])->name('residents.accept');
-    Route::put('/residents/{user}/archive', [ResidentManagementController::class, 'archive'])->name('residents.archive');
-    Route::delete('/residents/{user}', [ResidentManagementController::class, 'destroy'])->name('residents.destroy');
-
-    // Document Request API
-    Route::get('/documents', [DocumentManagementController::class, 'index'])->name('documents.index');
-    Route::put('/documents/{documentRequest}/status', [DocumentManagementController::class, 'updateStatus'])->name('documents.update_status');
-
-    // Barangay Officials API
-    Route::resource('officials', OfficialController::class);
-});
