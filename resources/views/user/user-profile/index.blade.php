@@ -28,7 +28,7 @@
 
 
 <!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-[80px] font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
+<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
 
 
 
@@ -177,7 +177,7 @@
 
 <br>
   <!-- Main Content -->
-  <main class="flex-grow flex px-12 py-6 gap-8 text-[#1e2e3d] text-[1.05rem] pt-20 max-w-7xl mx-auto">
+  <main class="grow flex px-12 py-6 gap-8 text-[#1e2e3d] text-[1.05rem] pt-20 max-w-7xl mx-auto">
 
     <!-- Left Panel -->
     <section class="w-1/2 flex flex-col">
