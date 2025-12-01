@@ -16,9 +16,13 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            // Your theme configuration goes here, if any
             theme: {
-                // ...
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        barlow: ['Barlow Semi Condensed', 'sans-serif'],
+                    }
+                }
             }
         }
     </script>
