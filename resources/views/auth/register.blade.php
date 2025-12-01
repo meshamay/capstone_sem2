@@ -6,7 +6,7 @@
     <div class="relative min-h-screen w-full bg-cover bg-center" style="background-image: url('https://media.karousell.com/media/photos/products/2025/3/4/lot_for_sale_in_barangay_daang_1741074654_b1a72035');">
         <div class="absolute inset-0 z-10 bg-white/70"></div>
         <div class="relative z-20 flex min-h-screen w-full items-center justify-center p-4">
-            
+
             <div class="w-full max-w-4xl">
                 {{-- Global Error Display (For session issues) --}}
                 @if (session('session_error'))
@@ -34,11 +34,11 @@
                                     <h3 class="mb-4 text-2xl font-semibold text-[#000000]">PERSONAL INFORMATION</h3>
                                     <p class="mb-4 text-sm text-[#000000]">All fields marked with <span class="text-[#F01136E6]">*</span> are required.</p>
                                     <div class="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
-                                        
+
                                         {{-- Last Name --}}
                                         <div>
                                             <label for="last_name" class="mb-1 block text-sm font-medium text-[#000000]">Last Name <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="text" name="last_name" id="last_name" class="h-10 w-full rounded-md border @error('last_name') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('last_name') }}">
+                                            <input type="text" name="last_name" id="last_name" class="h-10 w-full rounded-md border @error('last_name') @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('last_name') }}">
                                             @error('last_name')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
@@ -46,13 +46,13 @@
 
                                         {{-- Photo Upload --}}
                                         <div class="row-span-3">
-                                            <label for="photo-upload" id="photo-upload-label" class="relative flex h-full min-h-[150px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('photo') border-red-500 @else border-[#A2C4D9] @enderror bg-gray-200 transition hover:bg-gray-300">
+                                            <label for="photo-upload" id="photo-upload-label" class="relative flex h-full min-h-[150px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('photo') border-red-500 @else @enderror bg-gray-200 transition hover:bg-gray-300">
                                                 <div class="upload-placeholder-content text-center">
                                                     <svg class="mx-auto h-10 w-10 text-[#66AABB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.437 4h3.126a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                                     <span class="mt-2 text-sm text-[#00000080]">Upload 1 x 1 Photo <span class="text-[#F01136E6]">*</span></span>
                                                 </div>
                                             </label>
-                                            <input id="photo-upload" name="photo" type="file" class="hidden" accept="image/*" required> 
+                                            <input id="photo-upload" name="photo" type="file" class="hidden" accept="image/*" required>
                                             @error('photo')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
@@ -61,12 +61,12 @@
                                         {{-- First Name --}}
                                         <div>
                                             <label for="first_name" class="mb-1 block text-sm font-medium text-[#000000]">First Name <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="text" name="first_name" id="first_name" class="h-10 w-full rounded-md border @error('first_name') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('first_name') }}">
+                                            <input type="text" name="first_name" id="first_name" class="h-10 w-full rounded-md border @error('first_name') @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('first_name') }}">
                                             @error('first_name')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        
+
                                         {{-- Middle Name --}}
                                         <div>
                                             <label for="middle_name" class="mb-1 block text-sm font-medium text-[#000000]">Middle Name</label>
@@ -84,11 +84,11 @@
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        
+
                                         {{-- Gender --}}
                                         <div>
                                             <label for="gender" class="mb-1 block text-sm font-medium text-[#000000]">Gender <span class="text-[#F01136E6]">*</span></label>
-                                            <select name="gender" id="gender" class="h-10 w-full rounded-md border @error('gender') border-red-500 @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
+                                            <select name="gender" id="gender" class="h-10 w-full rounded-md border @error('gender') @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
                                                 <option value="" disabled {{ old('gender') ? '' : 'selected' }}>Select Gender</option>
                                                 <option value="Male" {{ old('gender') == 'Male' ? 'selected' : '' }}>Male</option>
                                                 <option value="Female" {{ old('gender') == 'Female' ? 'selected' : '' }}>Female</option>
@@ -103,7 +103,7 @@
                                         {{-- Age --}}
                                         <div>
                                             <label for="age" class="mb-1 block text-sm font-medium text-[#000000]">Age <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="number" name="age" id="age" class="h-10 w-full rounded-md border @error('age') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" required value="{{ old('age') }}">
+                                            <input type="number" name="age" id="age" class="h-10 w-full rounded-md border @error('age') @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" required value="{{ old('age') }}">
                                             @error('age')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
@@ -112,7 +112,7 @@
                                         {{-- Civil Status --}}
                                         <div>
                                             <label for="civil_status" class="mb-1 block text-sm font-medium text-[#000000]">Civil Status <span class="text-[#F01136E6]">*</span></label>
-                                            <select name="civil_status" id="civil_status" class="h-10 w-full rounded-md border @error('civil_status') border-red-500 @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
+                                            <select name="civil_status" id="civil_status" class="h-10 w-full rounded-md border @error('civil_status') @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
                                                 <option value="" disabled {{ old('civil_status') ? '' : 'selected' }}>Select Civil Status</option>
                                                 <option value="Single" {{ old('civil_status') == 'Single' ? 'selected' : '' }}>Single</option>
                                                 <option value="Married" {{ old('civil_status') == 'Married' ? 'selected' : '' }}>Married</option>
@@ -127,12 +127,12 @@
                                         {{-- Date of Birth --}}
                                         <div>
                                             <label for="birthdate" class="mb-1 block text-sm font-medium text-[#000000]">Date of Birth <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="date" name="birthdate" id="birthdate" class="h-10 w-full rounded-md border @error('birthdate') border-red-500 @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('birthdate') }}">
+                                            <input type="date" name="birthdate" id="birthdate" class="h-10 w-full rounded-md border @error('birthdate') @else border-gray-300 @enderror px-3 py-2 text-[#000000] invalid:text-gray-500 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('birthdate') }}">
                                             @error('birthdate')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        
+
                                         {{-- Citizenship --}}
                                         <div>
                                             <label for="citizenship" class="mb-1 block text-sm font-medium text-[#000000]">Citizenship</label>
@@ -141,11 +141,11 @@
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
                                         </div>
-                                        
+
                                         {{-- Place of Birth --}}
                                         <div>
                                             <label for="place_of_birth" class="mb-1 block text-sm font-medium text-[#000000]">Place of Birth <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="text" name="place_of_birth" id="place_of_birth" class="h-10 w-full rounded-md border @error('place_of_birth') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('place_of_birth') }}">
+                                            <input type="text" name="place_of_birth" id="place_of_birth" class="h-10 w-full rounded-md border @error('place_of_birth') border-red-500 @else @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('place_of_birth') }}">
                                             @error('place_of_birth')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
@@ -179,13 +179,13 @@
                                     <p class="mb-4 text-sm text-[#000000]">All fields marked with <span class="text-[#F01136E6]">*</span> are required.</p>
                                     <div class="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
                                         <div class="flex flex-col space-y-4">
-                                            
+
                                             {{-- Contact Number --}}
                                             <div>
                                                 <label for="contact_number" class="mb-1 block text-sm font-medium text-[#000000]">Contact Number <span class="text-[#F01136E6]">*</span></label>
                                                 <div class="relative">
                                                     <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><span>+63</span></div>
-                                                    <input type="tel" name="contact_number" id="contact_number" class="h-10 w-full rounded-md border @error('contact_number') border-red-500 @else border-gray-300 @enderror py-2 pl-12 pr-3 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" maxlength="10" inputmode="numeric" required value="{{ old('contact_number') }}">
+                                                    <input type="tel" name="contact_number" id="contact_number" class="h-10 w-full rounded-md border @error('contact_number') border-red-500 @else @enderror py-2 pl-12 pr-3 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" maxlength="10" inputmode="numeric" required value="{{ old('contact_number') }}">
                                                 </div>
                                                 @error('contact_number')
                                                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
@@ -195,7 +195,7 @@
                                             {{-- Email Address --}}
                                             <div>
                                                 <label for="email" class="mb-1 block text-sm font-medium text-[#000000]">Email Address</label>
-                                                <input type="email" name="email" id="email" class="h-10 w-full rounded-md border @error('email') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" value="{{ old('email') }}">
+                                                <input type="email" name="email" id="email" class="h-10 w-full rounded-md border @error('email') @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" value="{{ old('email') }}">
                                                 @error('email')
                                                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                                 @enderror
@@ -204,10 +204,10 @@
                                         <div class="flex flex-col space-y-4">
                                             {{-- ID Front/Back Uploads --}}
                                             <div class="grid grid-cols-2 gap-4">
-                                                
+
                                                 {{-- ID Front --}}
                                                 <div>
-                                                    <label for="id-front-upload" id="id-front-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('id_front') border-red-500 @else border-[#A2C4D9] @enderror bg-gray-200 text-center hover:bg-gray-300">
+                                                    <label for="id-front-upload" id="id-front-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('id_front') border-red-500 @else @enderror bg-gray-200 text-center hover:bg-gray-300">
                                                         <div class="upload-placeholder-content">
                                                             <svg class="mx-auto h-8 w-8 text-[#66AABB]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" /></svg>
                                                             <span class="mt-2 text-sm text-[#00000080]">Upload ID Front <span class="text-[#F01136E6]">*</span></span>
@@ -221,7 +221,7 @@
 
                                                 {{-- ID Back --}}
                                                 <div>
-                                                    <label for="id-back-upload" id="id-back-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('id_back') border-red-500 @else border-[#A2C4D9] @enderror bg-gray-200 text-center hover:bg-gray-300">
+                                                    <label for="id-back-upload" id="id-back-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 @error('id_back') border-red-500 @else @enderror bg-gray-200 text-center hover:bg-gray-300">
                                                         <div class="upload-placeholder-content">
                                                             <svg class="mx-auto h-8 w-8 text-[#66AABB]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" /></svg>
                                                             <span class="mt-2 text-sm text-[#00000080]">Upload ID Back <span class="text-[#F01136E6]">*</span></span>
@@ -233,14 +233,14 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            
+
                                             <p class="px-1 text-justify text-xs text-[#00000080]">All government-issued valid IDs are accepted...</p>
                                         </div>
 
                                         {{-- Address --}}
                                         <div>
                                             <label for="address" class="mb-1 block text-sm font-medium text-[#000000]">House/Unit Number, Street <span class="text-[#F01136E6]">*</span></label>
-                                            <input type="text" name="address" id="address" class="h-10 w-full rounded-md border @error('address') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('address') }}">
+                                            <input type="text" name="address" id="address" class="h-10 w-full rounded-md border @error('address') border-red-500 @else @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('address') }}">
                                             @error('address')
                                                 <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                             @enderror
@@ -250,25 +250,25 @@
                                     <div class="pt-6">
                                         <h3 class="mb-4 text-2xl font-semibold text-[#000000]">ACCOUNT CONFIRMATION</h3>
                                         <div class="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-3">
-                                            
+
                                             {{-- Username --}}
                                             <div>
                                                 <label for="username" class="mb-1 block text-sm font-medium text-[#000000]">User Name <span class="text-[#F01136E6]">*</span></label>
-                                                <input type="text" name="username" id="username" class="h-10 w-full rounded-md border @error('username') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('username') }}">
+                                                <input type="text" name="username" id="username" class="h-10 w-full rounded-md border @error('username') border-red-500 @else @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required value="{{ old('username') }}">
                                                 @error('username')
                                                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            
+
                                             {{-- Password --}}
                                             <div>
                                                 <label for="password" class="mb-1 block text-sm font-medium text-[#000000]">Password <span class="text-[#F01136E6]">*</span></label>
-                                                <input type="password" name="password" id="password" class="h-10 w-full rounded-md border @error('password') border-red-500 @else border-gray-300 @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
+                                                <input type="password" name="password" id="password" class="h-10 w-full rounded-md border @error('password') border-red-500 @else @enderror px-3 py-2 transition duration-150 focus:border-blue-500 focus:ring-2 focus:ring-blue-300" required>
                                                 @error('password')
                                                     <p class="text-xs text-red-600 mt-1">{{ $message }}</p>
                                                 @enderror
                                             </div>
-                                            
+
                                             {{-- Confirm Password --}}
                                             <div>
                                                 <label for="password_confirmation" class="mb-1 block text-sm font-medium text-[#000000]">Confirm Password <span class="text-[#F01136E6]">*</span></label>
@@ -277,7 +277,7 @@
                                         </div>
                                         <p class="mt-2 text-xs text-[#00000080]">Password must be at least 8 characters long...</p>
                                     </div>
-                                    
+
                                     {{-- Agreement Checkbox --}}
                                     <div class="mt-6">
                                         <div class="flex items-center">
@@ -314,7 +314,7 @@
     function createImagePreviewHandler(inputId, labelId) {
         const input = document.getElementById(inputId);
         const label = document.getElementById(labelId);
-        
+
         if (!input || !label) {
             console.warn(`Image preview elements not found for: ${inputId}, ${labelId}`);
             return;
