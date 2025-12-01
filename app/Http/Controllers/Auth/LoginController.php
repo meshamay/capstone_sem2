@@ -21,6 +21,7 @@ class LoginController extends Controller
      */
     public function login(Request $request)
     {
+        // 1. Validate Input
         $credentials = $request->validate([
             'username' => 'required|string',
             'password' => 'required|string',
@@ -28,49 +29,48 @@ class LoginController extends Controller
 
         $loginType = filter_var($credentials['username'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
+        // 2. Attempt Login
         if (Auth::attempt([$loginType => $credentials['username'], 'password' => $credentials['password']])) {
-            
+
             $user = Auth::user();
 
-            // Check if user is 'accepted'
+            // 3. Check Status (Must be 'accepted')
             if ($user->status !== 'accepted') {
                 Auth::logout();
                 $errorMessage = ($user->status === 'pending')
                     ? 'Your account is pending admin approval. You cannot log in yet.'
                     : 'This account is not active. Please contact an administrator.';
-                
+
                 return back()->withErrors(['username' => $errorMessage])->onlyInput('username');
             }
 
             $request->session()->regenerate();
 
-            // Check for admin or super admin
+            // 4. Redirect Logic
+            // Check for 'admin' OR 'super admin'
             if (in_array($user->user_type, ['admin', 'super admin'])) {
-                
-                // *** THE FIX ***
-                // Force redirect to the admin dashboard, ignoring the 'intended' URL.
+                // FORCE redirect to the admin dashboard
                 return redirect()->route('admin.dashboard');
-
-            } else {
-                // Regular users go to 'home'
-                return redirect()->route('home');
             }
+
+            // Regular Users (Residents) go to Home
+            return redirect()->route('home');
         }
 
-        // Failed login
+        // Login Failed
         return back()->withErrors([
             'username' => 'The provided credentials do not match our records.',
         ])->onlyInput('username');
     }
 
     /**
-     * Log the user out of the application.
+     * Log the user out.
      */
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/');
+        return redirect('/login');
     }
 }
