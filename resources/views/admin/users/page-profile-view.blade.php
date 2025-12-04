@@ -184,12 +184,12 @@
     <section class="w-1/2 flex flex-col">
       <!-- Profile Area -->
       <div class="flex items-center gap-6 mb-4">
-        <div class="w-40 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center relative">
-          <i data-lucide="camera" class="w-10 h-10 text-[#a2c4d9]"></i>
+        <div class="w-40 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center relative overflow-hidden">
+          <img src="{{ asset('storage/' . $user->profile_image) }}" alt="Profile Image" class="w-full h-full object-cover">
         </div>
         <div class="text-left">
-          <h3 class="text-3xl font-bold text-[#1e2e3d]">Juan Dela Cruz</h3>
-          <p class="text-gray-600 text-base font-semibold">RS-001</p>
+          <h3 class="text-3xl font-bold text-[#1e2e3d]">{{ $user->first_name }} {{ $user->last_name }}</h3>
+          <p class="text-gray-600 text-base font-semibold">{{ $user->resident_id_no }}</p>
         </div>
       </div>
 
@@ -202,20 +202,20 @@
         <div class="grid grid-cols-4 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-1">Last Name</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Cruz</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->last_name }}</div>
           </div>
           <div>
 
             <label class="block text-sm font-semibold mb-1">First Name</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3"> Juan</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->first_name }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Middle Name</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Dela</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->middle_name }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Suffix</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3"></div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->suffix }}</div>
           </div>
         </div>
 
@@ -223,15 +223,15 @@
         <div class="grid grid-cols-3 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-1">Age</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">26</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ \Carbon\Carbon::parse($user->birth_date)->age }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Date of Birth</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">03/23/2003</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ \Carbon\Carbon::parse($user->birth_date)->format('m/d/Y') }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Place of Birth</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">San Juan City</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->birth_place }}</div>
           </div>
         </div>
 
@@ -239,15 +239,15 @@
         <div class="grid grid-cols-3 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-1">Gender</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3"> Male</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->gender }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Civil Status</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Single </div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->civil_status }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-1">Citizenship</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Filipino </div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->citizenship }}</div>
           </div>
         </div>
       </div>
@@ -262,11 +262,11 @@
 
       <!-- Camera Boxes -->
       <div class="flex gap-6 mb-6">
-        <div class="w-60 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center">
-          <i data-lucide="camera" class="w-10 h-10 text-[#a2c4d9]"></i>
+        <div class="w-60 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center overflow-hidden">
+          <img src="{{ asset('storage/' . $user->valid_id_front) }}" alt="Valid ID Front" class="w-full h-full object-cover">
         </div>
-        <div class="w-60 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center">
-          <i data-lucide="camera" class="w-10 h-10 text-[#a2c4d9]"></i>
+        <div class="w-60 h-36 border-4 border-[#a2c4d9] rounded-xl flex items-center justify-center overflow-hidden">
+          <img src="{{ asset('storage/' . $user->valid_id_back) }}" alt="Valid ID Back" class="w-full h-full object-cover">
         </div>
       </div>
 
@@ -276,11 +276,11 @@
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-0">Contact No.</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">09284163795</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->contact_number }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-0">Email Address</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">juandelacruz@gmail.com</div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->email }}</div>
           </div>
         </div>
 
@@ -288,11 +288,11 @@
         <div class="grid grid-cols-2 gap-4">
           <div>
             <label class="block text-sm font-semibold mb-0">House/Unit No.,Street</label>
-           <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3"> 45-B Sen.Neptali St.</div>
+           <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">{{ $user->address }}</div>
           </div>
           <div>
             <label class="block text-sm font-semibold mb-0">Barangay</label>
-            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Daang Bakal </div>
+            <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Daang Bakal</div>
           </div>
         </div>
 
@@ -302,9 +302,7 @@
     <!-- Left container -->
     <div>
         <label class="block text-sm font-semibold mb-0">City/Municipality</label>
-        <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">
-            Mandaluyong
-        </div>
+        <div class="flex items-center bg-gray-200 text-gray-500 rounded-md h-10 text-sm font-medium px-3">Mandaluyong</div>
     </div>
 
     <!-- Right container -->
@@ -367,8 +365,8 @@
 
 
     // Default location (Mandaluyong City Hall)
-    const defaultLat = 14.5794;
-    const defaultLng = 121.0359;
+    const defaultLat = {{ $user->latitude ?? 14.5794 }};
+    const defaultLng = {{ $user->longitude ?? 121.0359 }};
 
     // Initialize map
     const map = L.map('map').setView([defaultLat, defaultLng], 16);
@@ -380,7 +378,7 @@
 
     // Create draggable marker
     let marker = L.marker([defaultLat, defaultLng], {
-        draggable: true
+        draggable: false // Set to false for view-only
     }).addTo(map);
 
     // Let staff/Admin drag or click to move marker

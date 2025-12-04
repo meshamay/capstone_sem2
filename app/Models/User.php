@@ -18,27 +18,28 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'resident_id',    // <-- Your auto-generated ID
+        'resident_id',
         'last_name',
         'first_name',
         'middle_name',
         'suffix',
-        'photo_path',     // <-- CORRECTED: Matches migration
+        'photo_path',
         'gender',
-        'age',            // <-- ADDED: Matches migration
+        'age',
         'civil_status',
-        'birthdate',            // <-- CORRECTED: Matches migration (date of birth)
+        'birthdate',
         'citizenship',
         'place_of_birth',
         'contact_number',
         'email',
-        'id_front_path',  // <-- CORRECTED: Matches migration
-        'id_back_path',   // <-- CORRECTED: Matches migration
+        'id_front_path',
+        'id_back_path',
         'address',
         'username',
         'password',
-        'user_type',      // <-- ADDED: For roles
-        'status',         // <-- CORRECTED: from 'registration_status' to 'status'
+        'user_type',
+        'role',       // <-- ADDED THIS so you can save 'super admin' role
+        'status',
     ];
 
     /**
@@ -59,7 +60,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
-        'birthdate' => 'date', // <-- CORRECTED: Casts the 'birthdate' column to a Carbon date object
+        'birthdate' => 'date',
     ];
 
     /**
@@ -71,12 +72,13 @@ class User extends Authenticatable
 
         // This event runs every time a new user is being created.
         static::creating(function ($user) {
-            // Check for the highest existing user ID (including archived ones) to prevent duplicates.
-            $maxId = self::withTrashed()->max('id') ?? 0;
-            $nextId = $maxId + 1;
-            
-            // Generate the resident ID in the 'RS-00001' format.
-            $user->resident_id = 'RS-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
+            // FIX: Only generate a Resident ID if one wasn't provided manually.
+            // This allows us to create 'SA-00001' for admins without it getting overwritten.
+            if (empty($user->resident_id)) {
+                $maxId = self::withTrashed()->max('id') ?? 0;
+                $nextId = $maxId + 1;
+                $user->resident_id = 'RS-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
+            }
         });
     }
 

@@ -9,30 +9,45 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
+    public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('last_name');
+
+            // --- System Identifiers ---
+            $table->string('resident_id')->nullable()->unique(); // e.g., RS-00001
+            $table->string('username')->unique();
+            $table->string('password');
+            $table->string('user_type')->default('resident'); // admin, super admin, resident
+            $table->string('role')->default('resident');      // resident, official
+            $table->string('status')->default('pending');     // pending, approved, archived, rejected
+
+            // --- Personal Information ---
             $table->string('first_name');
             $table->string('middle_name')->nullable();
+            $table->string('last_name');
             $table->string('suffix')->nullable();
-            $table->string('photo_path')->nullable();
+
             $table->string('gender');
             $table->integer('age');
             $table->string('civil_status');
-            $table->date('dob');
-            $table->string('citizenship')->nullable();
+            $table->date('birthdate'); // Matches $request->dob mapping in Controller
             $table->string('place_of_birth');
+            $table->string('citizenship')->nullable();
+
+            // --- Contact Information ---
             $table->string('contact_number');
-            $table->string('email')->unique()->nullable();
+            $table->string('email')->nullable()->unique();
+            $table->string('address');
+
+            // --- File Paths ---
+            $table->string('photo_path')->nullable();
             $table->string('id_front_path')->nullable();
             $table->string('id_back_path')->nullable();
-            $table->string('address');
-            $table->string('username')->unique();
-            $table->string('password');
+
+            // --- System Timestamps ---
             $table->rememberToken();
-            $table->softDeletes(); 
+            $table->softDeletes(); // Required for Archive functionality
             $table->timestamps();
         });
     }

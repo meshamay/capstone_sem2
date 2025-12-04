@@ -34,12 +34,17 @@ class LoginController extends Controller
 
             $user = Auth::user();
 
-            // 3. Check Status (Must be 'accepted')
-            if ($user->status !== 'accepted') {
+            // 3. Check Status (FIX: Changed 'accepted' to 'approved')
+            if ($user->status !== 'approved') {
                 Auth::logout();
-                $errorMessage = ($user->status === 'pending')
-                    ? 'Your account is pending admin approval. You cannot log in yet.'
-                    : 'This account is not active. Please contact an administrator.';
+
+                // Detailed error messages based on status
+                $errorMessage = match ($user->status) {
+                    'pending' => 'Your account is pending admin approval. You cannot log in yet.',
+                    'reject'  => 'Your registration was rejected. Please contact the administrator.',
+                    'archived' => 'This account has been archived.',
+                    default   => 'This account is not active. Please contact an administrator.'
+                };
 
                 return back()->withErrors(['username' => $errorMessage])->onlyInput('username');
             }

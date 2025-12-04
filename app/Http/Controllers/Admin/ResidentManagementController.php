@@ -8,71 +8,96 @@ use Illuminate\Http\Request;
 
 class ResidentManagementController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('check.admin');
-    }
-
+    /**
+     * Display the list of residents with filtering and statistics.
+     */
     public function index(Request $request)
     {
-        // 1. Fetch Stats for your Cards
-        $stats = [
-            'totalResidents' => User::where('user_type', 'resident')->count(),
-            'totalMale' => User::where('user_type', 'resident')->where('gender', 'Male')->count(),
-            'totalFemale' => User::where('user_type', 'resident')->where('gender', 'Female')->count(),
-            'totalArchived' => User::where('user_type', 'resident')->where('status', 'archived')->count(),
-        ];
+        // 1. Calculate Stats (Counts for the Cards)
+        // We use 'user_type' => 'resident' to ensure we don't count admins/staff
+        $totalResidents = User::where('user_type', 'resident')->count();
+        $maleCount      = User::where('user_type', 'resident')->where('gender', 'Male')->count();
+        $femaleCount    = User::where('user_type', 'resident')->where('gender', 'Female')->count();
+        $archivedCount  = User::where('user_type', 'resident')->where('status', 'archived')->count();
 
-        // 2. Fetch the Users for the Table
-        $query = User::query()->where('user_type', 'resident');
+        // 2. Start the Database Query
+        $query = User::where('user_type', 'resident');
 
-        // Optional: Search & Filter Logic
-        if ($request->search) {
-            $query->where(function ($q) use ($request) {
-                $q->where('first_name', 'LIKE', "%{$request->search}%")
-                    ->orWhere('last_name', 'LIKE', "%{$request->search}%")
-                    ->orWhere('resident_id', 'LIKE', "%{$request->search}%");
+        // --- SEARCH FILTER ---
+        if ($request->has('search') && $request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('first_name', 'LIKE', "%{$search}%")
+                    ->orWhere('last_name', 'LIKE', "%{$search}%")
+                    ->orWhere('resident_id', 'LIKE', "%{$search}%");
             });
         }
-        if ($request->status) {
-            $query->where('status', $request->status);
-        }
-        if ($request->gender) {
+
+        // --- GENDER FILTER ---
+        if ($request->has('gender') && $request->filled('gender')) {
             $query->where('gender', $request->gender);
         }
 
-        // Sort: Pending users first, then newest
-        $users = $query->orderByRaw("FIELD(status, 'pending', 'accepted', 'archived')")
-            ->latest()
-            ->paginate(10);
+        // --- STATUS FILTER ---
+        if ($request->has('status') && $request->filled('status')) {
+            $query->where('status', $request->status);
+        }
 
-        return view('admin.users.index', compact('users', 'stats'));
+        // 3. Fetch Data (Paginated)
+        // withQueryString() ensures filters are kept when you click "Next Page"
+        $users = $query->latest()->paginate(10)->withQueryString();
+
+        // 4. Return to View
+        return view('admin.users.index', compact(
+            'users',
+            'totalResidents',
+            'maleCount',
+            'femaleCount',
+            'archivedCount'
+        ));
     }
 
-    // --- ACTIONS ---
-
-    public function accept($id)
+    /**
+     * Display the specified user profile (The "View" Button).
+     */
+    public function show(User $user)
     {
-        User::where('id', $id)->update(['status' => 'accepted']);
-        return redirect()->back()->with('success', 'Resident approved successfully.');
-    }
-
-    public function archive($id)
-    {
-        User::where('id', $id)->update(['status' => 'archived']);
-        return redirect()->back()->with('success', 'Resident archived successfully.');
-    }
-
-    public function destroy($id)
-    {
-        User::destroy($id);
-        return redirect()->back()->with('success', 'Resident registration rejected.');
-    }
-
-    public function show($id)
-    {
-        $user = User::findOrFail($id);
         return view('admin.users.show', compact('user'));
+    }
+
+    /**
+     * Approve a user.
+     */
+    public function approve(User $user)
+    {
+        $user->update(['status' => 'approved']);
+        return back()->with('success', 'User approved successfully.');
+    }
+
+    /**
+     * Reject a user.
+     */
+    public function reject(User $user)
+    {
+        $user->update(['status' => 'reject']);
+        return back()->with('success', 'User registration rejected.');
+    }
+
+    /**
+     * Archive a user (Change status to 'archived').
+     */
+    public function archive(User $user)
+    {
+        $user->update(['status' => 'archived']);
+        return back()->with('success', 'User archived successfully.');
+    }
+
+    /**
+     * Permanently delete a user.
+     */
+    public function destroy(User $user)
+    {
+        $user->delete();
+        return redirect()->route('admin.users.index')->with('success', 'User deleted successfully.');
     }
 }

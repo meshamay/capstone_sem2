@@ -1,662 +1,305 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Document Request Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="//unpkg.com/alpinejs" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            poppins: ['Poppins', 'sans-serif'],
-            barlow: ['Barlow Semi Condensed', 'sans-serif'],
-          }
-        }
-      }
-    }
-    </script>
+@extends('layouts.app')
 
 
-</head>
-
-<body class="bg-gray-100 overflow-hidden" style="font-family: 'Poppins', sans-serif;">
-
-<!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
+@php
+    $hideLayout = true;
+@endphp
 
 
+@section('content')
 
-    <!-- LEFT SIDE: LOGOS + TEXT -->
-    <div class="flex items-center gap-4">
 
-        <!-- LOGOS SIDE BY SIDE (NO OVERLAP) -->
-        <div class="flex items-center space-x-3">
-        <label for="sidebar-toggle" class="cursor-pointer md:hidden">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </label>
-
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mandaluyong_seal.svg/1024px-Mandaluyong_seal.svg.png" alt="Mandaluyong Seal" class="w-12 h-12">
-        <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Seal" class="w-12 h-12 rounded-full object-cover">
-
-        <div>
-          <h1 class="text-xl font-semibold">Barangay Daang Bakal</h1>
-          <p class="text-lg font-semibold">Mandaluyong City</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- RIGHT SIDE: NOTIFICATION + PROFILE -->
-    <div class="flex items-center gap-6">
-
-        <!-- NOTIFICATION BELL -->
-
- <div class="flex items-center space-x-5">
-<div x-data="{ open: false }" class="relative">
-  <!-- Bell Icon Button -->
-  <button @click="open = !open" class="relative p-2 rounded-full hover:bg-gray-100">
-    <!-- Bell Icon -->
-    <svg xmlns="http://www.w3.org/2000/svg"
-         class="h-6 w-6 text-white-700"
-         fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002
-           6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67
-           6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595
-           1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
-    </svg>
-
-  </button>
-
-  <!-- Dropdown Panel -->
-  <div
-    x-show="open"
-    @click.outside="open = false"
-    class="absolute right-0 mt-3 w-80 bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden z-50">
-
-    <div class="p-4 border-b">
-      <h3 class="text-lg font-semibold text-gray-700">Notifications</h3>
-    </div>
-
-    <div class="max-h-96 overflow-y-auto">
-
-      <!-- Notification Item -->
-      <div class="p-4 border-b hover:bg-gray-50">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 flex items-center justify-center bg-yellow-100 rounded-full">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 8v4l3 3" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm text-gray-800">
-              Your complaint (CMP-T8634) has been received and is currently being processed.
-            </p>
-            <p class="text-xs text-gray-500 mt-1">Date Filed: 10/22/2025</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Another Item -->
-      <div class="p-4 border-b hover:bg-gray-50">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm text-gray-800">
-              Your document request is pending. Please wait for admin approval.
-            </p>
-            <p class="text-xs text-gray-500 mt-1">Date Requested: 10/20/2025</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Completed Item -->
-      <div class="p-4 hover:bg-gray-50">
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 flex items-center justify-center bg-green-100 rounded-full">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-sm text-gray-800">
-              Your document request has been completed. You may now claim it.
-            </p>
-            <p class="text-xs text-gray-500 mt-1">Date Completed: 09/15/2025</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- PROFILE SECTION -->
-          <div class="flex items-center pl-6 border-l border-blue-300/30 h-8">
-
-           <div class="text-right mr-3 hidden sm:block">
-              <p class="text-md font-bold text-white leading-none">Juan Dela Cruz</p>
-              <p class="text-xs text-blue-200 font-medium mt-1">Resident</p>
-          </div>
-          <div>
-              <a href="http://127.0.0.1:8000/user/profile" id="profileIcon"
-              class="h-10 w-10 rounded-full bg-white/10 border border-white/40 flex items-center justify-center text-white backdrop-blur-sm hover:bg-white/20 transition cursor-pointer">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
-        </a>
+<div id="registration-container">
+    <div class="relative min-h-screen w-full bg-cover bg-center" style="background-image: url('https://media.karousell.com/media/photos/products/2025/3/4/lot_for_sale_in_barangay_daang_1741074654_b1a72035');">
+        <div class="absolute inset-0 z-10 bg-white/70"></div>
+        <div class="relative z-20 flex min-h-screen w-full items-center justify-center p-4">
+            <form id="registration-form" class="w-full" novalidate>
+                <div id="step-1" class="mx-auto max-w-4xl">
+                    <div class="flex max-h-[90vh] flex-col overflow-hidden rounded-2xl bg-gray-100">
+                        <div class="flex shrink-0 items-center bg-[#134573CC] p-4">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Logo" class="mr-4 h-12 w-12 rounded-full">
+                            <h1 class="font-barlow text-xl font-semibold text-[#FFFFFF]">Barangay Daang Bakal</h1>
+                        </div>
+                        <div class="overflow-y-auto p-6">
+                            <h3 class="mb-4 text-2xl font-semibold text-[#000000]">PERSONAL INFORMATION</h3>
+                            <p class="mb-4 text-sm text-[#000000]">All fields marked with <span class="text-[#F01136E6]">*</span> are required.</p>
+                            <div class="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
+                                <div>
+                                    <label for="last_name" class="mb-1 block text-sm font-medium text-[#000000]">Last Name <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="text" name="last_name" id="last_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                </div>
+                                <div class="row-span-3">
+                                    <label for="photo-upload" id="photo-upload-label" class="relative flex h-full w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 border-[#A2C4D9] bg-gray-200 transition hover:bg-gray-300">
+                                        <div class="upload-placeholder-content text-center">
+                                            <svg class="mx-auto h-10 w-10 text-[#66AABB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.437 4h3.126a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                            <span class="mt-2 text-sm text-[#00000080]">Upload 1 x 1 Photo <span class="text-[#F01136E6]">*</span></span>
+                                        </div>
+                                    </label>
+                                    <input id="photo-upload" name="photo" type="file" class="hidden" accept="image/*" required>
+                                </div>
+                                <div>
+                                    <label for="first_name" class="mb-1 block text-sm font-medium text-[#000000]">First Name <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="text" name="first_name" id="first_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                </div>
+                                <div>
+                                    <label for="middle_name" class="mb-1 block text-sm font-medium text-[#000000]">Middle Name</label>
+                                    <input type="text" name="middle_name" id="middle_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0">
+                                </div>
+                                <div>
+                                    <label for="suffix" class="mb-1 block text-sm font-medium text-[#000000]">Suffix</label>
+                                    <input type="text" name="suffix" id="suffix" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0">
+                                </div>
+                                <div>
+                                    <label for="gender" class="mb-1 block text-sm font-medium text-[#000000]">Gender <span class="text-[#F01136E6]">*</span></label>
+                                    <select name="gender" id="gender" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-[#000000] invalid:text-gray-500 focus:outline-none focus:ring-0" required>
+                                        <option value="" disabled selected>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Male">Non Binary</option>
+                                        <option value="Female">Prefer not to say</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="age" class="mb-1 block text-sm font-medium text-[#000000]">Age <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="number" name="age" id="age" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" required>
+                                </div>
+                                <div>
+                                    <label for="civil_status" class="mb-1 block text-sm font-medium text-[#000000]">Civil Status <span class="text-[#F01136E6]">*</span></label>
+                                    <select name="civil_status" id="civil_status" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-[#000000] invalid:text-gray-500 focus:outline-none focus:ring-0" required>
+                                        <option value="" disabled selected>Select Civil Status</option>
+                                        <option value="Single">Single</option>
+                                        <option value="Married">Married</option>
+                                        <option value="Widowed">Widowed</option>
+                                        <option value="Divorced">Divorced</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="dob" class="mb-1 block text-sm font-medium text-[#000000]">Date of Birth <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="date" name="dob" id="dob" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 text-[#000000] invalid:text-gray-500 focus:outline-none focus:ring-0" required>
+                                </div>
+                                <div>
+                                    <label for="citizenship" class="mb-1 block text-sm font-medium text-[#000000]">Citizenship</label>
+                                    <input type="text" name="citizenship" id="citizenship" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0">
+                                </div>
+                                <div>
+                                    <label for="place_of_birth" class="mb-1 block text-sm font-medium text-[#000000]">Place of Birth <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="text" name="place_of_birth" id="place_of_birth" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex shrink-0 justify-end gap-3 p-4">
+                            <button type="button" class="rounded-lg bg-[#A2C4D9C7] px-3 py-1.5 text-sm font-semibold text-[#000000]">CANCEL</button>
+                            <button id="next-button" type="button" class="rounded-lg bg-[#A2C4D9C7] px-5 py-1.5 text-sm font-semibold text-[#000000]">NEXT</button>
+                        </div>
                     </div>
-              </div>
+                </div>
+
+
+                <div id="step-2" class="mx-auto hidden max-w-4xl">
+                    <div class="flex max-h-[90vh] flex-col overflow-hidden rounded-2xl bg-gray-100">
+                        <div class="flex shrink-0 items-center bg-[#134573CC] p-4">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Logo" class="mr-4 h-12 w-12 rounded-full">
+                            <h1 class="font-barlow text-xl font-semibold text-[#FFFFFF]">Barangay Daang Bakal</h1>
+                        </div>
+                        <div class="overflow-y-auto p-6">
+                            <h3 class="mb-4 text-2xl font-semibold text-[#000000]">CONTACT INFORMATION</h3>
+                             <p class="mb-4 text-sm text-[#000000]">All fields marked with <span class="text-[#F01136E6]">*</span> are required.</p>
+                            <div class="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
+                                <div class="flex flex-col space-y-4">
+                                    <div>
+                                        <label for="contact_number" class="mb-1 block text-sm font-medium text-[#000000]">Contact Number <span class="text-[#F01136E6]">*</span></label>
+                                        <div class="relative">
+                                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"><span>+63</span></div>
+                                            <input type="tel" name="contact_number" id="contact_number" class="h-10 w-full rounded-md border border-gray-300 py-2 pl-12 pr-3 focus:outline-none focus:ring-0" maxlength="10" inputmode="numeric" required>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="email" class="mb-1 block text-sm font-medium text-[#000000]">Email Address</label>
+                                        <input type="email" name="email" id="email" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0">
+                                    </div>
+                                </div>
+                                <div class="flex flex-col space-y-4">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <label for="id-front-upload" id="id-front-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 border-[#A2C4D9] bg-gray-200 text-center hover:bg-gray-300">
+                                            <div class="upload-placeholder-content">
+                                                <svg class="mx-auto h-8 w-8 text-[#66AABB]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" /></svg>
+                                                <span class="mt-2 text-sm text-[#00000080]">Upload Front Photo <span class="text-[#F01136E6]">*</span></span>
+                                            </div>
+                                        </label>
+                                        <input type="file" name="id_front" id="id-front-upload" class="hidden" accept="image/*" required>
+                                        <label for="id-back-upload" id="id-back-label" class="relative flex h-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border-4 border-[#A2C4D9] bg-gray-200 text-center hover:bg-gray-300">
+                                            <div class="upload-placeholder-content">
+                                                <svg class="mx-auto h-8 w-8 text-[#66AABB]" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" /><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" /></svg>
+                                                <span class="mt-2 text-sm text-[#00000080]">Upload Back Photo <span class="text-[#F01136E6]">*</span></span>
+                                            </div>
+                                        </label>
+                                        <input type="file" name="id_back" id="id-back-upload" class="hidden" accept="image/*" required>
+                                    </div>
+                                    <p class="px-1 text-justify text-xs text-[#00000080]">All government-issued valid IDs are accepted. For students, present a School ID. For applicants below 5 years old, a Certificate of Live Birth is required. Accepted file formats are JPG or PNG, with a maximum file size of 5 MB.</p>
+                                </div>
+                                <div>
+                                    <label for="address" class="mb-1 block text-sm font-medium text-[#000000]">House/Unit Number, Street <span class="text-[#F01136E6]">*</span></label>
+                                    <input type="text" name="address" id="address" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                </div>
+                            </div>
+                            <div class="pt-6">
+                                <h3 class="mb-4 text-2xl font-semibold text-[#000000]">ACCOUNT CONFIRMATION</h3>
+                                <div class="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-3">
+                                    <div>
+                                        <label for="username" class="mb-1 block text-sm font-medium text-[#000000]">User Name <span class="text-[#F01136E6]">*</span></label>
+                                        <input type="text" name="username" id="username" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                    </div>
+                                    <div>
+                                        <label for="password" class="mb-1 block text-sm font-medium text-[#000000]">Password <span class="text-[#F01136E6]">*</span></label>
+                                        <input type="password" name="password" id="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                    </div>
+                                    <div>
+                                        <label for="password_confirmation" class="mb-1 block text-sm font-medium text-[#000000]">Confirm Password <span class="text-[#F01136E6]">*</span></label>
+                                        <input type="password" name="password_confirmation" id="password_confirmation" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-0" required>
+                                    </div>
+                                </div>
+                                <p class="mt-2 text-xs text-[#00000080]">Password must be at least 8 characters long and include an uppercase letter, lowercase letter, number, and special character.</p>
+                            </div>
+                            <div class="mt-6 flex items-center">
+                                <input id="agree" name="agree" type="checkbox" class="h-4 w-4 rounded text-[#000000] focus:ring-[#000000]" required>
+                                <label for="agree" class="ml-2 block text-sm text-[#000000]">I have read and agree to the collection and use of my personal information as described in the
+                                <a href="/privacy-policy" target="_blank" class="text-blue-600 underline">Privacy Policy</a>.</label>
+                            </div>
+                        </div>
+                        <div class="flex shrink-0 justify-end gap-3 p-4">
+                            <button id="back-button" type="button" class="rounded-lg bg-[#A2C4D9C7] px-5 py-1.5 text-sm font-semibold text-[#000000]">BACK</button>
+                            <button type="submit" class="rounded-lg bg-[#239549C7] px-5 py-1.5 text-sm font-semibold uppercase tracking-wide text-[#000000]">SUBMIT REGISTRATION</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div id="success-page" class="hidden fixed inset-0 z-50">
+    <div class="absolute inset-0 w-full h-full bg-cover bg-center" style="background-image: url('https://media.karousell.com/media/photos/products/2025/3/4/lot_for_sale_in_barangay_daang_1741074654_b1a72035');"></div>
+    <div class="absolute inset-0 z-10 bg-white/70"></div>
+    <div class="relative z-20 flex h-full w-full items-center justify-center p-4">
+        <div class="bg-gray-100 w-full max-w-md rounded-2xl shadow-xl p-10 text-center">
+            <div class="flex justify-center mb-4">
+                <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                </div>
             </div>
+
+
+            <h2 class="font-extrabold text-xl mb-3 text-[#000000] tracking-wide">
+                Thank you for registering! Your information has been submitted successfully!
+            </h2>
+
+
+            <p class="text-sm text-[#000000] leading-relaxed mb-1">
+                Please wait for the admins approval before you can access your account.
+            </p>
+
+
+            <p class="text-sm text-[#000000] leading-relaxed">
+                You will receive an email or text message once your registration is approved.
+            </p>
+            <br>
+            <button id="close-button"
+                class="rounded-lg bg-[#A2C4D9C7] px-5 py-1.5 text-sm font-semibold text-[#000000]">
+                CLOSE
+            </button>
         </div>
-      </div>
-    </nav>
-
-  <!-- PAGE CONTENT -->
-
-<div id="pageContent" class="max-w-6xl mx-auto p-8 mt-[90px] transition-all duration-300">
-
-<!-- Status Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
-
-  <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalMale">0</p>
-      <p class="text-medium font-semibold text-black mt-1">PENDING</p>
-  </div>
-
-  <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalFemale">0</p>
-      <p class="text-medium font-semibold text-black mt-1">IN PROGRESS</p>
-  </div>
-
-  <div class="p-5 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalArchived">0</p>
-      <p class="text-medium font-semibold text-black mt-1">COMPLETED</p>
-  </div>
-
+    </div>
 </div>
 
 
-
-    <!-- Dropdown and Table -->
-    <div class="flex justify-between items-center mb-5 relative">
-      <h3 class="text-lg font-bold text-gray-800">List of Document Request</h3>
-
-      <div class="relative inline-block text-left">
-        <button id="dropdownButton" class="bg-[#A2C4D9] text-black px-4 py-2 text-sm rounded-md font-semibold hover:bg-[#cbd4e0] focus:outline-none">
-          Document Request⏷
-        </button>
-
-        <div id="dropdownMenu" class="hidden absolute mt-2 w-full bg-white border border-gray-300 rounded-md shadow-lg z-50">
-          <ul class="text-gray-700 text-sm">
-            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalCertificate')">Barangay Certificate</li>
-            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalClearance')">Barangay Clearance</li>
-            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalIndigency')">Barangay Indigency</li>
-            <li class="px-4 py-2 hover:bg-white hover:text-[#A2C4D9] cursor-pointer" onclick="openModal('modalResidency')">Barangay Residency</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  <!-- Table -->
-  <div class="bg-white shadow-lg rounded-xl overflow-hidden">
-  <table class="table table-zebra w-full text-md border-collapse">
-    <thead style="background-color: #134573; color: white;">
-      <tr class="text-sm whitespace-nowrap">
-            <th class="px-4 py-2 border-b border-gray-200">TRANSACTION ID</th>
-            <th class="px-4 py-2 border-b border-gray-200">LAST NAME</th>
-            <th class="px-4 py-2 border-b border-gray-200">FIRST NAME</th>
-            <th class="px-4 py-2 border-b border-gray-200">DOCUMENT TYPE</th>
-            <th class="px-4 py-2 border-b border-gray-200">PURPOSE</th>
-            <th class="px-4 py-2 border-b border-gray-200">DATE REQUESTED</th>
-            <th class="px-4 py-2 border-b border-gray-200">STATUS</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="text-sm font-thin text-center">
-            <td class="px-4 py-2 border-b border-gray-200">DOC-RC-I7391</td>
-            <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
-            <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-            <td class="px-4 py-2 border-b border-gray-200">Resident Certificate</td>
-            <td class="px-4 py-2 border-b border-gray-200">Employment</td>
-            <td class="px-4 py-2 border-b border-gray-200">10/20/2025</td>
-            <td class="px-4 py-2 border-b border-gray-200 text-yellow-600 font-medium">Pending</td>
-          </tr>
-          <tr class="text-sm font-thin text-center">
-            <td class="px-4 py-2 border-b border-gray-200">DOC-BC-X2057</td>
-            <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
-            <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-            <td class="px-4 py-2 border-b border-gray-200">Barangay Certificate</td>
-            <td class="px-4 py-2 border-b border-gray-200">Good Moral Character</td>
-            <td class="px-4 py-2 border-b border-gray-200">09/15/2025</td>
-            <td class="px-4 py-2 border-b border-gray-200 text-green-600 font-medium">Completed</td>
-          </tr>
-      </table>
-    </div>
-
-    <!-- Back Button -->
-    <div id="backButton" class="flex justify-end mt-40">
-      <a href="http://127.0.0.1:8000/user/homepage">
-      <button class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
-        BACK
-      </button>
-      </a>
-    </div>
-  </div>
-
-  <!-- =============================== -->
-  <!-- MODALS -->
-  <!-- =============================== -->
-
- <!-- MODAL 1: Barangay Certificate -->
-<div id="modalCertificate" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
-
-    <!-- Header -->
-    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
-      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
-    </div>
-
-    <!-- Body -->
-    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
-
-
-      <div>
-        <h2 class="text-center text-medium font-bold mb-10 text-gray-900">
-          APPLICATION FORM FOR BARANGAY CERTIFICATE
-        </h2>
-
-        <form class="space-y-8">
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
-            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
-              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
-              <option value="" disabled selected hidden>Select</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-        <br>
-          <div class="flex items-start mb-6">
-            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
-            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
-          </div>
-        </form>
-      </div>
-
-
-      <!-- Footer buttons -->
-      <div class="flex justify-end gap-2 mt-6">
-        <button type="button" onclick="closeModal('modalCertificate')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
-        <button type="button" onclick="submitRequest('modalCertificate')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-
-  <!-- MODAL 2: Barangay Clearance -->
-  <div id="modalClearance" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
-
-     <!-- Header -->
-    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
-      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
-    </div>
-
-    <!-- Body -->
-    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
-
-
-      <div>
-        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
-          APPLICATION FORM FOR BARANGAY CLEARANCE
-        </h2>
-
-        <form class="space-y-8">
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
-            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
-              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
-              <option value="" disabled selected hidden>Select</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-        <br>
-          <div class="flex items-start mb-6">
-            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
-            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
-          </div>
-        </form>
-      </div>
-
-      <!-- Footer buttons -->
-            <div class="flex justify-end gap-2 mt-6">
-        <button type="button" onclick="closeModal('modalClearance')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
-        <button type="button" onclick="submitRequest('modalClearance')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
-      </div>
-
-    </div>
-  </div>
-</div>
-<!-- MODAL 3: Indigency -->
- <div id="modalIndigency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
-
-   <!-- Header -->
-    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
-      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
-    </div>
-
-    <!-- Body -->
-    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
-
-
-      <div>
-        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
-          APPLICATION FORM FOR BARANGAY INDIGENCY
-        </h2>
-
-        <form class="space-y-8">
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">
-                Certificate of being<br>
-                <span class="text-gray-800 inline">Indigent:</span>
-            </label>
-            <select id="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
-              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
-              <option value="" disabled selected hidden>Select</option>
-              <option value="">Medical</option>
-              <option value="">Educational</option>
-              <option value="">Burial</option>
-              <option value="">Legal</option>
-              <option value="">Financial</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Other Purpose: </label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Proof of Request:</label>
-            <input type="file" class="w-[57%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-          <br>
-          <div class="flex items-start mt-2">
-            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
-            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
-          </div>
-        </form>
-      </div>
-
-       <!-- Footer buttons -->
-            <div class="flex justify-end gap-2 mt-6">
-        <button type="button" onclick="closeModal('modalIndigency')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
-        <button type="button" onclick="submitRequest('modalIndigency')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-  <!-- MODAL 4: Barangay Residency -->
-  <div id="modalResidency" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/50">
-  <div class="bg-[#f5f0e8] border border-black w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
-
-     <!-- Header -->
-    <div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
-      <h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
-    </div>
-
-    <!-- Body -->
-    <div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
-
-
-      <div>
-        <h2 class="text-center text-medium font-bold mb-8 text-gray-800">
-          APPLICATION FORM FOR BARANGAY RESIDENCY
-        </h2>
-
-        <form class="space-y-8">
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Valid ID Number:</label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Registered Voter:</span></label>
-            <select id="levelOfUrgency" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-400"
-              onchange="this.classList.remove('text-gray-400'); this.classList.add('text-gray-900');">
-              <option value="" disabled selected hidden>Select</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
-            <input type="text" placeholder="" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
-          </div>
-        <br>
-          <div class="flex items-start mb-6">
-            <input type="checkbox" class="mt-0.9 mr-2 border-gray-400 rounded">
-            <label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
-          </div>
-        </form>
-      </div>
-
-      <!-- Footer buttons -->
-            <div class="flex justify-end gap-2 mt-6">
-        <button type="button" onclick="closeModal('modalResidency')" class="bg-[#A2C4D9] hover:bg-gray-400 text-gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">CANCEL</button>
-        <button type="button" onclick="submitRequest('modalResidency')" class="bg-green-600 hover:bg-green-700 gray-900 px-4 py-1.5 rounded-md text-[10px] font-bold">SUBMIT</button>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- SUCCESS MODAL -->
-<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none items-center justify-center z-50">
-
-  <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
-
-      <div class="flex justify-center mb-4">
-        <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-      </div>
-
-      <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">
-        REQUEST SUBMITTED SUCCESSFULLY!
-      </h2>
-
-      <p class="text-xs text-black leading-relaxed mb-1">
-        Thank you, your Document Request has been received.
-      </p>
-     <br>
-      <p class="text-xs text-black leading-relaxed">
-        Your request will be processed within 1 day. You may claim your
-        document at the barangay once it’s ready for release.
-      </p>
-
-      <button onclick="closeSuccessModal()"
-              class="mt-7 bg-[#A2C4D9] hover:bg-[#94B8CC] px-7 py-1 rounded-2xl text-sm font-semibold text-black transition">
-        CLOSE
-      </button>
-  </div>
-
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- <!-- =============================== -->
-  <!-- JavaScript -->
-  <!-- =============================== -->
 
 <script>
-const dropdownButton = document.getElementById('dropdownButton');
-const dropdownMenu = document.getElementById('dropdownMenu');
-const pageContent = document.getElementById('pageContent');
+    document.addEventListener('DOMContentLoaded', function () {
+        const registrationContainer = document.getElementById('registration-container');
+        const successPage = document.getElementById('success-page');
+        const registrationForm = document.getElementById('registration-form');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
 
-// Dropdown toggle
-dropdownButton.addEventListener('click', (e) => {
-  e.stopPropagation();
-  dropdownMenu.classList.toggle('hidden');
-});
 
-// Close dropdown when clicking outside
-window.addEventListener('click', (e) => {
-  if (!dropdownButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
-    dropdownMenu.classList.add('hidden');
-  }
-});
+        function createImagePreviewHandler(inputId, labelId) {
+            const input = document.getElementById(inputId);
+            const label = document.getElementById(labelId);
+            if (!input || !label) return;
 
-// Open modal and add blur to background
-function openModal(id) {
-  const modal = document.getElementById(id);
-  modal.classList.remove('hidden');
-  pageContent.classList.add('blur-sm'); // Add slight blur
-  dropdownMenu.classList.add('hidden');
-}
 
-// Close modal and remove blur if no other modals are open
-function closeModal(id) {
-  const modal = document.getElementById(id);
-  modal.classList.add('hidden');
+            input.addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (!file) return;
 
-  // Check if any other modals are still open
-  const anyOpen = Array.from(document.querySelectorAll('[id^="modal"]'))
-                        .some(mod => !mod.classList.contains('hidden'));
-  if (!anyOpen) {
-    pageContent.classList.remove('blur-sm');
-  }
-}
 
-// Close modal if user clicks outside modal content
-document.querySelectorAll('[id^="modal"]').forEach(modal => {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeModal(modal.id);
-    }
-  });
-});
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    label.innerHTML = `<img src="${e.target.result}" class="absolute inset-0 h-full w-full rounded-lg object-cover">`;
+                    label.classList.remove('items-center', 'justify-center');
+                    label.classList.add('p-0');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
 
-// Submit request: close modal and show success modal
-function submitRequest(modalId) {
-  closeModal(modalId);
-  document.getElementById("successModal").classList.remove("hidden");
-  pageContent.classList.add('blur-sm'); // keep blur while success modal is open
-}
+        function validateFields(fieldIds) {
+            for (const id of fieldIds) {
+                const field = document.getElementById(id);
+                if (!field.checkValidity()) {
+                    field.reportValidity();
+                    return false;
+                }
+            }
+            return true;
+        }
 
-// Close success modal and remove blur
-function closeSuccessModal() {
-  document.getElementById("successModal").classList.add("hidden");
-  pageContent.classList.remove('blur-sm');
-}
 
-// Profile icon redirect
-document.addEventListener('DOMContentLoaded', () => {
-  const profileIcon = document.getElementById('profileIcon');
-  if (profileIcon) {
-    profileIcon.addEventListener('click', () => {
-      console.log('Profile icon clicked! Redirecting...');
-      window.location.href = 'user-profile';
+        createImagePreviewHandler('photo-upload', 'photo-upload-label');
+        createImagePreviewHandler('id-front-upload', 'id-front-label');
+        createImagePreviewHandler('id-back-upload', 'id-back-label');
+
+
+        document.getElementById('next-button').addEventListener('click', () => {
+            const step1Fields = ['last_name', 'first_name', 'photo-upload', 'gender', 'age', 'civil_status', 'dob', 'place_of_birth'];
+            if (validateFields(step1Fields)) {
+                step1.classList.add('hidden');
+                step2.classList.remove('hidden');
+            }
+        });
+
+
+        document.getElementById('back-button').addEventListener('click', () => {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+        });
+
+
+        registrationForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const step2Fields = ['contact_number', 'id-front-upload', 'id-back-upload', 'address', 'username', 'password', 'password_confirmation', 'agree'];
+            if (validateFields(step2Fields)) {
+                registrationContainer.classList.add('hidden');
+                successPage.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('close-button').addEventListener('click', () => {
+            window.location.href = '/';
+        });
+
+
+        ['age', 'contact_number'].forEach(id => {
+            const inputElement = document.getElementById(id);
+            if (inputElement) {
+                inputElement.addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+            }
+        });
     });
-  }
-});
-
-// Back button redirect
-document.addEventListener('DOMContentLoaded', () => {
-  const backButton = document.getElementById('backButton');
-  if (backButton) {
-    backButton.addEventListener('click', () => {
-      window.location.href = 'user-homepage';
-    });
-  }
-});
 </script>
-
-
-
-</body>
-
-</html>
+@endsection

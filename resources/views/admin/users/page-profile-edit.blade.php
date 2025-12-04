@@ -90,7 +90,7 @@
     <div class="max-h-96 overflow-y-auto">
 
       <!-- Notification Item -->
-      <div class="p-4 border-b hover:bg-gray-50">
+      <div class="p-4 border-b hover:bg-gray-50"> 
         <div class="flex items-start gap-3">
           <div class="w-8 h-8 flex items-center justify-center bg-yellow-100 rounded-full">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600"
