@@ -236,18 +236,18 @@
       </table>
     </div>
 
-    <div class="flex justify-end mt-40">
-  <button onclick="window.location.href='/user/homepage'"
-        class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
-  BACK
-</button>
+  <div class="flex justify-end mt-40">
+    <a href="{{ route('home') }}">
+        <button type="button"
+                class="bg-[#A2C4D9] hover:bg-[#94B8CC] text-xs text-black font-extrabold px-6 py-1.5 rounded-md transition-all duration-200 shadow-sm">
+            BACK
+        </button>
+    </a>
+</div>
 
-    </div>
-  </div>
-
-
+</div>
   <!-- MODAL: General Complaint -->
-  <div id="modalGeneralComplaint" class="hidden fixed inset-0 items-center justify-center z-50 bg-black/40 backdrop-blur-sm">
+  <div id="modalGeneralComplaint" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/40 backdrop-blur-sm">
     <div class="bg-[#f5f0e8] w-[520px] rounded-3xl border border-black overflow-hidden flex flex-col pointer-events-auto">
 
       <!-- Header -->
@@ -347,7 +347,7 @@
 </div>
 
   <!-- SUCCESS MODAL -->
-<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none items-center justify-center z-50">
+<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
 
   <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 
@@ -406,22 +406,16 @@
   <script>
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
-      document.getElementById('pageContent').classList.add('blur-sm');
     }
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
-      const anyOpen = Array.from(document.querySelectorAll('[id^="modal"]'))
-                       .some(mod => !mod.classList.contains('hidden'));
-      if (!anyOpen) document.getElementById('pageContent').classList.remove('blur-sm');
     }
     function submitRequest(modalId) {
       closeModal(modalId);
       document.getElementById("successModal").classList.remove("hidden");
-      document.getElementById('pageContent').classList.add('blur-sm');
     }
     function closeSuccessModal() {
       document.getElementById("successModal").classList.add("hidden");
-      document.getElementById('pageContent').classList.remove('blur-sm');
     }
 
     function toggleSpecifyField() {

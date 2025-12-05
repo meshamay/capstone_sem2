@@ -52,22 +52,37 @@ Route::post('/register/submit', [RegisterController::class, 'registerUser'])->na
 
 // ---------------------- LOGGED-IN RESIDENT ROUTES ----------------------
 Route::middleware(['auth'])->group(function () {
+
+    // 1. PRIMARY USER HOMEPAGE (Homepage button on login redirects here)
     Route::get('/home', function () {
-        return view('user-homepage');
-    })->name('home');
+        return view('user.homepage.index');
+    })->name('home'); // <- Used by LoginController
 
+    // Secondary route for the homepage (If needed)
     Route::get('/user-homepage', function () {
-        return view('user-homepage');
+        return view('user.homepage.index');
     });
 
-    Route::get('/user-profile', function () {
-        return view('user-profile');
-    });
+    // 2. USER PROFILE
+    Route::get('/user/profile', function () {
+        return view('user-profile'); // Assuming your file is resources/views/user-profile.blade.php
+    })->name('user.profile');
 
-    Route::get('/user-document-request', function () {
-        return view('user-document-request');
-    });
-    // Route::post('/user/document-request', [DocumentRequestController::class, 'store'])->name('user.document.store');
+    // 3. DOCUMENT REQUESTS DASHBOARD (Connected to homepage link)
+    Route::get('/user/document-requests', function () {
+        // Maps to: resources/views/user/document-requests/index.blade.php
+        return view('user.document-requests.index');
+    })->name('user.documents.index');
+
+    // 4. COMPLAINTS DASHBOARD (Connected to homepage link)
+    Route::get('/user/complaints', function () {
+        // Maps to: resources/views/user/complaints/index.blade.php
+        return view('user.complaints.index');
+    })->name('user.complaints.index');
+
+    // If you add a POST route for document submission later:
+    // Route::post('/user/document-request/store', [DocumentRequestController::class, 'store'])->name('user.document.store');
+
 });
 
 // ---------------------- ADMIN ROUTES ----------------------
