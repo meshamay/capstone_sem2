@@ -4,12 +4,14 @@ use Illuminate\Support\Facades\Route;
 use Carbon\Carbon;
 use App\Models\Announcement;
 
-// Controllers
+// --- CONTROLLERS ---
 use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\User\DocumentRequestController;
+use App\Http\Controllers\User\UserProfileController;
+use App\Http\Controllers\User\UserHomepageController;
 use App\Http\Controllers\Admin\DashboardController;
-// Note: Ensure this controller name matches your actual file (UserController vs ResidentManagementController)
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
 use App\Http\Controllers\Admin\OfficialController;
@@ -21,98 +23,102 @@ use App\Http\Controllers\Admin\AnnouncementController;
 |--------------------------------------------------------------------------
 */
 
-// ---------------------- PUBLIC ROUTES ----------------------
+// ========================================================================
+// 1. PUBLIC ROUTES (No Login Required)
+// ========================================================================
+
 Route::get('/', function () {
     $now = Carbon::today();
-
     $announcements = Announcement::where('status', 'active')
         ->where('start_date', '<=', $now)
         ->where('end_date', '>=', $now)
         ->latest()
         ->get();
 
-    return view('welcome', compact('announcements'));
+    return view('landing', compact('announcements'));
 })->name('landing');
 
 Route::get('/privacy-policy', function () {
     return view('pages.privacy-policy');
 })->name('privacy.policy');
 
-// ---------------------- AUTH ROUTES ----------------------
+// --- AUTHENTICATION ---
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// ---------------------- REGISTRATION ROUTES ----------------------
+// --- REGISTRATION ---
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register/step1', [RegisterController::class, 'processStep1'])->name('register.step1.submit');
+Route::get('/register/back', [RegisterController::class, 'backToStep1'])->name('register.back');
+Route::post('/register/submit', [RegisterController::class, 'register'])->name('register.submit');
 
-// We don't need step1/back routes anymore because JS handles the tabs.
-// We only need the final submit route pointing to our new 'registerUser' method.
-Route::post('/register/submit', [RegisterController::class, 'registerUser'])->name('register.submit');
-
-// ---------------------- LOGGED-IN RESIDENT ROUTES ----------------------
+// ========================================================================
+// 2. LOGGED-IN RESIDENT ROUTES
+// ========================================================================
 Route::middleware(['auth'])->group(function () {
 
-    // 1. PRIMARY USER HOMEPAGE (Homepage button on login redirects here)
-    Route::get('/home', function () {
-        return view('user.homepage.index');
-    })->name('home'); // <- Used by LoginController
+    // --- USER HOMEPAGE (Dashboard) ---
+    // Points to: UserHomepageController@index
+    // View: resources/views/user/homepage/index.blade.php
+    Route::get('/home', [UserHomepageController::class, 'index'])
+        ->name('home');
 
-    // Secondary route for the homepage (If needed)
+    // Alias redirect
     Route::get('/user-homepage', function () {
-        return view('user.homepage.index');
+        return redirect()->route('home');
     });
 
-    // 2. USER PROFILE
-    Route::get('/user/profile', function () {
-        return view('user-profile'); // Assuming your file is resources/views/user-profile.blade.php
-    })->name('user.profile');
+    // Group all user-related routes
+    Route::prefix('user')->name('user.')->group(function () {
 
-    // 3. DOCUMENT REQUESTS DASHBOARD (Connected to homepage link)
-    Route::get('/user/document-requests', function () {
-        // Maps to: resources/views/user/document-requests/index.blade.php
-        return view('user.document-requests.index');
-    })->name('user.documents.index');
+        // --- USER PROFILE ---
+        Route::get('/profile', [UserProfileController::class, 'index'])->name('profile');
+        Route::put('/profile', [UserProfileController::class, 'update'])->name('profile.update');
 
-    // 4. COMPLAINTS DASHBOARD (Connected to homepage link)
-    Route::get('/user/complaints', function () {
-        // Maps to: resources/views/user/complaints/index.blade.php
-        return view('user.complaints.index');
-    })->name('user.complaints.index');
+        // --- DOCUMENT REQUESTS ---
+        Route::get('/document-requests', function () {
+            return view('user.document-requests.index');
+        })->name('document-requests.index');
 
-    // If you add a POST route for document submission later:
-    // Route::post('/user/document-request/store', [DocumentRequestController::class, 'store'])->name('user.document.store');
+        Route::post('/document-requests', [DocumentRequestController::class, 'store'])
+            ->name('document-requests.store');
 
+        // --- COMPLAINTS ---
+        Route::get('/complaints', function () {
+            return view('user.complaints.index');
+        })->name('complaints.index');
+        
+        // If needed later:
+        // Route::post('/complaints', [ComplaintController::class, 'store'])->name('complaints.store');
+    });
 });
 
-// ---------------------- ADMIN ROUTES ----------------------
-Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->group(function () {
+// ========================================================================
+// 3. ADMIN ROUTES
+// ========================================================================
+Route::middleware(['auth', 'check.admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    // Dashboard
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        // --- DASHBOARD ---
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // ---------------------- USER MANAGEMENT ----------------------
-    // Note: Make sure ResidentManagementController matches the 'UserController' code you shared earlier.
-    Route::prefix('users')->name('users.')->group(function () {
-        Route::get('/', [ResidentManagementController::class, 'index'])->name('index');
-        Route::get('{user}', [ResidentManagementController::class, 'show'])->name('show');
+        // --- USERS MANAGEMENT ---
+        Route::get('/users', [ResidentManagementController::class, 'index'])->name('users.index');
+        Route::get('/users/{id}', [ResidentManagementController::class, 'show'])->name('users.show');
 
         // Actions
-        Route::patch('{user}/approve', [ResidentManagementController::class, 'approve'])->name('approve');
-        Route::patch('{user}/reject', [ResidentManagementController::class, 'reject'])->name('reject');
+        Route::put('/users/{id}/accept', [ResidentManagementController::class, 'accept'])->name('users.accept');
+        Route::put('/users/{id}/archive', [ResidentManagementController::class, 'archive'])->name('users.archive');
+        Route::delete('/users/{id}', [ResidentManagementController::class, 'destroy'])->name('users.destroy');
 
-        // Changed to DELETE to match the form method in the Modal
-        Route::delete('{user}/archive', [ResidentManagementController::class, 'archive'])->name('archive');
+        // --- DOCUMENT REQUESTS ---
+        Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.page');
 
-        // Permanent Delete
-        Route::delete('{user}', [ResidentManagementController::class, 'destroy'])->name('destroy');
+        // --- ANNOUNCEMENTS ---
+        Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+        Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
+        Route::delete('/announcements/{id}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
     });
-
-    // ---------------------- DOCUMENT MANAGEMENT ----------------------
-    Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.page');
-
-    // ---------------------- ANNOUNCEMENTS ----------------------
-    Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
-    Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
-    Route::delete('/announcements/{id}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
-});
