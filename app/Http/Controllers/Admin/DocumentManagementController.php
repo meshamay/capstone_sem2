@@ -11,69 +11,76 @@ class DocumentManagementController extends Controller
 {
     public function __construct()
     {
+        // Ensure only logged-in Admins can access this
         $this->middleware('auth'); 
         $this->middleware('check.admin'); 
     }
 
     /**
-     * Display the blade view for the Documents page.
+     * Display the Documents page with the table of requests.
      */
-    public function showDocumentsPage()
+    public function showDocumentsPage(Request $request)
     {
-        // We will create this file later. For now, it prevents a 404 error.
-        // Make sure you create the 'documents' folder inside 'resources/views/admin/'
-        if (!view()->exists('admin.documents.index')) {
-            return "<h1>Document Page (admin.documents.index) - View file not created yet.</h1>";
+        // 1. Start the query to fetch document requests
+        // Eager load 'resident' to get their name (first_name, last_name)
+        $query = DocumentRequest::with('resident');
+
+        // 2. Search Logic (Optional: if you have a search bar)
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('resident', function($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                  ->orWhere('last_name', 'like', "%{$search}%")
+                  ->orWhere('resident_id', 'like', "%{$search}%");
+            });
         }
-        return view('admin.documents.index'); 
+
+        // 3. Filter by Status (Optional)
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        // 4. Fetch data (10 per page)
+        $requests = $query->latest()->paginate(10)->withQueryString();
+
+        // 5. Calculate Stats for the top cards (Pending, Processing, Completed)
+        $pendingCount    = DocumentRequest::where('status', 'pending')->count();
+        $processingCount = DocumentRequest::where('status', 'in progress')->count();
+        $completedCount  = DocumentRequest::where('status', 'completed')->count();
+
+        // 6. Return the view with all data
+        // Make sure you have the file: resources/views/admin/documents/index.blade.php
+        return view('admin.documents.index', compact(
+            'requests', 
+            'pendingCount', 
+            'processingCount', 
+            'completedCount'
+        ));
     }
 
     /**
-     * Display a listing of all document requests for the admin table (API).
+     * Updates the status of a specific document request.
+     * Route: PUT /admin/documents/{id}/update
      */
-    public function index(Request $request)
+    public function updateStatus(Request $request, $id)
     {
-        // Fetch all requests, eager-load the resident who made the request
-        $requests = DocumentRequest::with('resident:id,resident_id,first_name,last_name,contact_number')
-                                    ->latest()
-                                    ->paginate(10);
+        $documentRequest = DocumentRequest::findOrFail($id);
 
-        return response()->json([
-            'requests' => $requests->items(),
-            'pagination' => [
-                'total' => $requests->total(),
-                'per_page' => $requests->perPage(),
-                'current_page' => $requests->currentPage(),
-                'last_page' => $requests->lastPage(),
-            ],
-        ]);
-    }
-
-    /**
-     * Updates the status of a specific document request (API).
-     */
-    public function updateStatus(Request $request, DocumentRequest $documentRequest)
-    {
-        // 1. Validation: Ensure the new status is valid
+        // Validation
         $request->validate([
-            'status' => 'required|in:pending,in progress,completed',
+            'status' => 'required|in:pending,in progress,completed,rejected',
         ]);
 
-        // 2. Update the status and set the processor ID
+        // Update status
         $documentRequest->status = $request->status;
         
+        // Track who processed it
         if ($request->status !== 'pending') {
-            $documentRequest->processed_by = Auth::id(); // Set the current admin user ID
-        } else {
-            $documentRequest->processed_by = null; 
+            $documentRequest->processed_by = Auth::id(); 
         }
 
         $documentRequest->save();
 
-        // 3. Return the updated request
-        return response()->json([
-            'message' => "Request #{$documentRequest->id} status updated to '{$documentRequest->status}'.",
-            'request' => $documentRequest->load('resident')
-        ]);
+        return back()->with('success', "Request #{$documentRequest->id} updated to '{$request->status}'.");
     }
 }

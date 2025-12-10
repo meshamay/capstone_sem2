@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <div class="w-full md:w-1/2 p-8" style="background-color: #F7F2EB;">
+    <div class="w-full md:w-1/2 p-8" style="background-color: #F0F2F5;">
       <h2 class="text-2xl font-bold text-center mb-5 text-gray-900">Login</h2>
 
       @if ($errors->any())

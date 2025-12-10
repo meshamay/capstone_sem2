@@ -2,11 +2,14 @@
 
 @section('content')
 
-<main class="flex-1 overflow-y-auto bg-gray-100 p-11 pt-[7.75rem]">
+<main class="fflex-1 p-11 fixed top-[60px] left-[220px] 
+    w-[calc(100vw-200px)] h-[calc(100vh-60px)] 
+    overflow-hidden bg-gray-100" > 
   <h1 class="text-3xl font-bold mb-8">DASHBOARD</h1>
 
   <!-- CARDS -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    
     <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
       <p class="text-3xl font-bold text-black" x-text="stats.totalResidents">0</p>
       <p class="text-medium font-semibold text-black mt-1">TOTAL USER</p>
@@ -70,32 +73,77 @@
       </tr>
     </thead>
     <tbody>
-      {{-- Example of looping through dynamic data from a controller --}}
-      {{-- @foreach ($transactions as $transaction) --}}
-      <tr class="text-[0.80rem] whitespace-nowrap hover:bg-gray-50">
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->transaction_no --}}DOC-CLE-125</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->user->last_name --}}Dela Cruz</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->user->first_name --}}Juan</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->service_type --}}Document Request</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->description --}}Barangay Clearance</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->date_filed->format('d/m/Y') --}}21/11/2025</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">{{-- $transaction->date_completed ? $transaction->date_completed->format('d/m/Y') : '--/--/----' --}}--/--/----</td>
-        <td class="py-2 px-4 text-center border-b border-gray-200">
-          {{-- Example of dynamic status badge --}}
-          @php
-            $statusClasses = [
-              'Pending' => 'bg-orange-200 text-orange-800',
-              'In Progress' => 'bg-yellow-200 text-yellow-800',
-              'Completed' => 'bg-green-200 text-green-800',
-            ];
-            $status = 'Pending'; // Should be $transaction->status
-          @endphp
-          <span class="{{ $statusClasses[$status] ?? '' }} text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">
-            {{-- $transaction->status --}}Pending
-          </span>
+
+      <!-- Row 1: Clearance -->
+      <tr class="text-[0.80rem] whitespace-nowrap">
+        <td class="py-2 px-4 text-center border-b border-gray-200">DOC-CLE-125</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Dela Cruz</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Juan</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Document Request</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Barangay Clearance</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">21/11/2025</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">--/--/----</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200"> 
+          <span class="bg-orange-200 text-orange-800 border-b border-gray-200 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Pending</span>
         </td>
         </tr>
-      {{-- @endforeach --}}
+
+        <!-- Row 2: Certificate -->
+      <tr class="text-[0.80rem] whitespace-nowrap">
+        <td class="py-2 px-4 text-center border-b border-gray-200">DOC-CER-124</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Dela Cruz</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Juan</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Document Request</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Barangay Certificate</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">20/11/2025</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">--/--/----</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">
+          <span class="bg-orange-200 border-b border-gray-200 text-orange-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Pending</span>
+        </td>
+          </tr>
+
+      <!-- Row 3: Indigency -->
+      <tr class="text-[0.80rem] whitespace-nowrap">
+        <td class="py-2 px-4 text-center border-b border-gray-200">DOC-IND-123</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Dela Cruz</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Juan</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Document Request</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Indigency Clearance</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">20/11/2025</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">--/--/----</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">
+          <span class="bg-yellow-200 border-b border-gray-200 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">In Progress</span>
+        </td>
+        </tr>
+
+      <!-- Row 4: Resident -->
+      <tr class="text-[0.80rem] whitespace-nowrap">
+        <td class="py-2 px-4 text-center border-b border-gray-200">DOC-RES-122</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Dela Cruz</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Juan</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Document Request</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">Barangay Resident</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">15/10/2025</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">16/10/2025</td>
+        <td class="py-2 px-4 text-center border-b border-gray-200">
+          <span class="bg-green-200  border-b border-gray-200 text-green-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Completed</span>
+        </td>
+        </tr>
+
+        <!-- Row 5: Complaint -->
+      <tr class="text-[0.80rem] whitespace-nowrap">
+        <td class="py-2 px-4 text-center">COM-CMI-121</td>
+        <td class="py-2 px-4 text-center">Dela Cruz</td>
+        <td class="py-2 px-4 text-center">Juan</td>
+        <td class="py-2 px-4 text-center">Complaint</td>
+        <td class="py-2 px-4 text-center">Community Issue</td>
+        <td class="py-2 px-4 text-center">9/9/2025</td>
+        <td class="py-2 px-4 text-center">9/25/2025</td>
+        <td class="py-2 px-4 text-center">
+          <span class="bg-green-200 text-green-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Completed</span>
+        </tr>
+        
+        
     </tbody>
   </table>
 </div>

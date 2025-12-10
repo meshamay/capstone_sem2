@@ -228,7 +228,7 @@
 
 <!-- Document Request -->
 <li class="mb-2">
-                <a href="http://127.0.0.1:8000/superadmin/documents" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.documents.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 24 24">
                         <path fill="currentColor" fill-rule="evenodd" d="M9.29289 1.29289C9.48043 1.10536 9.73478 1 10 1H18C19.6569 1 21 2.34315 21 4V20C21 21.6569 19.6569 23 18 23H6C4.34315 23 3 21.6569 3 20V8C3 7.73478 3.10536 7.48043 3.29289 7.29289L9.29289 1.29289ZM18 3H11V8C11 8.55228 10.5523 9 10 9H5V20C5 20.5523 5.44772 21 6 21H18C18.5523 21 19 20.5523 19 20V4C19 3.44772 18.5523 3 18 3ZM6.41421 7H9V4.41421L6.41421 7ZM7 13C7 12.4477 7.44772 12 8 12H16C16.5523 12 17 12.4477 17 13C17 13.5523 16.5523 14 16 14H8C7.44772 14 7 13.5523 7 13ZM7 17C7 16.4477 7.44772 16 8 16H16C16.5523 16 17 16.4477 17 17C17 17.5523 16.5523 18 16 18H8C7.44772 18 7 17.5523 7 17Z"></path>
                     </svg>
@@ -239,7 +239,7 @@
 
 <!-- Complaints -->
 <li class="mb-2">
-                <a href="http://127.0.0.1:8000/superadmin/complaints" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.complaints.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 24 24">
                         <path fill="currentColor" fill-rule="evenodd" d="M4 2H20C21.1 2 22 2.9 22 4V16C22 17.1 21.1 18 20 18H6L2 22V4C2 2.9 2.9 2 4 2ZM5.17 16H20V4H4V17.17L5.17 16ZM11 5H13V11H11V5ZM13 13H11V15H13V13Z"></path>
                     </svg>
@@ -250,7 +250,7 @@
 
 <!-- Staffs -->
 <li class="mb-2">
-                <a href="#" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.staffs.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 474.565 474.565">
                         <path fill="currentColor" d="M255.204,102.3c-0.606-11.321-12.176-9.395-23.465-9.395C240.078,95.126,247.967,98.216,255.204,102.3z"></path>
                         <path fill="currentColor" d="M134.524,73.928c-43.825,0-63.997,55.471-28.963,83.37c11.943-31.89,35.718-54.788,66.886-63.826 C163.921,81.685,150.146,73.928,134.524,73.928z"></path>
@@ -267,7 +267,7 @@
 
 <!-- Barangay Officials -->
 <li class="mb-2">
-                <a href="#" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.brgyOfficials.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="240 275 550 550">
                         <circle fill="currentColor" cx="435.2" cy="409.5" r="102.4"></circle>
                         <path fill="currentColor" d="M588.8 409.5c0 17.6-3.1 34.5-8.6 50.3 2.9.2 5.7.9 8.6.9 56.6 0 102.4-45.8 102.4-102.4 0-56.6-45.8-102.4-102.4-102.4-26.1 0-49.7 10.1-67.8 26.2 40.9 27.7 67.8 74.4 67.8 127.4zM435.2 563.1c-128 0-179.2 25.6-179.2 102.4v102.6h358.4V665.5c0-77.3-51.2-102.4-179.2-102.4z"></path>
@@ -280,7 +280,7 @@
 
 <!-- Announcements -->
 <li class="mb-2">
-                <a href="#" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.announcements.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M12,24H6v-7c-3.3,0-6-2.7-6-6s2.7-6,6-6h5c3.6,0,7.3-3.4,7.3-3.4L20,0v7c2.2,0,4,1.8,4,4s-1.8,4-4,4v6.8l-1.7-1.5 c0,0-3.1-2.8-6.3-3.3V24z M8,22h2v-5H8V22z M12,15.1c2.4,0.3,4.6,1.5,6,2.5V4.4c-1.4,1-3.6,2.3-6,2.6V15.1z M6,15h4V7H6 c-2.2,0-4,1.8-4,4S3.8,15,6,15z M20,11v2c1.1,0,2-0.9,2-2s-0.9-2-2-2V11z"></path>
                     </svg>
@@ -291,7 +291,7 @@
 
 <!-- Reports & Analytics -->
 <li class="mb-2">
-    <a href="http://127.0.0.1:8000/superadmin/reports" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+    <a href="{{ route('admin.reports.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
         <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 24 24" fill="none">
             <path stroke="currentColor" stroke-width="1.5"
                 d="M9 21H15M9 21V16M9 21H3.6C3.26863 21 3 20.7314 3 20.4V16.6C3 16.2686 3.26863 16 3.6 16H9M15 21V9M15 21H20.4C20.7314 21 21 20.7314 21 20.4V3.6C21 3.26863 20.7314 3 20.4 3H15.6C15.2686 3 15 3.26863 15 3.6V9M15 9H9.6C9.26863 9 9 9.26863 9 9.6V16">
@@ -305,7 +305,7 @@
 
 <!-- Audit Logs -->
 <li class="mb-2">
-                <a href="http://127.0.0.1:8000/superadmin/auditlog" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
+                <a href="{{ route('admin.auditlogs.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 32 32">
                         <path fill="currentColor" d="M28,16v6H4V6H16V4H4A2,2,0,0,0,2,6V22a2,2,0,0,0,2,2h8v4H8v2H24V28H20V24h8a2,2,0,0,0,2-2V16ZM18,28H14V24h4Z"></path>
                         <polygon fill="currentColor" points="21 15 16 10.04 17.59 8.47 21 11.85 28.41 4.5 30 6.08 21 15"></polygon>

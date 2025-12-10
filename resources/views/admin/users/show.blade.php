@@ -226,7 +226,7 @@
         <h2 class="font-bold text-xl mb-2 text-gray-800">Approve User?</h2>
         <p class="text-sm text-gray-500 mb-6">Are you sure you want to approve <strong>{{ $user->first_name }}</strong>? They will gain access to the system.</p>
 
-        <form action="{{ route('admin.users.approve', $user->id) }}" method="POST">
+        <form action="{{ route('admin.users.accept', $user->id) }}" method="POST">
             @csrf
             @method('PATCH')
             <div class="flex justify-center gap-4">

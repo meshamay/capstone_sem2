@@ -8,22 +8,22 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-7">
 
         <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-            <p class="text-3xl font-bold text-black">{{ $totalResidents }}</p>
+            <p class="text-3xl font-bold text-black">{{ $totalResidents ?? 0 }}</p>
             <p class="text-medium font-semibold text-black mt-1">REGISTERED RESIDENTS</p>
         </div>
 
         <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-            <p class="text-3xl font-bold text-black">{{ $maleCount }}</p>
+            <p class="text-3xl font-bold text-black">{{ $maleCount ?? 0 }}</p>
             <p class="text-medium font-semibold text-black mt-1">MALE</p>
         </div>
 
         <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-            <p class="text-3xl font-bold text-black">{{ $femaleCount }}</p>
+            <p class="text-3xl font-bold text-black">{{ $femaleCount ?? 0 }}</p>
             <p class="text-medium font-semibold text-black mt-1">FEMALE</p>
         </div>
 
         <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-            <p class="text-3xl font-bold text-black">{{ $archivedCount }}</p>
+            <p class="text-3xl font-bold text-black">{{ $archivedCount ?? 0 }}</p>
             <p class="text-medium font-semibold text-black mt-1">ARCHIVED ACCOUNTS</p>
         </div>
     </div>
@@ -100,7 +100,7 @@
                         @php
                             $status = strtolower($user->status ?? 'pending');
                             $colorClass = match($status) {
-                                'approved' => 'bg-green-200 text-green-800',
+                                'approved', 'accepted' => 'bg-green-200 text-green-800',
                                 'reject'   => 'bg-red-200 text-red-800',
                                 'archived' => 'bg-gray-200 text-gray-800',
                                 default    => 'bg-orange-200 text-orange-800', // Pending
@@ -136,7 +136,7 @@
                             </div>
 
                             <div class="relative group">
-                                <button onclick="setModalAction('{{ route('admin.users.approve', $user->id) }}', 'approvedModal')"
+                                <button onclick="setModalAction('{{ route('admin.users.accept', $user->id) }}', 'approvedModal')"
                                         class="w-7 h-7 flex items-center justify-center rounded hover:bg-green-100 transition">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-green-600">
                                         <path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/>
@@ -146,7 +146,7 @@
                             </div>
 
                             <div class="relative group">
-                                <button onclick="setModalAction('{{ route('admin.users.reject', $user->id) }}', 'rejectModal')"
+                                <button onclick="setModalAction('{{ route('admin.users.destroy', $user->id) }}', 'rejectModal')"
                                         class="w-7 h-7 flex items-center justify-center rounded hover:bg-red-100 transition">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-red-600">
                                         <path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l6.3-6.3z"/>
@@ -177,7 +177,6 @@
 
     <div id="archiveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
         <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
-
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-gray-500 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -185,16 +184,13 @@
                     </svg>
                 </div>
             </div>
-
             <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">CONFIRM ARCHIVE?</h2>
             <p class="text-xs text-black leading-relaxed mb-5">
-                Archiving will deactivate the user temporarily, but their data will remain stored.
+                Archiving will deactivate the user temporarily.
             </p>
-
             <form method="POST" action="">
                 @csrf
-                @method('DELETE')
-                <div class="flex justify-center gap-5">
+                @method('PUT') <div class="flex justify-center gap-5">
                     <button type="button" onclick="closeModal('archiveModal')" class="mt-4 bg-[#A2C4D9] hover:bg-[#94B8CC] px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">CANCEL</button>
                     <button type="submit" class="mt-4 bg-gray-500 hover:bg-gray-600 px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">ARCHIVE</button>
                 </div>
@@ -204,7 +200,6 @@
 
     <div id="approvedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
         <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
-
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -212,16 +207,13 @@
                     </svg>
                 </div>
             </div>
-
             <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">Approve Resident Registration</h2>
             <p class="text-xs text-black leading-relaxed mb-1">
-                Are you sure you want to approve this resident? They will gain access to the system.
+                Are you sure you want to approve this resident?
             </p>
-
             <form method="POST" action="">
                 @csrf
-                @method('PATCH')
-                <div class="flex justify-center gap-4">
+                @method('PUT') <div class="flex justify-center gap-4">
                     <button type="button" onclick="closeModal('approvedModal')" class="mt-7 bg-[#A2C4D9] hover:bg-blue-100 px-7 py-1 rounded-2xl text-sm font-semibold text-black transition">CANCEL</button>
                     <button type="submit" class="mt-7 bg-[#239549C7] hover:bg-green-400 px-7 py-1 rounded-2xl text-sm font-semibold text-black transition">CONFIRM</button>
                 </div>
@@ -231,7 +223,6 @@
 
     <div id="rejectModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
         <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
-
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-red-600 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -239,16 +230,13 @@
                     </svg>
                 </div>
             </div>
-
             <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">REJECT REGISTRATION</h2>
             <p class="text-xs text-black leading-relaxed mb-5">
                 Are you sure you want to reject this user? This action cannot be undone.
             </p>
-
             <form method="POST" action="">
                 @csrf
-                @method('PATCH')
-                <div class="flex justify-center gap-5">
+                @method('DELETE') <div class="flex justify-center gap-5">
                     <button type="button" onclick="closeModal('rejectModal')" class="mt-4 bg-[#A2C4D9] hover:bg-[#94B8CC] px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">CANCEL</button>
                     <button type="submit" class="mt-4 bg-[#F01136E5] hover:bg-red-400 px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">REJECT</button>
                 </div>

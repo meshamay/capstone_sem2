@@ -1,4 +1,4 @@
-@extends('superadmin.layouts.app')
+@extends('admin.layouts.app')
 
 
 @section('content')
