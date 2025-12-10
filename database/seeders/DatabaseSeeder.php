@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AnnouncementSeeder::class,
             DocumentRequestSeeder::class,
             BarangayOfficialSeeder::class,
+            ComplaintSeeder::class,
         ]);
     }
 }

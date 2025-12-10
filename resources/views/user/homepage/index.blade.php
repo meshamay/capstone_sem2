@@ -1,97 +1,8 @@
-@php
-    use Illuminate\Support\Facades\Auth;
-    $user = Auth::user();
-@endphp
+@extends('layouts.user', ['title' => 'User Homepage'])
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Panel</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="//unpkg.com/alpinejs" defer></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        poppins: ['Poppins', 'sans-serif'],
-                        barlow: ['Barlow Semi Condensed', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-</head>
-
-<body class="font-poppins bg-gray-100 text-slate-800 min-h-screen flex flex-col">
-
-<!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-[80px] font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
-
-    <div class="flex items-center gap-4">
-
-        <!-- LOGOS -->
-        <div class="flex items-center space-x-3">
-            <label for="sidebar-toggle" class="cursor-pointer md:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </label>
-
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mandaluyong_seal.svg/1024px-Mandaluyong_seal.svg.png" class="w-12 h-12">
-            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" class="w-12 h-12 rounded-full object-cover">
-
-            <div>
-                <h1 class="text-xl font-semibold">Barangay Daang Bakal</h1>
-                <p class="text-lg font-semibold">Mandaluyong City</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- RIGHT SIDE: PROFILE & NOTIFICATIONS -->
-    <div class="flex items-center gap-6">
-
-        <!-- PROFILE SECTION -->
-        <div class="flex items-center pl-6 border-l border-blue-300/30 h-8">
-
-            <div class="text-right mr-3 hidden sm:block">
-                <p class="text-md font-bold text-white leading-none">
-                    {{ $user->first_name }} {{ $user->last_name }}
-                </p>
-                <p class="text-xs text-blue-200 font-medium mt-1">
-                    {{ ucfirst($user->role ?? 'Resident') }}
-                </p>
-            </div>
-
-            <div>
-                <a href="{{ route('user.profile') }}" class="h-10 w-10 rounded-full overflow-hidden bg-white/10 border border-white/40 flex items-center justify-center">
-                    @if($user->photo_path)
-                        <img src="{{ asset('storage/'.$user->photo_path) }}" class="h-full w-full object-cover">
-                    @else
-                        <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
-                    @endif
-                </a>
-            </div>
-
-        </div>
-    </div>
-
-</nav>
-
-<main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-
+@section('content')
     <!-- Welcome Card -->
-    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-blue-50 to-indigo-50 border border-blue-100 shadow-sm group mt-24">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white via-blue-50 to-indigo-50 border border-blue-100 shadow-sm group">
         <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white opacity-0 rounded-full blur-3xl"></div>
         <div class="relative p-8 md:p-10">
             <h1 class="text-3xl md:text-4xl font-bold mb-3 text-[#134573]">Welcome back, {{ $user->first_name }}!</h1>
@@ -138,24 +49,36 @@
 
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                 <div class="divide-y divide-gray-100">
-                    <!-- Example Activity -->
-                    <div class="p-5 hover:bg-[#f3f6f9] transition duration-150 group">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Noise Disturbance Complaint</h3>
-                                <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
-                                    <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">CMP-T9634</span>
-                                    <span>&bull;</span>
-                                    <span>Filed Oct 22, 2025</span>
+                    @forelse ($recentActivities as $activity)
+                        {{-- Render Document Request Activity --}}
+                        @if ($activity instanceof \App\Models\DocumentRequest)
+                            <a href="{{ route('user.document-requests.index') }}" class="p-5 hover:bg-[#f3f6f9] transition duration-150 group block">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-bold text-slate-800 group-hover:text-[#4A6F95] transition">Document Request: {{ $activity->document_type }}</h3>
+                                        <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
+                                            <span class="font-mono bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 font-medium">{{ $activity->tracking_number }}</span>
+                                            <span>&bull;</span>
+                                            <span>Filed {{ $activity->created_at->format('M d, Y') }}</span>
+                                        </div>
+                                    </div>
+                                    <span @class([
+                                        'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold',
+                                        'bg-amber-500/10 text-amber-600' => $activity->status == 'pending',
+                                        'bg-[#4A6F95]/10 text-[#4A6F95]' => $activity->status == 'in progress',
+                                        'bg-green-500/10 text-green-600' => $activity->status == 'completed',
+                                        'bg-red-500/10 text-red-600' => $activity->status == 'rejected',
+                                    ])>
+                                        {{ ucwords($activity->status) }}
+                                    </span>
                                 </div>
-                            </div>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#4A6F95]/10 text-[#4A6F95]">
-                                In Progress
-                            </span>
+                            </a>
+                        @endif
+                    @empty
+                        <div class="p-5 text-center text-slate-500">
+                            <p>No recent activity to show.</p>
                         </div>
-                    </div>
-
-                    <!-- Additional activity items can be added similarly -->
+                    @endforelse
                 </div>
             </div>
         </div>
@@ -193,8 +116,4 @@
         </div>
 
     </div>
-
-</main>
-
-</body>
-</html>
+@endsection

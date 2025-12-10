@@ -299,7 +299,7 @@
 <!-- =============================== -->
 
 
-<div id="complaintModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-100001 ">
+<div id="complaintModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-100001 ">
   <div class="bg-[#f5f0e8] w-[750px] h-[620px] rounded-3xl overflow-hidden flex flex-col">
 
     <!-- HEADER -->
@@ -446,8 +446,8 @@
 <!--Inprogress Modal-->
 
 
-<div id="inprogressModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
-
+<div id="inprogressModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
+    <!-- Modal Content -->
   <div class="bg-[#DDE1E5] w-[480px] h-[390px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 
       <div class="flex justify-center mb-4">
@@ -481,10 +481,10 @@
 </div>
 
 
-<!--Completed Modal-->
+<!--Completed Modal--> 
 
 
-<div id="completedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm items-center justify-center z-60">
+<div id="completedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-60">
 
   <div class="bg-[#DDE1E5] w-[480px] h-[390px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
 
@@ -593,4 +593,3 @@ function confirmCompletedModal() {
 </main>
 
 @endsection
-

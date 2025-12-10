@@ -6,8 +6,11 @@ use Illuminate\Support\Facades\Auth;
 // --- CONTROLLERS ---
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Models\Announcement;
+use App\Models\DocumentRequest;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\DocumentRequestController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
@@ -22,8 +25,13 @@ use App\Http\Controllers\Admin\AnnouncementController;
 // ========================================================================
 // 1. PUBLIC ROUTES
 // ========================================================================
-Route::get('/', function () { return view('landing'); })->name('landing');
-Route::get('/privacy-policy', function () { return view('pages.privacy-policy'); })->name('privacy.policy');
+Route::get('/', function () {
+    return view('landing', ['announcements' => Announcement::latest()->take(3)->get()]);
+})->name('landing');
+
+Route::get('/privacy-policy', function () { 
+    return view('pages.privacy-policy'); 
+})->name('privacy.policy');
 
 // ========================================================================
 // 2. AUTHENTICATION
@@ -41,39 +49,55 @@ Route::get('/register/back', [RegisterController::class, 'backToStep1'])->name('
 Route::post('/register/submit', [RegisterController::class, 'register'])->name('register.submit');
 
 // ========================================================================
-// 4. RESIDENT ROUTES (Logged in Users)
+// 4. RESIDENT ROUTES (Logged-in Users)
 // ========================================================================
 Route::middleware(['auth'])->group(function () {
-    
+
     // Homepage / Dashboard
-    Route::get('/home', function () { 
-        return view('user.homepage.index', ['user' => Auth::user()]); 
+    Route::get('/home', function () {
+        $user = Auth::user();
+
+        // Fetch recent activities for homepage
+        $recentActivities = DocumentRequest::where('resident_id', $user->id)
+            ->latest('updated_at')
+            ->take(5)
+            ->get();
+
+        return view('user.homepage.index', compact('user', 'recentActivities'));
     })->name('home');
-    
-    Route::get('/user-homepage', function () { return redirect()->route('home'); });
+
+    Route::get('/user-homepage', function () { 
+        return redirect()->route('home'); 
+    });
 
     // Profile
     Route::get('/user-profile', [UserProfileController::class, 'index'])->name('user.profile');
     Route::put('/user-profile', [UserProfileController::class, 'update'])->name('user.profile.update');
 
     // Document Requests
-    Route::get('/user-document-request', function () { 
-        return view('user.document-requests.index'); 
-    })->name('user.documents.index');
+    Route::get('/user-document-request', [DocumentRequestController::class, 'index'])
+        ->name('user.document-requests.index');
     
-    Route::post('/user/document-request', [DocumentRequestController::class, 'store'])->name('user.document.store');
+    Route::post('/user/document-request', [DocumentRequestController::class, 'store'])
+        ->name('user.document.store');
 
     // Complaints
-    Route::get('/user-complaint', function () { 
-        return view('user.complaints.index'); 
+    Route::get('/user-complaint', function () {
+        return view('user.complaints.index', ['user' => Auth::user()]);
     })->name('user.complaints.index');
+
+    // Notifications
+    Route::get('/notifications', [NotificationController::class, 'getUnreadNotifications'])
+        ->name('notifications.getUnread');
+    Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.markAsRead');
 });
 
 // ========================================================================
 // 5. ADMIN ROUTES
 // ========================================================================
 Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->group(function () {
-    
+
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -87,30 +111,37 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     // --- DOCUMENT REQUESTS ---
     Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.index');
 
+    // *** UPDATED THIS LINE *** 
+    // Added '/request/' to the URL to match the JavaScript fetch call
+    Route::get('/documents/request/{id}', [DocumentManagementController::class, 'getDocumentRequest'])->name('documents.get');
+
+    // Update status (Pending → In Progress → Completed)
+    Route::put('/documents/{id}/status', [DocumentManagementController::class, 'updateStatus'])->name('documents.updateStatus');
+
     // --- ANNOUNCEMENTS ---
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
 
     // --- COMPLAINTS ---
-    Route::get('/complaints', function() { 
+    Route::get('/complaints', function () { 
         return view('admin.complaints.index'); 
     })->name('complaints.index');
 
     // --- STAFFS ---
-    Route::get('/staffs', function() { 
+    Route::get('/staffs', function () { 
         return view('admin.staffs.index'); 
     })->name('staffs.index');
 
     // --- BARANGAY OFFICIALS ---
-    Route::get('/brgy-officials', function() { 
+    Route::get('/brgy-officials', function () { 
         return view('admin.brgyOfficials.index'); 
     })->name('brgyOfficials.index');
-    
+
     // --- REPORTS ---
     Route::get('/reports', function() {
         return view('admin.reports.index');
     })->name('reports.index');
 
-    // --- AUDIT LOGS (Fixed: Added 's' to name) ---
+    // --- AUDIT LOGS ---
     Route::get('/auditlogs', function() {
         return view('admin.auditlog.index');
     })->name('auditlogs.index');

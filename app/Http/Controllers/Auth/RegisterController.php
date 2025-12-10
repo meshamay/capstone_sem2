@@ -22,8 +22,9 @@ class RegisterController extends Controller
 
     /**
      * Handle the AJAX Registration Request (All steps in one).
+     * Renamed from 'registerUser' to 'register' to match your route.
      */
-    public function registerUser(Request $request)
+    public function register(Request $request)
     {
         // 1. Validate All Inputs
         $validator = Validator::make($request->all(), [
@@ -108,6 +109,7 @@ class RegisterController extends Controller
 
             // 6. Return Success
             return response()->json(['success' => true]);
+            
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,

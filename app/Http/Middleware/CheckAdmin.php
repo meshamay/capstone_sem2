@@ -16,11 +16,20 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Update the array to include 'staff'
-        if (Auth::check() && in_array(Auth::user()->user_type, ['staff', 'admin', 'super admin'])) {
-            return $next($request);
+        // 1. Check if the user is logged in
+        if (Auth::check()) {
+            
+            // 2. Define allowed types 
+            // Added 'superadmin' (no space) to cover both spelling variations
+            $allowedTypes = ['staff', 'admin', 'super admin', 'superadmin'];
+
+            // 3. Check if the user's type is in the allowed list
+            if (in_array(Auth::user()->user_type, $allowedTypes)) {
+                return $next($request);
+            }
         }
 
+        // 4. If not allowed (e.g. they are a 'resident'), send them home
         return redirect()->route('home')->with('error', 'Unauthorized access.');
     }
 }

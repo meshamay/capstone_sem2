@@ -10,14 +10,17 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create 10 random user accounts (for testing)
+        // 1. Create 10 random user accounts (Factory handles age now)
         User::factory()->count(10)->create();
 
-        // Create default Admin account
+        // 2. Create default Admin account
         User::create([
             'last_name' => 'Admin',
             'first_name' => 'System',
             'birthdate' => '1990-01-01',
+            
+            'age' => 35, // <--- ADDED THIS
+            
             'place_of_birth' => 'Manila',
             'gender' => 'Male',
             'civil_status' => 'Single',
@@ -26,15 +29,19 @@ class UserSeeder extends Seeder
             'contact_number' => '09171234567',
             'address' => 'Barangay Admin Office',
             'username' => 'admin',
-            'password' => Hash::make('Admin@123'), // ✅ Hash manually for security
+            'password' => Hash::make('Admin@123'),
             'user_type' => 'admin',
+            'resident_id' => 'RS-ADMIN01', // Optional: added for consistency
         ]);
 
-        // Create default Super Admin account
+        // 3. Create default Super Admin account
         User::create([
             'last_name' => 'Super',
             'first_name' => 'Admin',
             'birthdate' => '1985-01-01',
+            
+            'age' => 40, // <--- ADDED THIS
+            
             'place_of_birth' => 'Quezon City',
             'gender' => 'Female',
             'civil_status' => 'Married',
@@ -43,8 +50,9 @@ class UserSeeder extends Seeder
             'contact_number' => '09181234567',
             'address' => 'Barangay Main Office',
             'username' => 'superadmin',
-            'password' => Hash::make('Super@123'), // ✅ Hashed properly
+            'password' => Hash::make('Super@123'),
             'user_type' => 'super admin',
+            'resident_id' => 'RS-SUPER01', // Optional: added for consistency
         ]);
     }
 }

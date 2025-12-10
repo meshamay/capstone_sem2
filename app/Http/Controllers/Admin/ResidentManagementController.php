@@ -66,6 +66,16 @@ class ResidentManagementController extends Controller
     }
 
     /**
+     * Accept a user (Fixes the BadMethodCallException).
+     * This method handles the route: /admin/users/{id}/accept
+     */
+    public function accept(User $user)
+    {
+        $user->update(['status' => 'approved']); // or 'active' depending on your logic
+        return back()->with('success', 'User accepted successfully.');
+    }
+
+    /**
      * Approve a user.
      */
     public function approve(User $user)
