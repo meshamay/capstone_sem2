@@ -5,124 +5,147 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\DocumentRequest;
-use App\Notifications\DocumentRequested; // Ensure this exists or remove the notify line
+use Illuminate\Support\Facades\DB; // Needed for transactions
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage; // Added for file handling
+use App\Models\DocumentRequest;
 
 class DocumentRequestController extends Controller
 {
     /**
-     * Display the list of document requests for the logged-in user.
+     * Display the list of document requests.
      */
     public function index()
     {
         $user = Auth::user();
 
-        // Fetch requests belonging ONLY to the logged-in user
+        // Fetch requests for the logged-in user with relationships
         $myRequests = DocumentRequest::where('resident_id', $user->id)
-            ->with('processedBy') // Eager load the admin info
+            ->with(['certificateData', 'clearanceData', 'indigencyData', 'residencyData']) // Eager load details
             ->latest()
             ->get();
 
-        // Calculate stats for the user dashboard cards
+        // Calculate stats
         $stats = [
             'pending'    => $myRequests->where('status', 'pending')->count(),
             'processing' => $myRequests->where('status', 'in progress')->count(),
             'completed'  => $myRequests->where('status', 'completed')->count(),
         ];
 
+        // Ensure this view name matches your folder structure
         return view('user.document-requests.index', compact('myRequests', 'stats', 'user'));
     }
 
     /**
-     * Handle submission of a new document request.
+     * Handle submission (AJAX).
      */
     public function store(Request $request)
     {
-        // 1. Validate form input
+        // 1. Common Validation
         $request->validate([
-            'document_type'      => 'required|string|max:255',
-            'purpose'            => 'required|string|max:500',
-            // Optional fields from the Modals
-            'residency_years'    => 'nullable|string',
-            'id_number'          => 'nullable|string',
-            'is_voter'           => 'nullable|string',
-            'indigency_category' => 'nullable|string',
-            'other_purpose'      => 'nullable|string',
-            'proof_file'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048', // Max 2MB
+            'document_type' => 'required|string',
         ]);
 
-        // 2. Generate a unique tracking number
-        $trackingNumber = 'DOC-' . strtoupper(Str::random(8));
+        DB::beginTransaction(); // Start Database Transaction
 
-        // 3. Combine extra details into the "Purpose" field
-        // This allows us to save all the modal data without changing the database columns.
-        $combinedPurpose = $request->purpose;
+        try {
+            // 2. Generate Tracking Number
+            $trackingNumber = 'DOC-' . strtoupper(Str::random(8));
 
-        if ($request->filled('indigency_category')) {
-            $combinedPurpose = "Category: " . $request->indigency_category . " | " . $combinedPurpose;
+            // 3. Create the Parent Entry (Common for all)
+            $docRequest = DocumentRequest::create([
+                'resident_id'     => Auth::id(),
+                'tracking_number' => $trackingNumber,
+                'document_type'   => $request->document_type,
+                'purpose'         => $request->purpose ?? 'Request for ' . $request->document_type, // Fallback purpose
+                'status'          => 'pending',
+                'date_requested'  => now(),
+            ]);
+
+            // 4. Switch Logic to save to the specific Child Table
+            switch ($request->document_type) {
+                
+                // Case 1: Barangay Certificate
+                case 'Barangay Certificate':
+                    $validated = $request->validate([
+                        'purpose'   => 'required|string|max:255',
+                        'cedula_no' => 'nullable|string|max:255',
+                        'is_voter'  => 'nullable|string',
+                    ]);
+                    // Save to cert_certificate_details table
+                    $docRequest->certificateData()->create($validated);
+                    break;
+
+                // Case 2: Barangay Clearance
+                case 'Barangay Clearance':
+                    $validated = $request->validate([
+                        'purpose'   => 'required|string|max:255',
+                        'cedula_no' => 'nullable|string|max:255',
+                        'is_voter'  => 'nullable|string',
+                    ]);
+                    // Save to cert_clearance_details table
+                    $docRequest->clearanceData()->create($validated);
+                    break;
+
+                // Case 3: Certificate of Indigency
+                case 'Certificate of Indigency':
+                    $validated = $request->validate([
+                        'purpose'        => 'required|string',
+                        'resident_years' => 'required|string',
+                        'proof_file'     => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+                    ]);
+
+                    // Handle File Upload if exists
+                    if ($request->hasFile('proof_file')) {
+                        $path = $request->file('proof_file')->store('documents', 'public');
+                        // Append file path to purpose since we didn't make a file column in migration
+                        $validated['purpose'] .= " (File: " . $path . ")";
+                    }
+                    
+                    // Remove proof_file from array before saving (as column doesn't exist)
+                    unset($validated['proof_file']);
+
+                    // Save to cert_indigency_details table
+                    $docRequest->indigencyData()->create($validated);
+                    break;
+
+                // Case 4: Certificate of Residency
+                case 'Certificate of Residency':
+                    $validated = $request->validate([
+                        'civil_status' => 'required|string',
+                        'citizenship'  => 'required|string',
+                        'purpose'      => 'required|string' // We added this input in the Blade
+                    ]);
+                    // Save to cert_residency_details table
+                    $docRequest->residencyData()->create($validated);
+                    break;
+            }
+
+            DB::commit(); // Save everything to database
+
+            // Return JSON for the AJAX Frontend
+            return response()->json([
+                'message' => 'Request submitted successfully!',
+                'tracking_number' => $trackingNumber
+            ], 200);
+
+        } catch (\Exception $e) {
+            DB::rollBack(); // Undo changes if error
+            
+            // Return Error JSON
+            return response()->json([
+                'message' => 'Server Error: ' . $e->getMessage()
+            ], 500);
         }
-
-        if ($request->filled('other_purpose')) {
-             $combinedPurpose .= " (Other: " . $request->other_purpose . ")";
-        }
-
-        // Add Residency Info
-        $details = [];
-        if ($request->filled('residency_years')) {
-            $details[] = "Residency: " . $request->residency_years;
-        }
-        if ($request->filled('is_voter')) {
-            $details[] = "Voter: " . $request->is_voter;
-        }
-        if ($request->filled('id_number')) {
-            $details[] = "ID: " . $request->id_number;
-        }
-
-        // 4. Handle File Upload (For Indigency)
-        if ($request->hasFile('proof_file')) {
-            // Save file to 'storage/app/public/documents'
-            $path = $request->file('proof_file')->store('documents', 'public');
-            $details[] = "File: " . $path; 
-        }
-
-        // Append details to purpose string
-        if (!empty($details)) {
-            $combinedPurpose .= " | " . implode(' | ', $details);
-        }
-
-        // 5. Create the document request
-        $documentRequest = DocumentRequest::create([
-            'resident_id'     => Auth::id(),
-            'tracking_number' => $trackingNumber,
-            'document_type'   => $request->document_type,
-            'purpose'         => $combinedPurpose, // Saves the combined text
-            'status'          => 'pending',
-            'date_requested'  => now(),
-        ]);
-
-        // 6. Notify the user (Optional - comment out if you don't have the Notification class)
-        // if (class_exists(DocumentRequested::class)) {
-        //     Auth::user()->notify(new DocumentRequested($trackingNumber, $request->document_type));
-        // }
-
-        return back()->with([
-            'success'    => 'Request submitted successfully!',
-            'success_id' => $trackingNumber,
-        ]);
     }
 
     /**
-     * Display a single document request details.
+     * Display a single request (Optional).
      */
     public function show(DocumentRequest $documentRequest)
     {
-        // Ensure the logged-in user owns this request
         if ($documentRequest->resident_id !== Auth::id()) {
-            abort(403, 'Unauthorized action.');
+            abort(403);
         }
-
         return view('user.document-requests.show', compact('documentRequest'));
     }
 }

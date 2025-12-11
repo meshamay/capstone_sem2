@@ -7,27 +7,27 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 
+// Import the child models so we can link to them
+use App\Models\CertClearanceDetail;
+use App\Models\CertIndigencyDetail;
+use App\Models\CertResidencyDetail;
+use App\Models\CertBusinessDetail;
+use App\Models\User;
+
 class DocumentRequest extends Model
 {
     use HasFactory, SoftDeletes, Notifiable;
 
-    /**
-     * The table associated with the model.
-     * (Optional if table name follows convention, but good for safety)
-     */
     protected $table = 'document_requests';
 
-    /**
-     * The attributes that are mass assignable.
-     */
     protected $fillable = [
         'resident_id',      // Links to the User who requested it
-        'document_type',    // Clearance, Certificate, etc.
-        'purpose',          // Reason for request
-        'date_requested',   // When they clicked submit
+        'document_type',    // Clearance, Indigency, Residency, Business Permit
+        'purpose',          // Generic purpose (optional, since specific tables have details)
+        'date_requested',   
         'status',           // pending, in progress, completed
-        'processed_by',     // Admin who touched it
-        'tracking_number' // <--- Add this if you added it to your migration!
+        'processed_by',     
+        'tracking_number' 
     ];
 
     /**
@@ -45,4 +45,40 @@ class DocumentRequest extends Model
     {
         return $this->belongsTo(User::class, 'processed_by');
     }
+
+    // =================================================================
+    // NEW RELATIONSHIPS (Links to the specific data tables)
+    // =================================================================
+
+    /**
+     * If type is 'Barangay Clearance', fetch details from cert_clearance_details
+     */
+    public function clearanceData()
+    {
+        return $this->hasOne(CertClearanceDetail::class, 'document_request_id');
+    }
+
+    /**
+     * If type is 'Certificate of Indigency', fetch details from cert_indigency_details
+     */
+    public function indigencyData()
+    {
+        return $this->hasOne(CertIndigencyDetail::class, 'document_request_id');
+    }
+
+    /**
+     * If type is 'Certificate of Residency', fetch details from cert_residency_details
+     */
+    public function residencyData()
+    {
+        return $this->hasOne(CertResidencyDetail::class, 'document_request_id');
+    }
+
+    /**
+     * If type is 'Business Permit', fetch details from cert_business_details
+     */
+    public function certificateData()
+{
+    return $this->hasOne(CertCertificateDetail::class, 'document_request_id');
+}
 }
