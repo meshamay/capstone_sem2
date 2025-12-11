@@ -2,6 +2,9 @@
 
 @section('content')
 
+{{-- Global Backdrop --}}
+<div id="modal-backdrop" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
 	<div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
 		<p class="text-3xl font-bold text-black">{{ $stats['pending'] ?? 0 }}</p>
@@ -92,7 +95,7 @@
 
 {{-- ================================================================================= --}}
 {{-- MODAL 1: Barangay Certificate --}}
-<div id="modalCertificate" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50 ">
+<div id="modalCertificate" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalCertificate')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -149,7 +152,7 @@
 </div>
 
 {{-- MODAL 2: Barangay Clearance --}}
-<div id="modalClearance" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+<div id="modalClearance" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalClearance')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -206,13 +209,13 @@
 </div>
 
 {{-- MODAL 3: Barangay Indigency --}}
-<div id="modalIndigency" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+<div id="modalIndigency" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalIndigency')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
 		<h1 class="text-white font-sans font-bold">Barangay Daang Bakal</h1>
 	</div>
-	<div class="px-8 py-6 text-left flex-1 flex flex-col justify-between">
+	<div class="px-8 py-6 text-left flex-1 flex flex-col justify-between overflow-y-auto">
 		<div>
 			<h2 class="text-center text-medium font-bold mb-8 text-gray-800">
 				APPLICATION FORM FOR BARANGAY INDIGENCY
@@ -222,7 +225,7 @@
 				@csrf
 				<input type="hidden" name="document_type" value="Barangay Indigency">
 
-				<div class="space-y-8">
+				<div class="space-y-2">
 					{{-- 🚀 FIX 1: Length of Residency --}}
 					<div class="flex items-center justify-between">
 						<label class="text-sm font-medium text-gray-800 w-[45%]">Length of Residency:</label>
@@ -269,7 +272,6 @@
 						<label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</label>
 						<input type="text" name="purpose" required class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
 					</div>
-				<br>
 					<div class="flex items-start mt-2">
 						<input type="checkbox" required class="mt-0.9 mr-2 border-gray-400 rounded">
 						<label class="text-[10px] text-gray-600 leading-snug">I certify that the information provided above is accurate and complete to the best of my knowledge.</label>
@@ -287,7 +289,7 @@
 </div>
 
 {{-- MODAL 4: Barangay Residency --}}
-<div id="modalResidency" class="hidden fixed inset-0 flex items-center justify-center z-50 bg-black/50">
+<div id="modalResidency" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalResidency')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -393,14 +395,31 @@
 </div>
 
 <script>
+	const backdrop = document.getElementById('modal-backdrop');
+
 	function openModal(id) {
 		document.getElementById(id).classList.remove('hidden');
+		backdrop.classList.remove('hidden');
 	}
 	function closeModal(id) {
 		document.getElementById(id).classList.add('hidden');
+		backdrop.classList.add('hidden');
 	}
 
+	// Close on ESC
+	document.addEventListener('keydown', function(event) {
+		if (event.key === "Escape") {
+			['modalCertificate', 'modalClearance', 'modalIndigency', 'modalResidency'].forEach(id => {
+				const modal = document.getElementById(id);
+				if (modal && !modal.classList.contains('hidden')) {
+					closeModal(id);
+				}
+			});
+		}
+	});
+
 	document.addEventListener('DOMContentLoaded', function () {
+		backdrop.classList.add('hidden'); // Ensure backdrop is hidden on load
 		const forms = {
 			'formCertificate': 'modalCertificate',
 			'formClearance': 'modalClearance',

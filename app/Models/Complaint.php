@@ -36,4 +36,6 @@ class Complaint extends Model
     {
         return $this->belongsTo(User::class);
     }
+    
+    // NOTE: The model definition ends here.
 }

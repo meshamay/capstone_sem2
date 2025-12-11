@@ -10,11 +10,13 @@ use App\Models\Announcement;
 use App\Models\DocumentRequest;
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\DocumentRequestController;
+use App\Http\Controllers\User\ComplaintController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
 use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,9 +86,10 @@ Route::middleware(['auth'])->group(function () {
         ->name('user.document.store');
 
     // Complaints
-    Route::get('/user-complaint', function () {
-        return view('user.complaints.index', ['user' => Auth::user()]);
-    })->name('user.complaints.index');
+    Route::get('/user-complaint', [ComplaintController::class, 'index'])
+        ->name('user.complaints.index');
+    Route::post('/user-complaint', [ComplaintController::class, 'store'])
+        ->name('user.complaints.store');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'getUnreadNotifications'])
@@ -123,9 +126,10 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
 
     // --- COMPLAINTS ---
-    Route::get('/complaints', function () { 
-        return view('admin.complaints.index'); 
-    })->name('complaints.index');
+    Route::get('/complaints', [AdminComplaintController::class, 'index'])->name('complaints.index');
+    // Route to show a single complaint's details
+    Route::get('/complaints/{complaint}', [AdminComplaintController::class, 'show'])->name('complaints.show');
+    Route::put('/complaints/{complaint}/status', [AdminComplaintController::class, 'updateStatus'])->name('complaints.updateStatus');
 
     // --- STAFFS ---
     Route::get('/staffs', function () { 
