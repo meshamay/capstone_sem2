@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
 use App\Http\Controllers\Admin\AnnouncementController;
+// Alias the Admin Complaint Controller to avoid conflict with the User one
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 
 /*
@@ -39,7 +40,6 @@ Route::get('/privacy-policy', function () {
 // 2. AUTHENTICATION
 // ========================================================================
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-// POST route must match the form action {{ route('login.post') }}
 Route::post('/login', [LoginController::class, 'login'])->name('login.post'); 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
@@ -69,23 +69,22 @@ Route::middleware(['auth'])->group(function () {
         return view('user.homepage.index', compact('user', 'recentActivities'));
     })->name('home');
 
+    // Redirection fallback
     Route::get('/user-homepage', function () { 
         return redirect()->route('home'); 
     });
 
-    // Profile
+    // Profile Management
     Route::get('/user-profile', [UserProfileController::class, 'index'])->name('user.profile');
     Route::put('/user-profile', [UserProfileController::class, 'update'])->name('user.profile.update');
 
     // Document Requests
     Route::get('/user-document-request', [DocumentRequestController::class, 'index'])
         ->name('user.document-requests.index');
-    
-    // *** NEW/UPDATED DOCUMENT SUBMISSION ROUTE ***
     Route::post('/user/document-request', [DocumentRequestController::class, 'store'])
         ->name('user.document.store');
 
-    // Complaints
+    // Complaints (User Side)
     Route::get('/user-complaint', [ComplaintController::class, 'index'])
         ->name('user.complaints.index');
     Route::post('/user-complaint', [ComplaintController::class, 'store'])
@@ -115,21 +114,19 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
 
     // --- DOCUMENT REQUESTS ---
     Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.index');
-
-    // Get specific request details (for admin modal view)
     Route::get('/documents/request/{id}', [DocumentManagementController::class, 'getDocumentRequest'])->name('documents.get');
-
-    // Update status (Pending → In Progress → Completed)
     Route::put('/documents/{id}/status', [DocumentManagementController::class, 'updateStatus'])->name('documents.updateStatus');
 
     // --- ANNOUNCEMENTS ---
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
 
     // --- COMPLAINTS ---
-    Route::get('/complaints', [AdminComplaintController::class, 'index'])->name('complaints.index');
-    // Route to show a single complaint's details
-    Route::get('/complaints/{complaint}', [AdminComplaintController::class, 'show'])->name('complaints.show');
-    Route::put('/complaints/{complaint}/status', [AdminComplaintController::class, 'updateStatus'])->name('complaints.updateStatus');
+    // 🚀 Uses Resource for standardized index, show, and update routes
+    // This supports:
+    // GET  /admin/complaints          -> admin.complaints.index
+    // GET  /admin/complaints/{id}     -> admin.complaints.show  (The View Icon)
+    // PUT  /admin/complaints/{id}     -> admin.complaints.update (Status Update)
+    Route::resource('complaints', AdminComplaintController::class)->only(['index', 'show', 'update']);
 
     // --- STAFFS ---
     Route::get('/staffs', function () { 

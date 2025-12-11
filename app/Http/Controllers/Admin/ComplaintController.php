@@ -5,81 +5,68 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Complaint;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class ComplaintController extends Controller
 {
     /**
-     * Display a listing of all complaints for admins.
-     *
-     * @return \Illuminate\View\View
+     * Display the list of complaints (Index).
      */
-// app/Http/Controllers/Admin/ComplaintController.php
-
 public function index(Request $request)
-{
-    // 1. Start the query builder
-    $query = Complaint::with('user');
-    
-    // --- Apply Filters (if any are present in the request) ---
-    if ($request->filled('search')) {
-        $query->where('transaction_no', 'like', '%' . $request->input('search') . '%');
-    }
-    if ($request->filled('status')) {
-        $query->where('status', $request->status);
-    }
-    
-    // 🛑 CRITICAL LINE: Use paginate() to create the Paginator object
-    $complaints = $query->latest()->paginate(10)->withQueryString();
+    {
+        // 🚀 CRITICAL: We MUST eager load 'user' here so the modals have data
+        $query = Complaint::with('user'); 
+        
+        if ($request->filled('search')) {
+            $query->where('transaction_no', 'like', '%' . $request->search . '%');
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
 
-    // 2. Calculate stats (using the base Model/Query for accurate totals)
-    $stats = [
-        'total'       => Complaint::count(),
-        'pending'     => Complaint::where('status', 'Pending')->count(),
-        'in_progress' => Complaint::where('status', 'In Progress')->count(),
-        'completed'   => Complaint::where('status', 'Completed')->count(),
-    ];
+        $complaints = $query->latest()->paginate(10)->withQueryString();
 
-    return view('admin.complaints.index', compact('complaints', 'stats'));
-}
+        $stats = [
+            'total'       => Complaint::count(),
+            'pending'     => Complaint::where('status', 'Pending')->count(),
+            'in_progress' => Complaint::where('status', 'In Progress')->count(),
+            'completed'   => Complaint::where('status', 'Completed')->count(),
+        ];
+
+        return view('admin.complaints.index', compact('complaints', 'stats'));
+    }
 
     /**
-     * Display the specified complaint.
-     *
-     * @param  \App\Models\Complaint  $complaint
-     * @return \Illuminate\View\View
+     * Display the specific complaint details (Show).
      */
     public function show(Complaint $complaint)
     {
-        // Eager load the user relationship to display complainant details
+        // 🚀 CRITICAL: Load the user data so we can display Registration Info
         $complaint->load('user');
 
         return view('admin.complaints.show', compact('complaint'));
     }
 
     /**
-     * Update the status of the specified complaint.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Complaint  $complaint
-     * @return \Illuminate\Http\RedirectResponse
+     * Update the complaint status (Update).
      */
-    public function updateStatus(Request $request, Complaint $complaint)
+    public function update(Request $request, Complaint $complaint)
     {
         $validated = $request->validate([
-            'status' => 'required|string|in:Pending,In Progress,Completed',
+            'status' => 'required|in:Pending,In Progress,Completed',
         ]);
 
         $complaint->status = $validated['status'];
 
-        // Set completion date if status is 'Completed', otherwise nullify it.
         if ($validated['status'] === 'Completed') {
-            $complaint->date_completed = now();
+            $complaint->date_completed = Carbon::now();
         } else {
             $complaint->date_completed = null;
         }
 
         $complaint->save();
 
-        return redirect()->route('admin.complaints.show', $complaint)->with('success', 'Complaint status has been updated successfully!');
+        return redirect()->route('admin.complaints.index')
+            ->with('success', "Complaint {$complaint->transaction_no} updated to {$complaint->status}.");
     }
 }

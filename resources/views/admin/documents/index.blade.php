@@ -142,7 +142,7 @@
 										data-mname="{{ $request->resident->middle_name ?? '' }}"
 										data-suffix="{{ $request->resident->suffix ?? '' }}"
 										data-age="{{ $request->resident->age ?? '' }}"
-										data-dob="{{ optional($request->resident->birthdate)->format('F d, Y') ?? '' }}"
+										data-dob="{{ $request->resident?->birthdate?->format('F d, Y') ?? '' }}"
 										data-pob="{{ $request->resident->place_of_birth ?? '' }}"
 										data-gender="{{ $request->resident->gender ?? '' }}"
 										data-civil="{{ $request->resident->civil_status ?? '' }}"

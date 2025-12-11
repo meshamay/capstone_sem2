@@ -37,7 +37,7 @@ class LoginController extends Controller
             // --- USER TYPE AND STATUS CHECK ---
             
             // Define all admin/staff roles
-            $adminRoles = ['staff', 'admin', 'super admin', 'superadmin'];
+            $adminRoles = ['admin', 'super admin',];
 
             // Check if user is an Admin/Staff based on both user_type and role fields
             $isAdmin = in_array($user->user_type, $adminRoles) || 

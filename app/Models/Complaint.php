@@ -10,11 +10,7 @@ class Complaint extends Model
 {
     use HasFactory;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
+    // These match the columns you are saving in your User Controller
     protected $fillable = [
         'user_id',
         'transaction_no',
@@ -30,12 +26,11 @@ class Complaint extends Model
     ];
 
     /**
-     * Get the user who filed the complaint.
+     * Link to the User (Complainant).
+     * We use 'withTrashed()' so Admins can still see complaints from deleted/archived users.
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
-    
-    // NOTE: The model definition ends here.
 }
