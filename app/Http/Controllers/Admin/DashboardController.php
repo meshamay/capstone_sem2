@@ -20,9 +20,14 @@ class DashboardController extends Controller
         $totalUsers = User::where('user_type', 'resident')->count();
         $totalRequests = DocumentRequest::count();
         $totalComplaints = 0; // Update if you track complaints separately
-        $totalCompleted = DocumentRequest::where('status', 'completed')->count();
 
-        $recentActivity = DocumentRequest::with('resident:id,first_name,last_name')
+        $stats = [
+            'pending' => DocumentRequest::where('status', 'pending')->count(),
+            'processing' => DocumentRequest::where('status', 'in progress')->count(),
+            'completed' => DocumentRequest::where('status', 'completed')->count()
+        ];
+
+        $myRequests = DocumentRequest::with('resident:id,first_name,last_name')
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
@@ -30,8 +35,8 @@ class DashboardController extends Controller
             'totalUsers',
             'totalRequests',
             'totalComplaints',
-            'totalCompleted',
-            'recentActivity'
+            'stats',
+            'myRequests'
         ));
     }
 }

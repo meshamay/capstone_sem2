@@ -27,7 +27,10 @@ class DocumentRequest extends Model
         'date_requested',   
         'status',           // pending, in progress, completed
         'processed_by',     
-        'tracking_number' 
+        'tracking_number',
+        'length_of_residency',
+        'valid_id_number',   
+        'registered_voter',
     ];
 
     /**

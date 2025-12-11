@@ -52,7 +52,7 @@
               <strong>Success!</strong> {{ session('success') }}
           </div>
       @endif
-      <form id="loginForm" action="{{ route('login.post') }}" method="POST" class="space-y-4">
+<form id="loginForm" action="{{ route('login.post') }}" method="POST" class="space-y-4">
         @csrf
         <div>
           <label for="username" class="block text-gray-700 mb-1 font-medium text-sm">Username or Email</label>

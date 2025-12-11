@@ -1,18 +1,18 @@
-@extends('layouts.user', ['title' => 'File a Complaint'])
+@extends('admin.layouts.app', ['title' => 'Complaints'])
 
 @section('content')
-
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
+{{-- Assuming $stats is passed from the controller with keys: 'pending', 'processing', 'completed' --}}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 justify-center w-full">
   <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalMale">0</p>
+      <p class="text-3xl font-bold text-black">{{ $stats['pending'] ?? 0 }}</p>
       <p class="text-medium font-semibold text-black mt-1">PENDING</p>
   </div>
   <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalFemale">0</p>
+      <p class="text-3xl font-bold text-black">{{ $stats['processing'] ?? 0 }}</p>
       <p class="text-medium font-semibold text-black mt-1">IN PROGRESS</p>
   </div>
   <div class="p-5 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black" x-text="stats.totalArchived">0</p>
+      <p class="text-3xl font-bold text-black">{{ $stats['completed'] ?? 0 }}</p>
       <p class="text-medium font-semibold text-black mt-1">COMPLETED</p>
   </div>
 </div>
@@ -25,7 +25,7 @@
 </div>
 
 <div class="bg-white shadow-md rounded-lg overflow-hidden">
-<table class="table table-zebra w-full text-md">
+<table class="table table-zebra w-full text-md border-collapse">
 <thead style="background-color: #134573; color: white;">
   <tr class="text-sm whitespace-nowrap">
         <th class="px-4 py-2 border-b border-gray-200">TRANSACTION ID</th>
@@ -38,24 +38,33 @@
       </tr>
     </thead>
     <tbody>
-       <tr class="text-sm font-thin">
-        <td class="px-4 py-2 border-b border-gray-200">CMP-CMI-T9634</td>
-        <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
-        <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-        <td class="px-4 py-2 border-b border-gray-200">Community Issue</td>
-        <td class="px-4 py-2 border-b border-gray-200">10/20/2025</td>
-        <td class="px-4 py-2 border-b border-gray-200">--/--/----</td>
-        <td class="px-4 py-2 border-b border-gray-200 text-yellow-600 font-medium">Pending</td>
+      {{-- Assuming $complaints is passed from the controller --}}
+      @forelse ($complaints ?? [] as $complaint)
+      <tr class="text-sm font-thin text-center hover:bg-gray-50">
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->tracking_number ?? 'N/A' }}</td>
+        {{-- Assuming the complaint has a relationship with the user who filed it --}}
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->user->last_name ?? 'N/A' }}</td>
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->user->first_name ?? 'N/A' }}</td>
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->complaint_type ?? 'N/A' }}</td>
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->created_at->format('m/d/Y') }}</td>
+        <td class="px-4 py-2 border-b border-gray-200">{{ $complaint->resolved_at ? $complaint->resolved_at->format('m/d/Y') : '--/--/----' }}</td>
+        <td class="px-4 py-2 border-b border-gray-200">
+            @if($complaint->status == 'pending')
+                <span class="text-yellow-600 font-bold uppercase">Pending</span>
+            @elseif($complaint->status == 'in progress')
+                <span class="text-blue-600 font-bold uppercase">In Progress</span>
+            @elseif($complaint->status == 'completed')
+                <span class="text-green-600 font-bold uppercase">Completed</span>
+            @else
+                <span class="text-gray-600 font-bold uppercase">{{ $complaint->status ?? 'N/A' }}</span>
+            @endif
+        </td>
       </tr>
-       <tr class="text-sm font-thin">
-        <td class="px-4 py-2 border-b border-gray-200">CMP-NGD-Y7629</td>
-        <td class="px-4 py-2 border-b border-gray-200">Dela Cruz</td>
-        <td class="px-4 py-2 border-b border-gray-200">Juan</td>
-        <td class="px-4 py-2 border-b border-gray-200">Physical Violence</td>
-        <td class="px-4 py-2 border-b border-gray-200">09/15/2025</td>
-        <td class="px-4 py-2 border-b border-gray-200">09/25/2025</td>
-        <td class="px-4 py-2 border-b border-gray-200 text-green-600 font-medium">Completed</td>
+      @empty
+      <tr>
+          <td colspan="7" class="text-center py-6 text-gray-500">No complaints have been filed yet.</td>
       </tr>
+      @endforelse
     </tbody>
   </table>
 </div>

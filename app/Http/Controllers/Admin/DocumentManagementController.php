@@ -19,7 +19,15 @@ class DocumentManagementController extends Controller
     // Show Documents Page
     public function showDocumentsPage(Request $request)
     {
-        $query = DocumentRequest::with('resident');
+        // --- UPDATED HERE: Eager load specific document details ---
+        // We load 'resident' (the user) AND the specific child tables
+        $query = DocumentRequest::with([
+            'resident', 
+            'certificateData', 
+            'clearanceData', 
+            'indigencyData', 
+            'residencyData'
+        ]);
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -67,23 +75,38 @@ class DocumentManagementController extends Controller
 
         $documentRequest->save();
 
+        // Create Notification for the user
         Notification::create([
             'user_id' => $documentRequest->resident_id,
             'message' => 'Your document request for a ' . $documentRequest->document_type . ' has been updated to ' . $documentRequest->status . '.',
-            'link' => route('user.document-requests.index'),
+            'link' => route('user.document-requests.index'), // Adjust route name if needed
         ]);
 
         return back()->with('success', "Request updated to '{$request->status}' successfully.");
     }
 
-    // Fetch single document request for modal
+    // Fetch single document request for modal (if used via AJAX)
     public function getDocumentRequest($id)
     {
-        $documentRequest = DocumentRequest::with('resident')->findOrFail($id);
+        // --- UPDATED HERE: Also load specific details for AJAX requests ---
+        $documentRequest = DocumentRequest::with([
+            'resident',
+            'certificateData', 
+            'clearanceData', 
+            'indigencyData', 
+            'residencyData'
+        ])->findOrFail($id);
 
         return response()->json([
             'request' => $documentRequest,
             'resident' => $documentRequest->resident,
+            // Include specific data in the JSON response
+            'details' => [
+                'certificate' => $documentRequest->certificateData,
+                'clearance'   => $documentRequest->clearanceData,
+                'indigency'   => $documentRequest->indigencyData,
+                'residency'   => $documentRequest->residencyData,
+            ]
         ]);
     }
 }

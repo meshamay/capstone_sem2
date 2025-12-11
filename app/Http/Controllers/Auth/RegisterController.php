@@ -7,8 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class RegisterController extends Controller
 {
@@ -22,7 +23,6 @@ class RegisterController extends Controller
 
     /**
      * Handle the AJAX Registration Request (All steps in one).
-     * Renamed from 'registerUser' to 'register' to match your route.
      */
     public function register(Request $request)
     {
@@ -59,58 +59,94 @@ class RegisterController extends Controller
             ], 422);
         }
 
+        $photoPath = null;
+        $idFrontPath = null;
+        $idBackPath = null;
+
         try {
             // 2. Handle File Uploads
-            // We store them in 'uploads/...' inside the public disk
-            $photoPath   = $request->file('photo')->store('uploads/profile_photos', 'public');
-            $idFrontPath = $request->file('id_front')->store('uploads/ids', 'public');
-            $idBackPath  = $request->file('id_back')->store('uploads/ids', 'public');
-
-            // 3. Generate Custom Resident ID
-            $latestUser = User::latest('id')->first();
-            $nextId = $latestUser ? $latestUser->id + 1 : 1;
-            $residentId = 'RS-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
-
-            // 4. Create User in Database
-            $user = User::create([
-                'resident_id'    => $residentId,
-                'first_name'     => $request->first_name,
-                'last_name'      => $request->last_name,
-                'middle_name'    => $request->middle_name,
-                'suffix'         => $request->suffix,
-                'gender'         => $request->gender,
-                'age'            => $request->age,
-                'civil_status'   => $request->civil_status,
-                'birthdate'      => $request->dob,
-                'citizenship'    => $request->citizenship,
-                'place_of_birth' => $request->place_of_birth,
-                'contact_number' => $request->contact_number,
-                'email'          => $request->email,
-                'address'        => $request->address,
-                'username'       => $request->username,
-                'password'       => Hash::make($request->password),
-
-                // File Paths
-                'photo_path'     => $photoPath,
-                'id_front_path'  => $idFrontPath,
-                'id_back_path'   => $idBackPath,
-
-                'role'           => 'resident',
-                // FIX: Status must be lowercase 'pending' to satisfy Database Check Constraint
-                'status'         => 'pending',
-            ]);
-
-            // 5. Send Notification (Optional - Wrapped in try/catch so it doesn't fail registration)
-            try {
-                // Mail::raw(...) code here if needed
-            } catch (\Exception $e) {
-                // Log error
+            if ($request->hasFile('photo')) {
+                $photoPath = $request->file('photo')->store('uploads/profile_photos', 'public');
+            }
+            if ($request->hasFile('id_front')) {
+                $idFrontPath = $request->file('id_front')->store('uploads/ids', 'public');
+            }
+            if ($request->hasFile('id_back')) {
+                $idBackPath = $request->file('id_back')->store('uploads/ids', 'public');
             }
 
-            // 6. Return Success
+            // --- ROBUST ID GENERATION FIX ---
+            // 3. Generate Custom Resident ID
+            
+            // Get ALL resident IDs that start with 'RS-' (including deleted ones)
+            // We use pluck to just get the array of strings, e.g., ['RS-00001', 'RS-SUPER01', 'RS-00002']
+            $existingIds = User::withTrashed()
+                ->where('resident_id', 'like', 'RS-%')
+                ->pluck('resident_id');
+
+            $maxNumber = 0;
+
+            foreach ($existingIds as $id) {
+                // Remove the 'RS-' prefix (first 3 characters)
+                $numberPart = substr($id, 3);
+
+                // Check if the remaining part is purely digits (0-9)
+                // This ignores 'SUPER01', 'ADMIN', 'TEST', etc.
+                if (ctype_digit($numberPart)) {
+                    $currentNumber = (int) $numberPart;
+                    
+                    // If this number is higher than what we found so far, update maxNumber
+                    if ($currentNumber > $maxNumber) {
+                        $maxNumber = $currentNumber;
+                    }
+                }
+            }
+
+            // The new number is simply the highest number found + 1
+            $nextNumber = $maxNumber + 1;
+
+            // Format it back to RS-000XX
+            $residentId = 'RS-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
+            // --- END OF FIX ---
+            
+            // 4. Prepare Data
+            $data = $request->only([
+                'first_name', 'last_name', 'middle_name', 'suffix', 'gender', 'age', 
+                'civil_status', 'citizenship', 'place_of_birth', 'contact_number', 
+                'email', 'address', 'username'
+            ]);
+
+            $data['middle_name'] = $request->filled('middle_name') ? $request->middle_name : null;
+            $data['suffix']      = $request->filled('suffix') ? $request->suffix : null;
+            $data['birthdate']   = $request->dob;
+            
+            if (!isset($data['citizenship'])) {
+                $data['citizenship'] = 'Filipino'; 
+            }
+
+            // 5. Create User
+            $user = User::create([
+                'resident_id'     => $residentId,
+                'password'        => Hash::make($request->password),
+                'photo_path'      => $photoPath,
+                'id_front_path'   => $idFrontPath,
+                'id_back_path'    => $idBackPath,
+                'user_type'       => 'resident',
+                'role'            => 'resident',
+                'status'          => 'pending',
+                ...$data, 
+            ]);
+
             return response()->json(['success' => true]);
             
         } catch (\Exception $e) {
+            Log::error('Registration Failed: ' . $e->getMessage());
+
+            // Cleanup files on failure
+            if ($photoPath && Storage::disk('public')->exists($photoPath)) Storage::disk('public')->delete($photoPath);
+            if ($idFrontPath && Storage::disk('public')->exists($idFrontPath)) Storage::disk('public')->delete($idFrontPath);
+            if ($idBackPath && Storage::disk('public')->exists($idBackPath)) Storage::disk('public')->delete($idBackPath);
+
             return response()->json([
                 'success' => false,
                 'message' => 'Server Error: ' . $e->getMessage()

@@ -34,16 +34,17 @@ class LoginController extends Controller
 
             $user = Auth::user();
 
-            // --- START OF MODIFICATION ---
+            // --- USER TYPE AND STATUS CHECK ---
+            
+            // Define all admin/staff roles
+            $adminRoles = ['staff', 'admin', 'super admin', 'superadmin'];
 
-            // Check if user is an Admin or Super Admin
-            // We check 'user_type' AND 'role' just to be safe, based on your previous messages.
-            $isAdmin = in_array($user->user_type, ['admin', 'super admin', 'superadmin']) || 
-                       in_array($user->role, ['admin', 'super admin', 'superadmin']);
+            // Check if user is an Admin/Staff based on both user_type and role fields
+            $isAdmin = in_array($user->user_type, $adminRoles) || 
+                       in_array($user->role, $adminRoles);
 
-            // 3. Check Status
-            // Logic: If they are NOT an admin, check if their status is valid.
-            // We now accept 'approved' OR 'Active'.
+            // 3. Check Status (Only for non-admin users)
+            // Logic: If they are NOT an admin, check if their status is 'approved' OR 'Active'.
             if (!$isAdmin && $user->status !== 'approved' && $user->status !== 'Active') {
                 
                 Auth::logout();
@@ -59,14 +60,13 @@ class LoginController extends Controller
                 return back()->withErrors(['username' => $errorMessage])->onlyInput('username');
             }
 
-            // --- END OF MODIFICATION ---
+            // --- END OF USER TYPE AND STATUS CHECK ---
 
             $request->session()->regenerate();
 
             // 4. Redirect Logic
-            // Check for 'admin' OR 'super admin'
-            if (in_array($user->user_type, ['admin', 'super admin', 'superadmin']) || 
-                in_array($user->role, ['admin', 'super admin', 'superadmin'])) {
+            // If the user is an admin/staff, redirect them to the admin dashboard.
+            if ($isAdmin) {
                 
                 // FORCE redirect to the admin dashboard
                 return redirect()->route('admin.dashboard');

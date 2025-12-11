@@ -25,7 +25,7 @@
     </script>
 </head>
 
-<body class="font-poppins bg-gray-100 text-slate-800 min-h-screen flex flex-col">
+<body class="font-poppins bg-gray-100 text-slate-800 min-h-screen">
 
 <nav id="top-navbar" class="fixed top-0 left-0 w-full h-[80px] font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
 
@@ -101,17 +101,17 @@
 
             <div class="text-right mr-3 hidden sm:block">
                 <p class="text-md font-bold text-white leading-none">
-                    {{ $user->first_name }} {{ $user->last_name }}
+                    {{ Auth::user()->first_name }} {{ Auth::user()->last_name }}
                 </p>
                 <p class="text-xs text-blue-200 font-medium mt-1">
-                    {{ ucfirst($user->role ?? 'Resident') }}
+                    {{ ucfirst(Auth::user()->role ?? 'Resident') }}
                 </p>
             </div>
 
             <div>
                 <a href="{{ route('user.profile') }}" class="h-10 w-10 rounded-full overflow-hidden bg-white/10 border border-white/40 flex items-center justify-center">
-                    @if($user->photo_path)
-                        <img src="{{ asset('storage/'.$user->photo_path) }}" class="h-full w-full object-cover">
+                    @if(Auth::user()->photo_path)
+                        <img src="{{ asset('storage/'.Auth::user()->photo_path) }}" class="h-full w-full object-cover">
                     @else
                         <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -126,9 +126,58 @@
 
 </nav>
 
-<main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8 mt-20">
-    @yield('content')
-</main>
+@auth
+    @if(in_array(Auth::user()->user_type, ['admin', 'superadmin']))
+        <aside class="fixed top-0 left-0 w-64 h-full bg-gray-800 text-gray-300 pt-[80px] z-20 shadow-lg flex flex-col">
+            <nav class="mt-6 text-sm font-medium flex-grow">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center px-6 py-3 transition duration-200 hover:bg-gray-700 hover:text-white @if(request()->routeIs('admin.dashboard')) bg-gray-900 text-white @endif">
+                    <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="{{ route('admin.users.index') }}" class="flex items-center px-6 py-3 transition duration-200 hover:bg-gray-700 hover:text-white @if(request()->routeIs('admin.users.*')) bg-gray-900 text-white @endif">
+                    <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A4 4 0 019 10.354m-3 0a4 4 0 01-3-3.832A4 4 0 019 3.5v.854" />
+                    </svg>
+                    Residents
+                </a>
+                <a href="{{ route('admin.documents.index') }}" class="flex items-center px-6 py-3 transition duration-200 hover:bg-gray-700 hover:text-white @if(request()->routeIs('admin.documents.*')) bg-gray-900 text-white @endif">
+                    <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Document Requests
+                </a>
+                <a href="{{ route('admin.announcements.index') }}" class="flex items-center px-6 py-3 transition duration-200 hover:bg-gray-700 hover:text-white @if(request()->routeIs('admin.announcements.*')) bg-gray-900 text-white @endif">
+                    <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.136A7.757 7.757 0 015.82 5.882H5.5a2 2 0 01-2-2v-1a2 2 0 012-2h.32a7.757 7.757 0 01-4.28 2.592zM11 5.882h2.24a1.76 1.76 0 011.743 1.592l.666 3.333m-3.417-4.925a1.76 1.76 0 013.417.592l2.147 6.136A7.757 7.757 0 0118.18 19.24V19.5a2 2 0 01-2 2h-.32a7.757 7.757 0 01-4.28-2.592z" />
+                    </svg>
+                    Announcements
+                </a>
+            </nav>
+            <div class="p-6">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full flex items-center px-4 py-2 text-sm text-left text-gray-300 transition duration-200 hover:bg-gray-700 hover:text-white rounded-md">
+                        <svg class="h-5 w-5 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="flex-grow w-full p-8 mt-20 ml-64">
+            @yield('content')
+        </main>
+    @else
+        {{-- This is for regular logged-in users (residents) --}}
+        <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8 mt-20">
+            @yield('content')
+        </main>
+    @endif
+@endauth
 
 </body>
 </html>

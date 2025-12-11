@@ -37,7 +37,8 @@ Route::get('/privacy-policy', function () {
 // 2. AUTHENTICATION
 // ========================================================================
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [LoginController::class, 'login'])->name('login.post');
+// POST route must match the form action {{ route('login.post') }}
+Route::post('/login', [LoginController::class, 'login'])->name('login.post'); 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // ========================================================================
@@ -78,6 +79,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user-document-request', [DocumentRequestController::class, 'index'])
         ->name('user.document-requests.index');
     
+    // *** NEW/UPDATED DOCUMENT SUBMISSION ROUTE ***
     Route::post('/user/document-request', [DocumentRequestController::class, 'store'])
         ->name('user.document.store');
 
@@ -111,8 +113,7 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     // --- DOCUMENT REQUESTS ---
     Route::get('/documents', [DocumentManagementController::class, 'showDocumentsPage'])->name('documents.index');
 
-    // *** UPDATED THIS LINE *** 
-    // Added '/request/' to the URL to match the JavaScript fetch call
+    // Get specific request details (for admin modal view)
     Route::get('/documents/request/{id}', [DocumentManagementController::class, 'getDocumentRequest'])->name('documents.get');
 
     // Update status (Pending → In Progress → Completed)

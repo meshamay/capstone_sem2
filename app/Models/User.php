@@ -38,7 +38,7 @@ class User extends Authenticatable
         'username',
         'password',
         'user_type',
-        'role',       // <-- ADDED THIS so you can save 'super admin' role
+        'role',
         'status',
     ];
 
@@ -64,20 +64,43 @@ class User extends Authenticatable
     ];
 
     /**
+     * Define the relationship: A User (Resident) can have many Document Requests.
+     */
+    public function documentRequests()
+    {
+        // Links to the DocumentRequest model using the foreign key 'resident_id'
+        return $this->hasMany(DocumentRequest::class, 'resident_id');
+    }
+
+    /**
      * The "booted" method of the model.
+     * This hook ensures the resident_id is unique and sequential.
      */
     protected static function boot()
     {
         parent::boot();
 
-        // This event runs every time a new user is being created.
         static::creating(function ($user) {
-            // FIX: Only generate a Resident ID if one wasn't provided manually.
-            // This allows us to create 'SA-00001' for admins without it getting overwritten.
+            // Only generate a Resident ID if one wasn't provided (e.g., for Admins/Staff)
             if (empty($user->resident_id)) {
-                $maxId = self::withTrashed()->max('id') ?? 0;
-                $nextId = $maxId + 1;
-                $user->resident_id = 'RS-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
+                
+                // 1. Find the user with the highest existing resident_id string
+                $latestUserWithResidentId = self::where('resident_id', 'like', 'RS-%')
+                    ->orderBy('resident_id', 'desc')
+                    ->withTrashed() // Crucial: Check soft-deleted records to prevent reuse
+                    ->first();
+
+                if ($latestUserWithResidentId) {
+                    // Extract the numeric part (e.g., '00012') and convert to integer (12)
+                    $latestNumber = (int) substr($latestUserWithResidentId->resident_id, 3);
+                    $nextNumber = $latestNumber + 1;
+                } else {
+                    // If no RS- prefix exists yet, start from 1
+                    $nextNumber = 1;
+                }
+
+                // Format the ID back to the 'RS-000XX' structure
+                $user->resident_id = 'RS-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
             }
         });
     }
