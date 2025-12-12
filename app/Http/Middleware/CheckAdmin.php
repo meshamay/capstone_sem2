@@ -18,18 +18,24 @@ class CheckAdmin
     {
         // 1. Check if the user is logged in
         if (Auth::check()) {
+            $user = Auth::user();
             
-            // 2. Define allowed types 
-            // Added 'superadmin' (no space) to cover both spelling variations
-            $allowedTypes = ['staff', 'admin', 'super admin', 'superadmin'];
+            // 2. Define allowed types (Removed 'staff' and duplicate variations)
+            // We keep 'admin' and 'super admin' based on your database values.
+            $allowedTypes = ['admin', 'super admin', 'super_admin'];
 
-            // 3. Check if the user's type is in the allowed list
-            if (in_array(Auth::user()->user_type, $allowedTypes)) {
+            // Normalize user values to lowercase for comparison
+            $userType = strtolower($user->user_type ?? '');
+            $userRole = strtolower($user->role ?? '');
+
+            // 3. Check BOTH columns (user_type OR role)
+            // This ensures access is granted if the permitted role is in EITHER column.
+            if (in_array($userType, $allowedTypes) || in_array($userRole, $allowedTypes)) {
                 return $next($request);
             }
         }
 
-        // 4. If not allowed (e.g. they are a 'resident'), send them home
+        // 4. If not allowed, send them home
         return redirect()->route('home')->with('error', 'Unauthorized access.');
     }
 }

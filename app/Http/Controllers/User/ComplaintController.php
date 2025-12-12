@@ -4,10 +4,13 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\Complaint;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Notifications\ComplaintSubmitted;
+use App\Notifications\ComplaintSubmittedAdmin;
 
 class ComplaintController extends Controller
 {
@@ -85,7 +88,21 @@ class ComplaintController extends Controller
             ];
             
             // 4. Create the Complaint
-            Complaint::create($complaintData);
+            $complaint = Complaint::create($complaintData);
+
+            // 5. Send notification to the user
+            $user = Auth::user();
+            if ($user) {
+                $user->notify(new ComplaintSubmitted($complaint));
+            }
+
+            // Notify admins
+            $admins = User::whereIn('role', ['admin', 'super admin', 'super_admin'])
+                          ->orWhereIn('user_type', ['admin', 'super admin', 'super_admin'])
+                          ->get();
+            foreach ($admins as $admin) {
+                $admin->notify(new ComplaintSubmittedAdmin($complaint));
+            }
 
             DB::commit();
 

@@ -53,15 +53,15 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Row 1 -->
+                @forelse($staff as $member)
                 <tr class="text-sm whitespace-nowrap">
-                    <td class="py-2 px-5 text-center border-b border-gray-200">SADM-01</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Bassig</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Richard</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Super Admin</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">20/11/2025</td>
+                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->username }}</td>
+                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->last_name }}</td>
+                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->first_name }}</td>
+                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ ucfirst($member->role) }}</td>
+                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->created_at->format('d/m/Y') }}</td>
                     <td class="py-2 px-5 text-center border-b border-gray-200">
-                        <span class="bg-green-200 text-green-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Active</span>
+                        <span class="bg-green-200 text-green-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">{{ ucfirst($member->status) }}</span>
                     </td>
                     <td class="py-2 px-5 border-b border-gray-200">
                         <div class="flex justify-center items-center gap-2">
@@ -95,48 +95,11 @@
                         </div>
                     </td>
                 </tr>
-                <!-- Row 2 -->
-                <tr class="text-sm whitespace-nowrap">
-                    <td class="py-2 px-5 text-center border-b border-gray-200">ADM-01</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Blarama</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Maynilyn</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">Admin</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">20/11/2025</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">
-                        <span class="bg-red-200 text-red-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">Inactive</span>
-                    </td>
-                    <td class="py-2 px-5 border-b border-gray-200">
-                        <div class="flex justify-center items-center gap-2">
-                            <div class="relative group">
-                                <button onclick="" class="w-7 h-7 flex items-center justify-center rounded hover:bg-blue-100 transition">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-blue-600">
-                                        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z" />
-                                        <circle cx="12" cy="12" r="4" fill="white" />
-                                        <circle cx="12" cy="12" r="2" fill="#1d72f1ff" />
-                                    </svg>
-                                </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">View</span>
-                            </div>
-                            <div class="relative group">
-                                <button onclick="" class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition text-gray-500 hover:text-gray-800">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
-                                        <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
-                                    </svg>
-                                </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">Edit</span>
-                            </div>
-                            <div class="relative group">
-                                <button onclick="" class="w-7 h-7 flex items-center justify-center rounded hover:bg-red-100 transition text-red-500 hover:text-red-800">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd" />
-                                    </svg>
-                                </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">Delete</span>
-                            </div>
-                        </div>
-                    </td>
+                @empty
+                <tr>
+                    <td colspan="7" class="py-4 px-5 text-center border-b border-gray-200">No staff members found.</td>
                 </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
@@ -153,34 +116,47 @@
             <h2 class="text-white font-semibold text-lg tracking-wide font-['Barlow_Semi_Condensed']">Barangay Daang Bakal</h2>
         </div>
         <div class="p-8">
-            <form action="" method="POST" novalidate>
+            <form action="{{ route('admin.staffs.store') }}" method="POST" novalidate>
                 @csrf
                 <div class="grid grid-cols-2 gap-5 mb-4">
                     <div>
                         <label class="block text-sm font-medium text-black mb-1">Last Name:</label>
-                        <input type="text" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
+                        <input type="text" name="last_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-black mb-1">First Name:</label>
-                        <input type="text" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
+                        <input type="text" name="first_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-5 mb-4">
                     <div>
                         <label class="block text-sm font-medium text-black mb-1">User Name:</label>
-                        <input type="text" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
+                        <input type="text" name="username" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
                     </div>
-                    <div></div>
+                    <div>
+                        <label class="block text-sm font-medium text-black mb-1">Email:</label>
+                        <input type="email" name="email" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                    </div>
                 </div>
-                <div class="grid grid-cols-2 gap-5 mb-8">
+                <div class="grid grid-cols-2 gap-5 mb-4">
                     <div>
                         <label class="block text-sm font-medium text-black mb-1">Password:</label>
-                        <input type="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
+                        <input type="password" name="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-black mb-1">Confirm Password:</label>
-                        <input type="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
+                        <input type="password" name="password_confirmation" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
                     </div>
+                </div>
+                <div class="grid grid-cols-2 gap-5 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium text-black mb-1">Role:</label>
+                        <select name="role" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                            <option value="admin">Admin</option>
+                            <option value="superadmin">Super Admin</option>
+                        </select>
+                    </div>
+                    <div></div>
                 </div>
                 <div class="flex justify-end gap-3">
                     <button type="button" onclick="closeModal('addStaffModal')" class="bg-[#A2C4D9C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm transition shadow-sm">CANCEL</button>

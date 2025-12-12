@@ -8,16 +8,17 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Models\Announcement;
 use App\Models\DocumentRequest;
+use App\Models\Complaint; // Ensure this is imported
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\DocumentRequestController;
 use App\Http\Controllers\User\ComplaintController;
-use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\NotificationController; // MUST be imported
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
 use App\Http\Controllers\Admin\AnnouncementController;
-// Alias the Admin Complaint Controller to avoid conflict with the User one
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
+use App\Http\Controllers\Admin\StaffController;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,11 +61,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/home', function () {
         $user = Auth::user();
 
-        // Fetch recent activities for homepage
-        $recentActivities = DocumentRequest::where('resident_id', $user->id)
+        // 1. Fetch Document Requests
+        $documents = DocumentRequest::where('resident_id', $user->id)
             ->latest('updated_at')
             ->take(5)
             ->get();
+
+        // 2. Fetch Complaints
+        $complaints = Complaint::where('user_id', $user->id)
+            ->latest('updated_at')
+            ->take(5)
+            ->get();
+
+        // 3. Merge and Sort
+        $recentActivities = $documents->concat($complaints)->sortByDesc('updated_at')->take(5);
 
         return view('user.homepage.index', compact('user', 'recentActivities'));
     })->name('home');
@@ -90,11 +100,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user-complaint', [ComplaintController::class, 'store'])
         ->name('user.complaints.store');
 
-    // Notifications
-    Route::get('/notifications', [NotificationController::class, 'getUnreadNotifications'])
-        ->name('notifications.getUnread');
-    Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])
-        ->name('notifications.markAsRead');
+    // 🛑 REMOVED OLD NOTIFICATION ROUTES (Conflict with new API)
+    // Route::get('/notifications', [NotificationController::class, 'getUnreadNotifications'])->name('notifications.getUnread');
+    // Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
+    
+    // 🚀 CRITICAL FIX: NEW NOTIFICATION API ENDPOINTS
+    Route::get('/api/notifications', [NotificationController::class, 'index'])->name('api.notifications.index');
+    Route::patch('/api/notifications/{id}', [NotificationController::class, 'markAsRead'])->name('api.notifications.markAsRead');
 });
 
 // ========================================================================
@@ -118,20 +130,13 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     Route::put('/documents/{id}/status', [DocumentManagementController::class, 'updateStatus'])->name('documents.updateStatus');
 
     // --- ANNOUNCEMENTS ---
-    Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::resource('announcements', AnnouncementController::class);
 
     // --- COMPLAINTS ---
-    // 🚀 Uses Resource for standardized index, show, and update routes
-    // This supports:
-    // GET  /admin/complaints          -> admin.complaints.index
-    // GET  /admin/complaints/{id}     -> admin.complaints.show  (The View Icon)
-    // PUT  /admin/complaints/{id}     -> admin.complaints.update (Status Update)
     Route::resource('complaints', AdminComplaintController::class)->only(['index', 'show', 'update']);
 
     // --- STAFFS ---
-    Route::get('/staffs', function () { 
-        return view('admin.staffs.index'); 
-    })->name('staffs.index');
+    Route::resource('staffs', StaffController::class)->only(['index', 'create', 'store', 'show']);
 
     // --- BARANGAY OFFICIALS ---
     Route::get('/brgy-officials', function () { 

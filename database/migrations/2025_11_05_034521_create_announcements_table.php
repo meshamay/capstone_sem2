@@ -6,22 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         Schema::create('announcements', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->text('content');
-            $table->string('image_path')->nullable();
-            $table->date('start_date')->nullable();
+            $table->string('status')->default('ongoing');
+            $table->date('start_date');
             $table->date('end_date')->nullable();
-            $table->enum('status', ['active', 'inactive'])->default('active');
-            $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
-            $table->softDeletes();
+            $table->string('image')->nullable();
+            $table->integer('priority')->default(0);
             $table->timestamps();
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::dropIfExists('announcements');

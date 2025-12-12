@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Complaint;
+use App\Notifications\ComplaintStatusUpdated; // 🚀 ADDED: Notification Class
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -12,20 +13,29 @@ class ComplaintController extends Controller
     /**
      * Display the list of complaints (Index).
      */
-public function index(Request $request)
+    public function index(Request $request)
     {
         // 🚀 CRITICAL: We MUST eager load 'user' here so the modals have data
         $query = Complaint::with('user'); 
         
         if ($request->filled('search')) {
-            $query->where('transaction_no', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+            // Search by transaction_no directly OR search user names/IDs (more robust)
+            $query->where('transaction_no', 'like', '%' . $search . '%')
+                  ->orWhereHas('user', function($q) use ($search) {
+                      $q->where('first_name', 'like', "%{$search}%")
+                        ->orWhere('last_name', 'like', "%{$search}%")
+                        ->orWhere('resident_id', 'like', "%{$search}%");
+                  });
         }
+        
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
         $complaints = $query->latest()->paginate(10)->withQueryString();
 
+        // Ensure status strings match database values (e.g., 'Pending', not 'pending')
         $stats = [
             'total'       => Complaint::count(),
             'pending'     => Complaint::where('status', 'Pending')->count(),
@@ -65,6 +75,12 @@ public function index(Request $request)
         }
 
         $complaint->save();
+
+        // 🚀 NOTIFICATION FIX: Send Status Update Notification
+        $user = $complaint->user; 
+        if ($user) {
+            $user->notify(new ComplaintStatusUpdated($complaint));
+        }
 
         return redirect()->route('admin.complaints.index')
             ->with('success', "Complaint {$complaint->transaction_no} updated to {$complaint->status}.");

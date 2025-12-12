@@ -9,7 +9,7 @@
 
 
     {{-- 2. Ticker (Placed immediately under navbar) --}}
-    <x-public.announcement-ticker />
+    <x-public.announcement-ticker :announcements="$announcements" />
 
 
     {{-- 3. Hero Section --}}
@@ -17,7 +17,7 @@
 
 
     {{-- 4. Announcements List --}}
-   <x-public.announcements-list :announcements="$announcements" />
+    <x-public.announcements-list :announcements="$announcements" />
 
 
     {{-- 5. Services --}}
@@ -29,7 +29,7 @@
 
 
     {{-- 7. Officials --}}
-    <x-public.officials />
+    <x-public.officials :officials="$officials" />
 
 
     {{-- 8. FAQ Chatbot --}}

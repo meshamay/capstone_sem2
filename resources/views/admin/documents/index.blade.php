@@ -36,8 +36,16 @@
 			</div>
 
 			<div class="flex gap-2 w-fit">
+				<select name="document_type" onchange="this.form.submit()" class="h-8 px-3 text-sm focus:outline-none w-50 border rounded">
+					<option value="">DOCUMENTS TYPES</option>
+					<option value="Barangay Clearance" {{ request('document_type') == 'Barangay Clearance' ? 'selected' : '' }}>Barangay Clearance</option>
+					<option value="Barangay Certificate" {{ request('document_type') == 'Barangay Certificate' ? 'selected' : '' }}>Barangay Certificate</option>
+					<option value="Certificate of Indigency" {{ request('document_type') == 'Certificate of Indigency' ? 'selected' : '' }}>Certificate of Indigency</option>
+					<option value="Certificate of Residency" {{ request('document_type') == 'Certificate of Residency' ? 'selected' : '' }}>Certificate of Residency</option>
+				</select>
+
 				<select name="status" onchange="this.form.submit()" class="h-8 px-3 text-sm focus:outline-none w-50 border rounded">
-					<option value="">ALL STATUS</option>
+					<option value="">STATUS</option>
 					<option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
 					<option value="in progress" {{ request('status') == 'in progress' ? 'selected' : '' }}>In Progress</option>
 					<option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>

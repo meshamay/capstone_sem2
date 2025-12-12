@@ -47,55 +47,51 @@
 
     <div class="flex items-center gap-6">
 
-        <div x-data="{ 
-            open: false, 
-            notifications: [], 
-            count: 0,
-            fetchNotifications() {
-                // In a real app, replace this with your actual route or logic
-                // For now, let's just simulate empty notifications or fetch from an endpoint if it exists
-                // fetch('{{ route('notifications.getUnread') }}') ...
-                console.log('Fetching notifications...');
-            },
-            markAsRead() {
-                // fetch('{{ route('notifications.markAsRead') }}', ...
-                this.notifications = [];
-                this.count = 0;
-                this.open = false;
-            }
-        }" 
-        x-init="fetchNotifications"
-        @click.away="open = false"
-        class="relative">
+        {{-- 🚀 START: NOTIFICATION BELL (Updated Alpine Component) --}}
+        <div x-data="notificationHandler()" 
+             x-init="init"
+             @click.away="open = false"
+             class="relative">
             
-            <button @click="open = !open" class="relative p-2 text-white rounded-full hover:bg-white/10 focus:outline-none">
+            <button @click="toggleDropdown" class="relative p-2 text-white rounded-full hover:bg-white/10 focus:outline-none">
                 <span class="sr-only">View notifications</span>
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-5.982-6H12a6 6 0 00-5 5.917V14.158a2.032 2.032 0 01-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
-                <span x-show="count > 0" x-text="count" class="absolute top-1 right-1 block h-4 w-4 text-xs text-center rounded-full bg-red-500 ring-2 ring-white" style="display: none;"></span>
+                <span x-show="unreadCount > 0" x-text="unreadCount" class="absolute top-1 right-1 block h-4 w-4 text-xs text-center rounded-full bg-red-500 ring-2 ring-white"></span>
             </button>
 
-            <div x-show="open" class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl overflow-hidden z-50 text-slate-800" style="display: none;">
+            <div x-show="open" class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl overflow-hidden z-50 text-slate-800" 
+                 x-cloak 
+                 style="display: none;">
                 <div class="p-4 border-b flex justify-between items-center">
                     <h3 class="text-lg font-semibold">Notifications</h3>
-                    <button @click="markAsRead" class="text-sm text-blue-500 hover:underline">Mark all as read</button>
+                    <button @click="markAllAsRead" x-show="unreadCount > 0" class="text-sm text-blue-500 hover:underline">Mark all as read</button>
                 </div>
-                <div class="max-h-96 overflow-y-auto">
+                <div class="max-h-96 overflow-y-auto divide-y divide-gray-100">
                     <template x-if="notifications.length > 0">
                         <template x-for="notification in notifications" :key="notification.id">
-                            <a :href="notification.link" class="block p-4 border-b hover:bg-gray-100">
-                                <p class="text-sm" x-text="notification.message"></p>
-                                <p class="text-xs text-gray-500 mt-1" x-text="new Date(notification.created_at).toLocaleString()"></p>
+                            <a :href="notification.data.link" 
+                               @click.prevent="markAsRead(notification.id, notification.data.link)"
+                               class="block p-4 transition duration-150"
+                               :class="{'bg-blue-50 hover:bg-blue-100': !notification.read_at, 'hover:bg-gray-50': notification.read_at}">
+                                <p class="text-sm font-medium" 
+                                   :class="{'text-blue-700': !notification.read_at, 'text-gray-700': notification.read_at}" 
+                                   x-text="notification.data.title"></p>
+                                <p class="text-xs mt-0.5" 
+                                   :class="{'font-medium': !notification.read_at, 'text-gray-500': notification.read_at}" 
+                                   x-text="notification.data.message"></p>
+                                <p class="text-xs text-gray-400 mt-1" x-text="formatDate(notification.created_at)"></p>
                             </a>
                         </template>
                     </template>
                     <template x-if="notifications.length === 0">
-                        <p class="p-4 text-sm text-center text-gray-500">No new notifications.</p>
+                        <p class="p-4 text-sm text-center text-gray-500">No recent notifications.</p>
                     </template>
                 </div>
             </div>
         </div>
+        {{-- 🛑 END: NOTIFICATION BELL --}}
 
         <div class="flex items-center pl-6 border-l border-blue-300/30 h-8">
 
@@ -132,6 +128,84 @@
         @yield('content')
     </main>
 @endauth
+
+{{-- 🚀 START: NOTIFICATION JAVASCRIPT LOGIC --}}
+<script>
+    function notificationHandler() {
+        return {
+            open: false,
+            notifications: [],
+            unreadCount: 0,
+            
+            init() {
+                // Initial fetch and start polling every 5 seconds
+                this.fetchNotifications();
+                setInterval(() => this.fetchNotifications(), 5000); 
+            },
+
+            toggleDropdown() {
+                this.open = !this.open;
+            },
+
+            formatDate(dateString) {
+                const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            },
+
+            fetchNotifications() {
+                fetch("{{ route('api.notifications.index') }}")
+                    .then(response => response.json())
+                    .then(data => {
+                        // Merge unread and read, prioritizing unread
+                        this.notifications = data.unread.concat(data.read);
+                        this.unreadCount = data.unread_count;
+                    })
+                    .catch(error => console.error('Error fetching notifications:', error));
+            },
+
+            markAsRead(notificationId, redirectLink) {
+                fetch(`/api/notifications/${notificationId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update the badge immediately on success
+                        this.unreadCount = this.unreadCount > 0 ? this.unreadCount - 1 : 0;
+                        
+                        // Update the local list item's read status (without full refresh)
+                        const index = this.notifications.findIndex(n => n.id === notificationId);
+                        if (index !== -1) {
+                            this.notifications[index].read_at = new Date().toISOString();
+                        }
+                        
+                        // Redirect to the notification link
+                        if (redirectLink) {
+                            window.location.href = redirectLink;
+                        }
+                    }
+                })
+                .catch(error => console.error('Error marking as read:', error));
+            },
+            
+            markAllAsRead() {
+                // This requires a separate API endpoint if implemented fully.
+                // For demonstration, we'll mark the unread items in the current view as read sequentially
+                this.notifications.filter(n => !n.read_at).forEach(n => {
+                    this.markAsRead(n.id);
+                });
+                
+                // Set the badge to zero immediately for user experience
+                this.unreadCount = 0; 
+            }
+        }
+    }
+</script>
+{{-- 🛑 END: NOTIFICATION JAVASCRIPT LOGIC --}}
 
 </body>
 </html>

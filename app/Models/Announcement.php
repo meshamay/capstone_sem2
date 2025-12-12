@@ -50,4 +50,22 @@ class Announcement extends Model
             return 'Ongoing';
         }
     }
+
+    // Scopes for filtering
+    public function scopeOngoing($query)
+    {
+        $now = Carbon::today();
+        return $query->where('start_date', '<=', $now)
+                     ->where(function ($q) use ($now) {
+                         $q->where('end_date', '>=', $now)
+                           ->orWhereNull('end_date');
+                     })
+                     ->where('status', '!=', 'inactive');
+    }
+
+    public function scopeEnded($query)
+    {
+        $now = Carbon::today();
+        return $query->where('end_date', '<', $now);
+    }
 }

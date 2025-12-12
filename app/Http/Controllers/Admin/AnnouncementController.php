@@ -5,85 +5,127 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('check.admin');
-    }
-
     /**
-     * Display the Announcement Page with Stats and Table.
+     * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
-        $now = Carbon::today();
+        $announcements = Announcement::latest()->paginate(10);
+        $totalAnnouncements = Announcement::count();
+        $ongoingCount = Announcement::ongoing()->count();
+        $endedCount = Announcement::ended()->count();
 
-        // 1. Calculate Stats
-        $stats = [
-            'total' => Announcement::count(),
-            'ended' => Announcement::where('end_date', '<', $now)->count(),
-            'ongoing' => Announcement::where('status', 'active')
-                                     ->where('start_date', '<=', $now)
-                                     ->where('end_date', '>=', $now)
-                                     ->count(),
-        ];
-
-        // 2. Fetch Announcements
-        $query = Announcement::query();
-
-        // Optional Search Logic (Server-side)
-        if ($request->has('search') && $request->search != '') {
-            $query->where('title', 'LIKE', "%{$request->search}%");
-        }
-
-        $announcements = $query->latest()->paginate(10);
-
-        // 3. Pass data to the view
-        return view('admin.announcements.index', compact('announcements', 'stats'));
+        return view('admin.announcements.index', compact(
+            'announcements',
+            'totalAnnouncements',
+            'ongoingCount',
+            'endedCount'
+        ));
     }
 
     /**
-     * Store a new announcement (Standard POST).
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('admin.announcements.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            // Validate as a URL string for the image
-            'image_path' => 'nullable|url|max:255', 
+            'status' => 'in:ongoing,ended',
             'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'image' => 'nullable|image|max:2048',
+            'priority' => 'nullable|integer|min:0',
         ]);
 
-        Announcement::create([
-            'title' => $validated['title'],
-            'content' => $validated['content'],
-            'image_path' => $validated['image_path'] ?? null, // Save the URL
-            'start_date' => $validated['start_date'],
-            'end_date' => $validated['end_date'],
-            'status' => 'active',
-            'created_by' => Auth::id(),
-        ]);
+        // Default status to 'ongoing' when not provided by the form
+        $validated['status'] = $validated['status'] ?? 'ongoing';
+
+        if ($request->hasFile('image')) {
+            $validated['image_path'] = $request->file('image')->store('announcements', 'public');
+        }
+
+        $validated['created_by'] = auth()->id();
+
+        $announcement = Announcement::create($validated);
 
         return redirect()->route('admin.announcements.index')
-                         ->with('success', 'Announcement posted successfully!');
+            ->with('success', 'Announcement created successfully.');
     }
 
     /**
-     * Delete announcement (Standard DELETE).
+     * Display the specified resource.
      */
-    public function destroy($id)
+    public function show(Announcement $announcement)
     {
-        $announcement = Announcement::findOrFail($id);
+        return view('admin.announcements.show', compact('announcement'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Announcement $announcement)
+    {
+        return view('admin.announcements.edit', compact('announcement'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Announcement $announcement)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
+            'status' => 'in:ongoing,ended',
+            'start_date' => 'required|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'image' => 'nullable|image|max:2048',
+            'priority' => 'nullable|integer|min:0',
+        ]);
+
+        // Preserve existing status or default to 'ongoing' if not provided
+        $validated['status'] = $validated['status'] ?? $announcement->status ?? 'ongoing';
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($announcement->image) {
+                Storage::disk('public')->delete($announcement->image);
+            }
+            $validated['image'] = $request->file('image')->store('announcements', 'public');
+        }
+
+        $announcement->update($validated);
+
+        return redirect()->route('admin.announcements.index')
+            ->with('success', 'Announcement updated successfully.');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Announcement $announcement)
+    {
+        // Delete image if exists
+        if ($announcement->image) {
+            Storage::disk('public')->delete($announcement->image);
+        }
+
         $announcement->delete();
 
         return redirect()->route('admin.announcements.index')
-                         ->with('success', 'Announcement deleted successfully.');
+            ->with('success', 'Announcement deleted successfully.');
     }
 }

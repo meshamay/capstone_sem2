@@ -13,7 +13,7 @@ class Notification extends Model
         'user_id',
         'message',
         'link',
-        'read',
+        'read_at',
     ];
 
     public function user()

@@ -7,19 +7,22 @@ use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
-    public function getUnreadNotifications()
+    public function index()
     {
         $user = Auth::user();
-        $notifications = $user->notifications()->where('read', false)->latest()->get();
 
-        return response()->json($notifications);
+        return response()->json([
+            'unread' => $user->unreadNotifications,
+            'read' => $user->notifications()->whereNotNull('read_at')->take(10)->get(), // Get 10 recent read notifications
+            'unread_count' => $user->unreadNotifications()->count()
+        ]);
     }
 
-    public function markAsRead(Request $request)
+    public function markAsRead($id)
     {
-        $user = Auth::user();
-        $user->notifications()->where('read', false)->update(['read' => true]);
-
+        $notification = Auth::user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+        
         return response()->json(['success' => true]);
     }
 }

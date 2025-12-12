@@ -5,14 +5,18 @@
         </span>
         <div class="flex-1 overflow-hidden relative h-6">
             <div class="absolute w-full animate-marquee whitespace-nowrap">
-                <span class="text-[#facc15] font-medium text-sm sm:text-base tracking-wide mx-4">
-                    Mag-ingat po sa umuusong sakit na Influenza (Trangkaso). Ugaliing maghugas ng kamay, uminom ng
-                    maraming tubig, at magsuot ng face mask kung kinakailangan.
-                </span>
-                <span class="text-white mx-2">-</span>
-                <span class="text-[#facc15] font-medium text-sm sm:text-base tracking-wide mx-4">
-                    Tara na, kabarangay! Isa itong magandang pagkakataon para sa karagdagang hanapbuhay.
-                </span>
+                @forelse(($announcements ?? []) as $a)
+                    <span class="text-[#facc15] font-medium text-sm sm:text-base tracking-wide mx-4">
+                        {{ $a->title }}: {{ $a->content }}
+                    </span>
+                    @if(!$loop->last)
+                        <span class="text-white mx-2">-</span>
+                    @endif
+                @empty
+                    <span class="text-[#facc15] font-medium text-sm sm:text-base tracking-wide mx-4">
+                        No announcements at the moment.
+                    </span>
+                @endforelse
             </div>
         </div>
     </div>
@@ -40,4 +44,3 @@
         animation-play-state: paused;
     }
 </style>
-

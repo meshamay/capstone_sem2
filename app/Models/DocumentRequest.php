@@ -11,7 +11,7 @@ use Illuminate\Notifications\Notifiable;
 use App\Models\CertClearanceDetail;
 use App\Models\CertIndigencyDetail;
 use App\Models\CertResidencyDetail;
-use App\Models\CertBusinessDetail;
+use App\Models\CertCertificateDetail;
 use App\Models\User;
 
 class DocumentRequest extends Model

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\AdminLoginNotification;
+use App\Notifications\UserLoginNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -63,6 +65,14 @@ class LoginController extends Controller
             // --- END OF USER TYPE AND STATUS CHECK ---
 
             $request->session()->regenerate();
+
+            // Send login notification
+            $user = Auth::user();
+            if ($isAdmin) {
+                $user->notify(new AdminLoginNotification());
+            } else {
+                $user->notify(new UserLoginNotification());
+            }
 
             // 4. Redirect Logic
             // If the user is an admin/staff, redirect them to the admin dashboard.

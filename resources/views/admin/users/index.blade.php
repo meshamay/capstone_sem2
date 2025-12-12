@@ -112,8 +112,10 @@
                     </td>
 
                     <td class="py-2 px-5 border-b border-gray-200">
-                        <div class="flex justify-start items-center gap-1.5 ml-4">
+                        {{-- 🚀 FIX 1: Set parent container z-index high enough --}}
+                        <div class="flex justify-start items-center gap-1.5 ml-4 relative z-30"> 
 
+                            {{-- View Button --}}
                             <div class="relative group">
                                 <a href="{{ route('admin.users.show', $user->id) }}" class="w-7 h-7 flex items-center justify-center rounded hover:bg-blue-100 transition">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-blue-600">
@@ -122,9 +124,11 @@
                                         <circle cx="12" cy="12" r="2" fill="#1d72f1ff"/>
                                     </svg>
                                 </a>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100">View</span>
+                                {{-- 🚀 FIX 2: Set tooltip z-index even higher --}}
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 z-50">View</span>
                             </div>
 
+                            {{-- Archive Button --}}
                             <div class="relative group">
                                 <button onclick="setModalAction('{{ route('admin.users.archive', $user->id) }}', 'archiveModal')"
                                         class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition">
@@ -132,9 +136,10 @@
                                         <path d="M3 6h18v4H3V6zm2 6h14v8H5v-8zm7 1l-3 3h6l-3-3z"/>
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100">Archive</span>
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 z-50">Archive</span>
                             </div>
 
+                            {{-- Approve Button --}}
                             <div class="relative group">
                                 <button onclick="setModalAction('{{ route('admin.users.accept', $user->id) }}', 'approvedModal')"
                                         class="w-7 h-7 flex items-center justify-center rounded hover:bg-green-100 transition">
@@ -142,9 +147,10 @@
                                         <path d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/>
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100">Approve</span>
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 z-50">Approve</span>
                             </div>
 
+                            {{-- Reject Button --}}
                             <div class="relative group">
                                 <button onclick="setModalAction('{{ route('admin.users.destroy', $user->id) }}', 'rejectModal')"
                                         class="w-7 h-7 flex items-center justify-center rounded hover:bg-red-100 transition">
@@ -152,7 +158,7 @@
                                         <path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L12 13.4l-6.3 6.3-1.4-1.4L10.6 12 4.3 5.7l1.4-1.4L12 10.6l6.3-6.3z"/>
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100">Reject</span>
+                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 group-hover:opacity-100 z-50">Reject</span>
                             </div>
 
                         </div>
@@ -175,8 +181,10 @@
         {{ $users->withQueryString()->links() }}
     </div>
 
-    <div id="archiveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
+    {{-- MODALS (Keep Z-index high for modal and backdrop) --}}
+
+    <div id="archiveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[100]">
+        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-[101] text-center">
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-gray-500 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -198,8 +206,8 @@
         </div>
     </div>
 
-    <div id="approvedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
+    <div id="approvedModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[100]">
+        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-[101] text-center">
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -221,8 +229,8 @@
         </div>
     </div>
 
-    <div id="rejectModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-50 text-center">
+    <div id="rejectModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[100]">
+        <div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 border-2 border-black relative z-[101] text-center">
             <div class="flex justify-center mb-4">
                 <div class="w-20 h-20 rounded-full border-4 border-red-600 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">

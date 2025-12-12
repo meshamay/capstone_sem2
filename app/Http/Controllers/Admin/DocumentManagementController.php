@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\DocumentRequest;
-use App\Models\Notification;
+use App\Models\User; // Ensure User model is imported for notify()
+use App\Notifications\DocumentRequestStatusUpdated; // 🚀 ADDED: Notification Class
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,8 +20,7 @@ class DocumentManagementController extends Controller
     // Show Documents Page
     public function showDocumentsPage(Request $request)
     {
-        // --- UPDATED HERE: Eager load specific document details ---
-        // We load 'resident' (the user) AND the specific child tables
+        // --- Eager load specific document details ---
         $query = DocumentRequest::with([
             'resident', 
             'certificateData', 
@@ -44,10 +44,11 @@ class DocumentManagementController extends Controller
 
         $documentRequests = $query->latest()->paginate(10)->withQueryString();
 
+        // 🚀 FIX: Updated status checks to use database capitalization
         $totalRequests   = DocumentRequest::count();
-        $pendingCount    = DocumentRequest::where('status', 'pending')->count();
-        $processingCount = DocumentRequest::where('status', 'in progress')->count();
-        $completedCount  = DocumentRequest::where('status', 'completed')->count();
+        $pendingCount    = DocumentRequest::where('status', 'Pending')->count();
+        $processingCount = DocumentRequest::where('status', 'In Progress')->count();
+        $completedCount  = DocumentRequest::where('status', 'Completed')->count();
 
         return view('admin.documents.index', compact(
             'documentRequests',
@@ -63,24 +64,30 @@ class DocumentManagementController extends Controller
     {
         $documentRequest = DocumentRequest::findOrFail($id);
 
+        // 🚀 NOTE: Validation needs to match database capitalization for consistency
         $request->validate([
-            'status' => 'required|in:pending,in progress,completed,rejected',
+            'status' => 'required|in:Pending,In Progress,Completed,Rejected',
         ]);
 
         $documentRequest->status = $request->status;
 
-        if ($request->status !== 'pending') {
+        if ($request->status !== 'Pending') {
             $documentRequest->processed_by = Auth::id();
+        }
+        
+        // Add date_completed if status is completed
+        if ($documentRequest->status === 'Completed') {
+            $documentRequest->date_completed = now();
         }
 
         $documentRequest->save();
 
-        // Create Notification for the user
-        Notification::create([
-            'user_id' => $documentRequest->resident_id,
-            'message' => 'Your document request for a ' . $documentRequest->document_type . ' has been updated to ' . $documentRequest->status . '.',
-            'link' => route('user.document-requests.index'), // Adjust route name if needed
-        ]);
+        // 🛑 CRITICAL FIX: Use the Laravel Notification system
+        $user = $documentRequest->resident; 
+        
+        if ($user) {
+            $user->notify(new DocumentRequestStatusUpdated($documentRequest));
+        }
 
         return back()->with('success', "Request updated to '{$request->status}' successfully.");
     }
@@ -88,7 +95,7 @@ class DocumentManagementController extends Controller
     // Fetch single document request for modal (if used via AJAX)
     public function getDocumentRequest($id)
     {
-        // --- UPDATED HERE: Also load specific details for AJAX requests ---
+        // --- Eager load specific details for AJAX requests ---
         $documentRequest = DocumentRequest::with([
             'resident',
             'certificateData', 

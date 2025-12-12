@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Super Admin Panel</title>
     <script src="//unpkg.com/alpinejs" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -60,10 +61,13 @@
             <div class="flex items-center gap-6">
 
             <div class="flex items-center space-x-5">
-            <div x-data="{ open: false }" class="relative">
-              <button @click="open = !open" class="relative p-2 rounded-full hover:bg-gray-100">
+            <div x-data="notificationHandler()" 
+             x-init="init"
+             @click.away="open = false"
+             class="relative">
+              <button @click="toggleDropdown" class="relative p-2 rounded-full hover:bg-gray-100">
                 <svg xmlns="http://www.w3.org/2000/svg"
-                     class="h-6 w-6 text-white-700"
+                     class="h-6 w-6 text-white"
                      fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002
@@ -71,74 +75,36 @@
                        6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595
                        1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                 </svg>
-
+                <span x-show="unreadCount > 0" x-text="unreadCount" class="absolute top-1 right-1 block h-4 w-4 text-xs text-center rounded-full bg-red-500 ring-2 ring-white"></span>
               </button>
 
-              <div
-                x-show="open"
-                @click.outside="open = false"
-                class="absolute right-0 mt-3 w-80 bg-white shadow-lg rounded-xl border border-gray-100 overflow-hidden z-50">
-
-                <div class="p-4 border-b">
-                  <h3 class="text-lg font-semibold text-gray-700">Notifications</h3>
+              <div x-show="open" class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl overflow-hidden z-50 text-slate-800" 
+                 x-cloak 
+                 style="display: none;">
+                <div class="p-4 border-b flex justify-between items-center">
+                    <h3 class="text-lg font-semibold">Notifications</h3>
+                    <button @click="markAllAsRead" x-show="unreadCount > 0" class="text-sm text-blue-500 hover:underline">Mark all as read</button>
                 </div>
-
-                <div class="max-h-96 overflow-y-auto">
-
-                  <div class="p-4 border-b hover:bg-gray-50">
-                    <div class="flex items-start gap-3">
-                      <div class="w-8 h-8 flex items-center justify-center bg-yellow-100 rounded-full">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600"
-                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 8v4l3 3" />
-                        </svg>
-                      </div>
-                      <div>
-                        <p class="text-sm text-gray-800">
-                          Your complaint (CMP-T8634) has been received and is currently being processed.
-                        </p>
-                        <p class="text-xs text-gray-500 mt-1">Date Filed: 10/22/2025</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="p-4 border-b hover:bg-gray-50">
-                    <div class="flex items-start gap-3">
-                      <div class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded-full">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700"
-                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                      <div>
-                        <p class="text-sm text-gray-800">
-                          Your document request is pending. Please wait for admin approval.
-                        </p>
-                        <p class="text-xs text-gray-500 mt-1">Date Requested: 10/20/2025</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="p-4 hover:bg-gray-50">
-                    <div class="flex items-start gap-3">
-                      <div class="w-8 h-8 flex items-center justify-center bg-green-100 rounded-full">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600"
-                          fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                      <div>
-                        <p class="text-sm text-gray-800">
-                          Your document request has been completed. You may now claim it.
-                        </p>
-                        <p class="text-xs text-gray-500 mt-1">Date Completed: 09/15/2025</p>
-                      </div>
-                    </div>
-                  </div>
-
+                <div class="max-h-96 overflow-y-auto divide-y divide-gray-100">
+                    <template x-if="notifications.length > 0">
+                        <template x-for="notification in notifications" :key="notification.id">
+                            <a :href="notification.data.link" 
+                               @click.prevent="markAsRead(notification.id, notification.data.link)"
+                               class="block p-4 transition duration-150"
+                               :class="{'bg-blue-50 hover:bg-blue-100': !notification.read_at, 'hover:bg-gray-50': notification.read_at}">
+                                <p class="text-sm font-medium" 
+                                   :class="{'text-blue-700': !notification.read_at, 'text-gray-700': notification.read_at}" 
+                                   x-text="notification.data.title"></p>
+                                <p class="text-xs mt-0.5" 
+                                   :class="{'font-medium': !notification.read_at, 'text-gray-500': notification.read_at}" 
+                                   x-text="notification.data.message"></p>
+                                <p class="text-xs text-gray-400 mt-1" x-text="formatDate(notification.created_at)"></p>
+                            </a>
+                        </template>
+                    </template>
+                    <template x-if="notifications.length === 0">
+                        <p class="p-4 text-sm text-center text-gray-500">No recent notifications.</p>
+                    </template>
                 </div>
               </div>
             </div>
@@ -316,6 +282,84 @@
 @else
     @yield('content')
 @endif
+
+{{-- 🚀 START: NOTIFICATION JAVASCRIPT LOGIC --}}
+<script>
+    function notificationHandler() {
+        return {
+            open: false,
+            notifications: [],
+            unreadCount: 0,
+            
+            init() {
+                // Initial fetch and start polling every 5 seconds
+                this.fetchNotifications();
+                setInterval(() => this.fetchNotifications(), 5000); 
+            },
+
+            toggleDropdown() {
+                this.open = !this.open;
+            },
+
+            formatDate(dateString) {
+                const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            },
+
+            fetchNotifications() {
+                fetch("{{ route('api.notifications.index') }}")
+                    .then(response => response.json())
+                    .then(data => {
+                        // Merge unread and read, prioritizing unread
+                        this.notifications = data.unread.concat(data.read);
+                        this.unreadCount = data.unread_count;
+                    })
+                    .catch(error => console.error('Error fetching notifications:', error));
+            },
+
+            markAsRead(notificationId, redirectLink) {
+                fetch(`/api/notifications/${notificationId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update the badge immediately on success
+                        this.unreadCount = this.unreadCount > 0 ? this.unreadCount - 1 : 0;
+                        
+                        // Update the local list item's read status (without full refresh)
+                        const index = this.notifications.findIndex(n => n.id === notificationId);
+                        if (index !== -1) {
+                            this.notifications[index].read_at = new Date().toISOString();
+                        }
+                        
+                        // Redirect to the notification link
+                        if (redirectLink) {
+                            window.location.href = redirectLink;
+                        }
+                    }
+                })
+                .catch(error => console.error('Error marking as read:', error));
+            },
+            
+            markAllAsRead() {
+                // This requires a separate API endpoint if implemented fully.
+                // For demonstration, we'll mark the unread items in the current view as read sequentially
+                this.notifications.filter(n => !n.read_at).forEach(n => {
+                    this.markAsRead(n.id);
+                });
+                
+                // Set the badge to zero immediately for user experience
+                this.unreadCount = 0; 
+            }
+        }
+    }
+</script>
+{{-- 🛑 END: NOTIFICATION JAVASCRIPT LOGIC --}}
 
 </body>
 </html>

@@ -1,44 +1,6 @@
 @props(['announcements'])
 
 
-@php
-    if (!isset($announcements) || (is_iterable($announcements) && count($announcements) == 0)) {
-        $announcements = collect([
-            (object) [
-                'title' => 'MAGANDANG UMAGA, DAANG BAKAL!',
-                'content' => 'Mag-ingat po sa umuusong sakit na Influenza (Trangkaso). Ugaliing maghugas ng kamay...',
-                'created_at' => now(),
-                'end_date' => now()->addDays(7),
-            ],
-            (object) [
-                'title' => 'GUSTO MO BA MAG TUPAD?',
-                'content' => 'Tara na, kabarangay! Isa itong magandang pagkakataon para sa karagdagang hanapbuhay...',
-                'created_at' => now()->subDays(4),
-                'end_date' => now()->addDays(2),
-            ],
-            (object) [
-                'title' => 'TARA, BASA TAYO!',
-                'content' => 'Alam niyo ba? May Mini Library tayo sa 2nd Floor ng Barangay Daang Bakal Hall!',
-                'created_at' => now()->subDays(8),
-                'end_date' => now()->subDays(1),
-            ],
-            (object) [
-                'title' => 'WORLD HEALTH DAY',
-                'content' => 'Nakikiisa ang Barangay Daang Bakal sa pagdiriwang ng World Mental Health Day!',
-                'created_at' => now()->subDays(11),
-                'end_date' => now()->subDays(5),
-            ],
-            (object) [
-                'title' => 'REHAB REFERRAL DESK',
-                'content' => 'Isa sa mga serbisyong hatid ng Barangay Daang Bakal ay ang Rehab Referral Desk...',
-                'created_at' => now()->subDays(14),
-                'end_date' => null,
-            ]
-        ]);
-    }
-@endphp
-
-
 <section id="announcements" class="bg-white py-12 px-4 font-sans text-slate-900">
     <div class="max-w-5xl mx-auto">
         <h2 class="font-barlow text-3xl md:text-4xl font-black text-center mb-8 tracking-tight uppercase">
@@ -46,27 +8,36 @@
         </h2>
 
 
-        <div class="flex flex-col md:flex-row gap-4 mb-2">
-            <div class="w-20 md:w-24 flex-shrink-0 flex justify-center items-center">
-                <img src="{{ asset('image/announcement.png') }}" alt="Announcements" class="w-14 h-14 object-contain">
-            </div>
-            <div class="flex-grow">
-                <form action="" method="GET" class="relative w-full">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                            stroke="currentColor" class="w-4 h-4">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
-                    </span>
-                    <input type="text" name="search" placeholder="Search..."
-                        class="w-full py-2 pl-9 pr-4 text-sm text-gray-700 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent placeholder-gray-400 shadow-sm">
-                </form>
-            </div>
-        </div>
+    <div class="flex items-center gap-3 mb-8">
+    <!-- Icon -->
+    <div class="flex justify-center items-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/3212/3212803.png"
+             alt="Announcements"
+             class="w-10 h-11 object-contain">  <!-- Smaller & matches search bar -->
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex-grow">
+        <form action="" method="GET" class="relative w-full">
+            <span class="absolute inset-y-0 left-3 flex items-center text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                     stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+            </span>
+
+            <input type="text" name="search" placeholder="Search..."
+                class="w-full h-10 pl-10 pr-4 text-sm text-gray-700 bg-white border 
+                       border-gray-300 rounded-lg focus:outline-none focus:ring-2 
+                       focus:ring-slate-400 focus:border-transparent placeholder-gray-400 shadow-sm">
+        </form>
+    </div>
+</div>
 
 
-        <div class="flex gap-4 mb-6">
+
+        <div class="flex gap-7 mb-4">
             <div class="w-20 md:w-24 flex-shrink-0 flex justify-center">
                 <a href="#"
                     class="inline-block border-b-2 border-black font-bold text-xs tracking-wider pb-0.5 uppercase text-black">
@@ -134,6 +105,3 @@
 
     </div>
 </section>
-
-
-

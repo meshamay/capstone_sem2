@@ -43,7 +43,7 @@
                 </div>
 
                 <div class="flex gap-2 w-fit">
-                    <select name="complaint_type" class="h-8 px-3 text-sm focus:outline-none w-55">
+                    <select name="complaint_type" class="h-8 px-3 text-sm focus:outline-none w-55" onchange="this.form.submit()">
                         <option value="">COMPLAINT TYPE</option>
                         <option value="Community Issues" @selected(request('complaint_type') == 'Community Issues')>Community Issues</option>
                         <option value="Physical Harrasments" @selected(request('complaint_type') == 'Physical Harrasments')>Physical Harrasments</option>
@@ -53,7 +53,7 @@
                         <option value="Others" @selected(request('complaint_type') == 'Others')>Others</option>
                     </select>
 
-                    <select name="status" class="h-8 px-3 text-sm focus:outline-none w-50">
+                    <select name="status" class="h-8 px-3 text-sm focus:outline-none w-50" onchange="this.form.submit()">
                         <option value="">STATUS</option>
                         <option value="Pending" @selected(request('status') == 'Pending')>Pending</option>
                         <option value="In Progress" @selected(request('status') == 'In Progress')>In Progress</option>
