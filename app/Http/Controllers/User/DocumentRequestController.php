@@ -156,11 +156,8 @@ class DocumentRequestController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             
-            // 🛑 CRITICAL DIAGNOSTIC STEP: LOG THE ACTUAL ERROR
-            // This is kept here just in case a new error (e.g., child table) emerges.
             Log::error('DOCUMENT SUBMISSION FAILED: ' . $e->getMessage(), ['exception' => $e]);
             
-            // Return the specific error message in the JSON response
             $message = property_exists($e, 'validator') ? $e->validator->errors()->all() : $e->getMessage();
             
             return response()->json([
