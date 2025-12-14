@@ -7,18 +7,20 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Models\Announcement;
+use App\Models\BarangayOfficials;
 use App\Models\DocumentRequest;
-use App\Models\Complaint; // Ensure this is imported
+use App\Models\Complaint; 
 use App\Http\Controllers\User\UserProfileController;
 use App\Http\Controllers\User\DocumentRequestController;
 use App\Http\Controllers\User\ComplaintController;
-use App\Http\Controllers\NotificationController; // MUST be imported
+use App\Http\Controllers\NotificationController; 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResidentManagementController;
 use App\Http\Controllers\Admin\DocumentManagementController;
 use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\BrgyOfficialsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,7 +32,10 @@ use App\Http\Controllers\Admin\StaffController;
 // 1. PUBLIC ROUTES
 // ========================================================================
 Route::get('/', function () {
-    return view('landing', ['announcements' => Announcement::latest()->take(3)->get()]);
+    return view('landing', [
+        'announcements' => Announcement::latest()->take(3)->get(),
+        'officials' => BarangayOfficials::all()
+    ]);
 })->name('landing');
 
 Route::get('/privacy-policy', function () { 
@@ -139,17 +144,12 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     Route::resource('staffs', StaffController::class)->only(['index', 'create', 'store', 'show']);
 
     // --- BARANGAY OFFICIALS ---
-    Route::get('/brgy-officials', function () { 
-        return view('admin.brgyOfficials.index'); 
-    })->name('brgyOfficials.index');
+    Route::resource('brgy-officials', BrgyOfficialsController::class, ['names' => 'brgyOfficials'])->only(['index', 'store', 'update', 'destroy']);
 
     // --- REPORTS ---
-    Route::get('/reports', function() {
-        return view('admin.reports.index');
-    })->name('reports.index');
+    Route::get('/reports', [App\Http\Controllers\Admin\ReportsController::class, 'index'])->name('reports.index')->middleware(\App\Http\Middleware\CheckAdmin::class);
+    Route::post('/reports/export', [App\Http\Controllers\Admin\ReportsController::class, 'export'])->name('reports.export')->middleware(\App\Http\Middleware\CheckAdmin::class);
 
     // --- AUDIT LOGS ---
-    Route::get('/auditlogs', function() {
-        return view('admin.auditlog.index');
-    })->name('auditlogs.index');
+    Route::get('/auditlogs', [App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('auditlogs.index');
 });

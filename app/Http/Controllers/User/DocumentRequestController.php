@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Models\DocumentRequest;
 use App\Models\User;
+use App\Models\AuditLog;
 use App\Notifications\DocumentRequestSubmitted;
 use App\Notifications\DocumentRequestSubmittedAdmin;
 use Illuminate\Support\Facades\Log; // Added for diagnostics
@@ -76,6 +77,13 @@ class DocumentRequestController extends Controller
             ];
 
             $docRequest = DocumentRequest::create($docRequestData);
+
+            // Log audit
+            AuditLog::create([
+                'user_id' => Auth::id(),
+                'action' => 'Document Request Submitted',
+                'description' => $request->document_type,
+            ]);
 
             // 4. Switch Logic to save to the specific Child Table
             switch ($request->document_type) {

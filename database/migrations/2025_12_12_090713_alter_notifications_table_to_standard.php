@@ -11,17 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('notifications', function (Blueprint $table) {
-            // Drop custom columns
-            $table->dropForeign(['user_id']);
-            $table->dropColumn(['user_id', 'message', 'link', 'read']);
-            
-            // Add standard Laravel Notifiable columns
-            $table->string('type');
-            $table->morphs('notifiable');
-            $table->text('data');
-            $table->timestamp('read_at')->nullable();
-        });
+        // The table is already standard, no changes needed
+        // Schema::table('notifications', function (Blueprint $table) {
+        // });
     }
 
     /**

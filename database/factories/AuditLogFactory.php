@@ -13,8 +13,9 @@ class AuditLogFactory extends Factory
     public function definition()
     {
         return [
-            'staff_id' => User::inRandomOrder()->first()->id,
-            'date' => $this->faker->dateTimeBetween('-1 month', 'now'),
+            'user_id' => User::inRandomOrder()->first()->id,
+            'action' => $this->faker->randomElement(['Document Request Submitted', 'Complaint Submitted', 'Status Updated']),
+            'description' => $this->faker->sentence(),
         ];
     }
 }

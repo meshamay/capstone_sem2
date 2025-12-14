@@ -32,6 +32,7 @@ class AnnouncementController extends Controller
      */
     public function create()
     {
+        // This is fine if you have a separate create view
         return view('admin.announcements.create');
     }
 
@@ -43,21 +44,21 @@ class AnnouncementController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'status' => 'in:ongoing,ended',
+            'status' => 'in:active,inactive',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'image' => 'nullable|image|max:2048',
             'priority' => 'nullable|integer|min:0',
         ]);
 
-        // Default status to 'ongoing' when not provided by the form
-        $validated['status'] = $validated['status'] ?? 'ongoing';
+        // Default status to 'active' when not provided by the form
+        $validated['status'] = $validated['status'] ?? 'active';
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('announcements', 'public');
         }
 
-        $validated['created_by'] = auth()->id();
+        $validated['created_by'] = auth()->id(); // This line now targets the new column
 
         $announcement = Announcement::create($validated);
 
@@ -70,15 +71,22 @@ class AnnouncementController extends Controller
      */
     public function show(Announcement $announcement)
     {
-        return view('admin.announcements.show', compact('announcement'));
+        // Redirect to index since we are using a modal for viewing details
+        return redirect()->route('admin.announcements.index');
     }
 
     /**
      * Show the form for editing the specified resource.
+     * FIX: Redirects to the index page because editing is handled by a modal there.
+     * NOTE: The actual edit button in the index view must now call a JavaScript function,
+     * not this route directly.
      */
     public function edit(Announcement $announcement)
     {
-        return view('admin.announcements.edit', compact('announcement'));
+        // 🚀 FIX: Prevent the "View [admin.announcements.edit] not found." error.
+        // Since you are using a modal on the index page, we redirect back to the index.
+        // The modal logic must be handled client-side (JavaScript).
+        return redirect()->route('admin.announcements.index')->with('edit_id', $announcement->id);
     }
 
     /**
@@ -89,15 +97,15 @@ class AnnouncementController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'content' => 'required|string',
-            'status' => 'in:ongoing,ended',
+            'status' => 'in:active,inactive',
             'start_date' => 'required|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'image' => 'nullable|image|max:2048',
             'priority' => 'nullable|integer|min:0',
         ]);
 
-        // Preserve existing status or default to 'ongoing' if not provided
-        $validated['status'] = $validated['status'] ?? $announcement->status ?? 'ongoing';
+        // Preserve existing status or default to 'active' if not provided
+        $validated['status'] = $validated['status'] ?? $announcement->status ?? 'active';
 
         if ($request->hasFile('image')) {
             // Delete old image if exists

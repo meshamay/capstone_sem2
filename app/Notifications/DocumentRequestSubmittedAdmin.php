@@ -6,17 +6,20 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use App\Models\DocumentRequest;
 
 class DocumentRequestSubmittedAdmin extends Notification
 {
     use Queueable;
 
+    public $documentRequest;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct(DocumentRequest $documentRequest)
     {
-        //
+        $this->documentRequest = $documentRequest;
     }
 
     /**
@@ -26,7 +29,7 @@ class DocumentRequestSubmittedAdmin extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     /**
@@ -45,7 +48,7 @@ class DocumentRequestSubmittedAdmin extends Notification
      *
      * @return array<string, mixed>
      */
-    public function toArray(object $notifiable): array
+    public function toDatabase(object $notifiable): array
     {
         $transactionId = $this->documentRequest->tracking_number;
         $user = $this->documentRequest->resident;
@@ -54,7 +57,7 @@ class DocumentRequestSubmittedAdmin extends Notification
             'type' => 'document_request_submitted',
             'title' => 'New Document Request',
             'message' => "A new document request ({$transactionId}) for {$this->documentRequest->document_type} has been submitted by {$user->first_name} {$user->last_name}.",
-            'link' => route('documents.index'), // Admin route to view documents
+            'link' => url('/documents'), // Admin route to view documents
             'transaction_id' => $transactionId,
         ];
     }

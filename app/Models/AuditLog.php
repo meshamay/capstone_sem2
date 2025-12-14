@@ -12,12 +12,13 @@ class AuditLog extends Model
     use HasFactory, SoftDeletes, Notifiable;
 
     protected $fillable = [
-        'staff_id',
-        'date',
+        'user_id',
+        'action',
+        'description',
     ];
 
-    public function staff()
+    public function user()
     {
-        return $this->belongsTo(User::class, 'staff_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

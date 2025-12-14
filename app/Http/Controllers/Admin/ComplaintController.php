@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Complaint;
+use App\Models\AuditLog;
 use App\Notifications\ComplaintStatusUpdated; // 🚀 ADDED: Notification Class
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class ComplaintController extends Controller
 {
@@ -68,13 +70,20 @@ class ComplaintController extends Controller
 
         $complaint->status = $validated['status'];
 
-        if ($validated['status'] === 'Completed') {
+        if ($validated['status'] === 'completed') {
             $complaint->date_completed = Carbon::now();
         } else {
             $complaint->date_completed = null;
         }
 
         $complaint->save();
+
+        // Log audit
+        AuditLog::create([
+            'user_id' => Auth::id(),
+            'action' => 'Complaint Status Updated',
+            'description' => "Updated to '{$validated['status']}' for tracking number {$complaint->transaction_no}",
+        ]);
 
         // 🚀 NOTIFICATION FIX: Send Status Update Notification
         $user = $complaint->user; 

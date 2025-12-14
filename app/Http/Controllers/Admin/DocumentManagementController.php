@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\DocumentRequest;
 use App\Models\User; // Ensure User model is imported for notify()
+use App\Models\AuditLog;
 use App\Notifications\DocumentRequestStatusUpdated; // 🚀 ADDED: Notification Class
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,9 +47,9 @@ class DocumentManagementController extends Controller
 
         // 🚀 FIX: Updated status checks to use database capitalization
         $totalRequests   = DocumentRequest::count();
-        $pendingCount    = DocumentRequest::where('status', 'Pending')->count();
-        $processingCount = DocumentRequest::where('status', 'In Progress')->count();
-        $completedCount  = DocumentRequest::where('status', 'Completed')->count();
+        $pendingCount    = DocumentRequest::where('status', 'pending')->count();
+        $processingCount = DocumentRequest::where('status', 'in progress')->count();
+        $completedCount  = DocumentRequest::where('status', 'completed')->count();
 
         return view('admin.documents.index', compact(
             'documentRequests',
@@ -66,21 +67,28 @@ class DocumentManagementController extends Controller
 
         // 🚀 NOTE: Validation needs to match database capitalization for consistency
         $request->validate([
-            'status' => 'required|in:Pending,In Progress,Completed,Rejected',
+            'status' => 'required|in:pending,in progress,completed,rejected',
         ]);
 
         $documentRequest->status = $request->status;
 
-        if ($request->status !== 'Pending') {
+        if ($request->status !== 'pending') {
             $documentRequest->processed_by = Auth::id();
         }
         
         // Add date_completed if status is completed
-        if ($documentRequest->status === 'Completed') {
+        if ($documentRequest->status === 'completed') {
             $documentRequest->date_completed = now();
         }
 
         $documentRequest->save();
+
+        // Log audit
+        AuditLog::create([
+            'user_id' => Auth::id(),
+            'action' => 'Document Request Status Updated',
+            'description' => "Updated to '{$request->status}' for tracking number {$documentRequest->tracking_number}",
+        ]);
 
         // 🛑 CRITICAL FIX: Use the Laravel Notification system
         $user = $documentRequest->resident; 

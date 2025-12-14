@@ -168,8 +168,8 @@ BACK
   </div>
 </div>
 
-<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-none flex items-center justify-center z-50">
-<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-50 text-center">
+<div id="successModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-[9999]">
+<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-[9999] text-center">
   <div class="flex justify-center mb-4">
     <div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -193,6 +193,12 @@ BACK
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Move success modal to body to ensure it covers the header
+    const successModal = document.getElementById('successModal');
+    if (successModal) document.body.appendChild(successModal);
+});
+
 function openModal(id) {
   document.getElementById(id).classList.remove('hidden');
   document.body.classList.add('overflow-hidden');

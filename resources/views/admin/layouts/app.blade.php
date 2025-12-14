@@ -121,8 +121,8 @@
           <div class="flex items-center pl-6 border-l border-blue-300/30 h-8">
 
            <div class="text-right mr-3 hidden sm:block">
-              <p class="text-md font-bold text-white leading-none">Richard Bassig</p>
-              <p class="text-xs text-blue-200 font-medium mt-1">Superadmin</p>
+              <p class="text-md font-bold text-white leading-none">{{ Auth::user()->first_name }} {{ Auth::user()->last_name }}</p>
+              <p class="text-xs text-blue-200 font-medium mt-1">{{ ucfirst(Auth::user()->role) }}</p>
           </div>
           <div>
               <a href="http://127.0.0.1:8000/user/profile" id="profileIcon"
@@ -211,6 +211,7 @@
 
 
 <!-- Staffs -->
+@if(Auth::user()->role === 'super admin')
 <li class="mb-2">
                 <a href="{{ route('admin.staffs.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 474.565 474.565">
@@ -225,6 +226,7 @@
                     <span>Staffs</span>
                 </a>
             </li>
+@endif
 
 
 <!-- Barangay Officials -->
@@ -266,6 +268,7 @@
 
 
 <!-- Audit Logs -->
+@if(Auth::user()->role === 'super admin')
 <li class="mb-2">
                 <a href="{{ route('admin.auditlogs.index') }}" class="flex items-center py-2 px-3 rounded-md hover:bg-[#C1D2E1] font-semibold text-white">
                     <svg class="w-8 h-8 mr-3 shrink-0 text-white" viewBox="0 0 32 32">
@@ -275,6 +278,7 @@
                     <span>Audit Logs</span>
                 </a>
             </li>
+@endif
 
 
         </ul>

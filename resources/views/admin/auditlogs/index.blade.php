@@ -13,14 +13,15 @@
 <div class="flex items-center gap-6">
 
     {{-- Date Filters --}}
-    <div class="flex items-center gap-3 bg-gray-100 p-3 rounded-xl shadow-sm w-fit">
+    <form method="GET" action="{{ route('admin.auditlogs.index') }}" class="flex items-center gap-3 bg-gray-100 p-3 rounded-xl shadow-sm w-fit">
 
         <!-- FROM -->
         <div class="flex flex-col">
             <label class="text-xs text-gray-500 mb-1">From</label>
             <input
                 type="date"
-                id="fromDate"
+                name="from_date"
+                value="{{ request('from_date') }}"
                 class="h-8 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#134573] focus:outline-none"
             >
         </div>
@@ -33,26 +34,29 @@
             <label class="text-xs text-gray-500 mb-1">To</label>
             <input
                 type="date"
-                id="toDate"
+                name="to_date"
+                value="{{ request('to_date') }}"
                 class="h-8 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#134573] focus:outline-none"
             >
         </div>
 
         <!-- APPLY BUTTON -->
         <button
-            id="applyFilter"
-            class="flex items-center h-8 mt-5 bg-[#134573] text-white px-4 py-2 rounded-lg text-sm hover:bg-[#C1D2E1] transition">
+            type="submit"
+            class="h-8 mt-5 bg-[#134573] flex items-center text-white px-4 py-2 rounded-lg text-sm hover:bg-[#C1D2E1] transition">
             Apply
         </button>
-    </div>
+    </form>
 
     {{-- Role Filter --}}
-     <select class="h-8 px-3 text-sm focus:outline-none w-fit mt-6">
-        <option selected>ROLE</option>
-        <option>User</option>
-        <option>Admin</option>
-        <option>Superadmin</option>
-    </select>
+    <form method="GET" action="{{ route('admin.auditlogs.index') }}" class="flex items-center">
+        <select name="role" onchange="this.form.submit()" class="h-8 px-3 text-sm focus:outline-none w-fit mt-6">
+            <option value="">ROLE</option>
+            <option value="user" {{ request('role') == 'user' ? 'selected' : '' }}>User</option>
+            <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
+            <option value="superadmin" {{ request('role') == 'superadmin' ? 'selected' : '' }}>Superadmin</option>
+        </select>
+    </form>
 
 </div>
 
@@ -72,62 +76,28 @@
                 </tr>
             </thead>
             <tbody>
+                @forelse($auditLogs as $log)
                 <tr class="text-sm whitespace-nowrap text-center">
-                    <td class="py-2 px-5 border-b border-gray-200">ADM-A6243</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Belarma</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Maynilyn</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Admin</td>
-                    <td class="py-2 px-5 border-b border-gray-200">10/22/2025</td>
-                    <td class="py-2 px-5 border-b border-gray-200">8:30 AM</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Initiate Case Investigation</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->user->id ?? 'N/A' }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->user->last_name ?? 'N/A' }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->user->first_name ?? 'N/A' }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ ucfirst($log->user->role ?? 'N/A') }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->created_at->setTimezone('Asia/Manila')->format('F d, Y') }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->created_at->setTimezone('Asia/Manila')->format('g:i A') }}</td>
+                    <td class="py-2 px-5 border-b border-gray-200">{{ $log->action }} @if($log->description) - {{ $log->description }} @endif</td>
                 </tr>
-               <tr class="text-sm whitespace-nowrap text-center">
-                    <td class="py-2 px-5 border-b border-gray-200">RS-00001</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Dela Cruz</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Juan</td>
-                    <td class="py-2 px-5 border-b border-gray-200">User</td>
-                    <td class="py-2 px-5 border-b border-gray-200">10/22/2025</td>
-                    <td class="py-2 px-5 border-b border-gray-200">7:00 AM</td>
-                    <td class="py-2 px-5 border-b border-gray-200">File a Complaint</td>
-                </tr>
+                @empty
                 <tr class="text-sm whitespace-nowrap text-center">
-                    <td class="py-2 px-5 border-b border-gray-200">ADM-A6243</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Belarma</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Maynilyn</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Admin</td>
-                    <td class="py-2 px-5 border-b border-gray-200">10/20/2025</td>
-                    <td class="py-2 px-5 border-b border-gray-200">4:08 PM</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Confirm Document Completion</td>
+                    <td colspan="7" class="py-2 px-5 border-b border-gray-200">No audit logs found.</td>
                 </tr>
-                <tr class="text-sm whitespace-nowrap text-center">
-                    <td class="py-2 px-5 border-b border-gray-200">ADM-A6243</td>
-                    <td class="py-2 px-5 border-b border-gray-200">elarma</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Maynilyn</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Admin</td>
-                    <td class="py-2 px-5 border-b border-gray-200">10/20/2025</td>
-                    <td class="py-2 px-5 border-b border-gray-200">2:30 PM</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Confirm Document Acceptance</td>
-                </tr>
-               <tr class="text-sm whitespace-nowrap text-center">
-                    <td class="py-2 px-5 border-b border-gray-200">RS-00001</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Dela Cruz</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Juan</td>
-                    <td class="py-2 px-5 border-b border-gray-200">User</td>
-                    <td class="py-2 px-5 border-b border-gray-200">10/20/2025</td>
-                    <td class="py-2 px-5 border-b border-gray-200">2:20 PM</td>
-                    <td class="py-2 px-5 border-b border-gray-200">Request a Document</td>
-                </tr>
+                @endforelse
             </tbody>
         </table>
 </div>
 
      {{-- Pagination --}}
         <div class="flex justify-end mt-8">
-            <a href="http://127.0.0.1:8000/superadmin/auditlog/nextpage">
-            <button class="px-3  bg-[#A2C4D9C7] text-black font-semibold text-md rounded-lg hover:bg-[#C1D2E1]">
-            >>
-            </button>
-            </a>
+            {{ $auditLogs->links() }}
         </div>
 
 
@@ -144,22 +114,7 @@
 
 <script>
 function filterDateRange() {
-    const from = document.getElementById('fromDate').value;
-    const to = document.getElementById('toDate').value;
-
-    if (!from || !to) {
-        alert("Please select both dates.");
-        return;
-    }
-
-    if (new Date(from) > new Date(to)) {
-        alert("Invalid range. 'From' date must be earlier than 'To'.");
-        return;
-    }
-
-    console.log("Filtered From:", from, "To:", to);
-
-    // You can emit, fetch, reload table, whatever you want here
+    // Removed as we use forms now
 }
 </script>
 

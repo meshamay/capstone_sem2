@@ -3,7 +3,7 @@
 @section('content')
 
 {{-- Global Backdrop --}}
-<div id="modal-backdrop" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+<div id="modal-backdrop" class="hidden fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50 transition-opacity duration-300"></div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6 ml-40 justify-center w-full">
 	<div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
@@ -23,17 +23,17 @@
 <div class="flex justify-between items-center mb-5 relative">
 	<h3 class="text-lg font-bold text-gray-800">List of Document Request</h3>
 
-	<div class="relative inline-block text-left" x-data="{ open: false }">
+	<div class="relative inline-block text-left" x-data="{ open: false, selectDocument(type) { const modalId = { 'Barangay Certificate': 'modalCertificate', 'Barangay Clearance': 'modalClearance', 'Barangay Indigency': 'modalIndigency', 'Barangay Residency': 'modalResidency' }[type]; if (modalId) { openModal(modalId); } } }">
 		<button @click="open = !open" class="bg-[#A2C4D9] text-black px-4 py-2 text-sm rounded-md font-semibold hover:bg-[#cbd4e0] focus:outline-none">
 			Document Request ⏷
 		</button>
 		
-		<div x-show="open" @click.outside="open = false" class="absolute right-0 mt-2 w-full bg-white border border-gray-300 rounded-md shadow-lg z-50" style="display: none;">
+		<div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-full bg-white border border-gray-300 rounded-md shadow-lg z-50">
 			<ul class="text-gray-700 text-sm">
-				<li class="px-4 py-2 hover:bg-gray-100 cursor-pointer" @click="open = false; openModal('modalCertificate')">Barangay Certificate</li>
-				<li class="px-4 py-2 hover:bg-gray-100 cursor-pointer" @click="open = false; openModal('modalClearance')">Barangay Clearance</li>
-				<li class="px-4 py-2 hover:bg-gray-100 cursor-pointer" @click="open = false; openModal('modalIndigency')">Barangay Indigency</li>
-				<li class="px-4 py-2 hover:bg-gray-100 cursor-pointer" @click="open = false; openModal('modalResidency')">Barangay Residency</li>
+				<li @click="selectDocument('Barangay Certificate'); open = false" class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Barangay Certificate</li>
+				<li @click="selectDocument('Barangay Clearance'); open = false" class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Barangay Clearance</li>
+				<li @click="selectDocument('Barangay Indigency'); open = false" class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Barangay Indigency</li>
+				<li @click="selectDocument('Barangay Residency'); open = false" class="px-4 py-2 hover:bg-gray-100 cursor-pointer">Barangay Residency</li>
 			</ul>
 		</div>
 	</div>
@@ -95,7 +95,7 @@
 
 {{-- ================================================================================= --}}
 {{-- MODAL 1: Barangay Certificate --}}
-<div id="modalCertificate" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalCertificate')">
+<div id="modalCertificate" class="hidden fixed inset-0 flex items-center justify-center z-[60]" onclick="if(event.target === this) closeModal('modalCertificate')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -152,7 +152,7 @@
 </div>
 
 {{-- MODAL 2: Barangay Clearance --}}
-<div id="modalClearance" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalClearance')">
+<div id="modalClearance" class="hidden fixed inset-0 flex items-center justify-center z-[60]" onclick="if(event.target === this) closeModal('modalClearance')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -209,7 +209,7 @@
 </div>
 
 {{-- MODAL 3: Barangay Indigency --}}
-<div id="modalIndigency" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalIndigency')">
+<div id="modalIndigency" class="hidden fixed inset-0 flex items-center justify-center z-[60]" onclick="if(event.target === this) closeModal('modalIndigency')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -244,6 +244,10 @@
 							<option value="Yes">Yes</option>
 							<option value="No">No</option>
 						</select>
+					</div>
+					<div class="flex items-center justify-between">
+						<label class="text-sm font-medium text-gray-800 w-[45%]">Years of Residency:</label>
+						<input type="text" name="resident_years" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none" required>
 					</div>
 					
 					<div class="flex items-center justify-between">
@@ -289,7 +293,7 @@
 </div>
 
 {{-- MODAL 4: Barangay Residency --}}
-<div id="modalResidency" class="hidden fixed inset-0 flex items-center justify-center z-50" onclick="if(event.target === this) closeModal('modalResidency')">
+<div id="modalResidency" class="hidden fixed inset-0 flex items-center justify-center z-[60]" onclick="if(event.target === this) closeModal('modalResidency')">
 <div class="bg-gray-100 w-[500px] h-[550px] rounded-3xl overflow-hidden flex flex-col">
 	<div class="bg-[#2e5478] flex items-center px-4 py-3 rounded-t-3xl">
 		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxqDxTyUPRaADhPEUlOlFYUnvFckf-ruIw5Q&sg" class="w-10 h-10 rounded-full border-2 border-white object-cover mr-3">
@@ -325,6 +329,24 @@
 						</select>
 					</div>
 					<div class="flex items-center justify-between">
+						<label class="text-sm font-medium text-gray-800 w-[45%]">Civil Status:</label>
+						<select name="civil_status" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm text-gray-800" required>
+							<option value="" disabled selected hidden>Select</option>
+							<option value="Single">Single</option>
+							<option value="Married">Married</option>
+							<option value="Widowed">Widowed</option>
+							<option value="Divorced">Divorced</option>
+						</select>
+					</div>
+					<div class="flex items-center justify-between">
+						<label class="text-sm font-medium text-gray-800 w-[45%]">Citizenship:</label>
+						<input type="text" name="citizenship" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none" required>
+					</div>
+					<div class="flex items-center justify-between">
+						<label class="text-sm font-medium text-gray-800 w-[45%]">Years of Residency:</label>
+						<input type="text" name="resident_years" class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none" required>
+					</div>
+					<div class="flex items-center justify-between">
 						<label class="text-sm font-medium text-gray-800 w-[45%]">Purpose of Request:</span></label>
 						<input type="text" name="purpose" required class="w-[60%] border border-black rounded-sm px-3 py-1.5 text-sm focus:ring-blue-500 focus:outline-none">
 					</div>
@@ -348,8 +370,8 @@
 {{-- ... (Success Modals and Scripts remain unchanged) ... --}}
 
 @if(session('success'))
-<div id="sessionSuccessModal" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
-	<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-50 text-center">
+<div id="sessionSuccessModal" class="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-[9999]">
+	<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-[9999] text-center">
 		<div class="flex justify-center mb-4">
 			<div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
 				<svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -374,8 +396,8 @@
 </div>
 @endif
 
-<div id="ajaxSuccessModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50">
-	<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-50 text-center">
+<div id="ajaxSuccessModal" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-[9999]">
+	<div class="bg-[#DDE1E5] w-[480px] rounded-2xl shadow-xl p-10 relative z-[9999] text-center">
 		<div class="flex justify-center mb-4">
 			<div class="w-20 h-20 rounded-full border-4 border-green-700 flex items-center justify-center">
 				<svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-green-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -420,6 +442,13 @@
 
 	document.addEventListener('DOMContentLoaded', function () {
 		backdrop.classList.add('hidden'); // Ensure backdrop is hidden on load
+
+		// Move success modals to body to ensure they cover the header
+		['sessionSuccessModal', 'ajaxSuccessModal'].forEach(id => {
+			const el = document.getElementById(id);
+			if (el) document.body.appendChild(el);
+		});
+
 		const forms = {
 			'formCertificate': 'modalCertificate',
 			'formClearance': 'modalClearance',
@@ -472,7 +501,8 @@
 				successMessage.innerHTML = `Transaction ID: ${data.tracking_number} <br> Your request will be processed within 1 day. You may claim your document at the barangay once it’s ready for release.`;
 				successModal.classList.remove('hidden');
 			} else {
-				throw new Error('An unexpected error occurred. Please try again.');
+				const errorText = await response.text();
+				throw new Error('An unexpected error occurred. Please try again. Status: ' + response.status + '. Response: ' + errorText);
 			}
 		} catch (error) {
 			alert(error.message);

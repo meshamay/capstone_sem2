@@ -11,12 +11,14 @@ class ComplaintSubmittedAdmin extends Notification
 {
     use Queueable;
 
+    public $complaint;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($complaint)
     {
-        //
+        $this->complaint = $complaint;
     }
 
     /**
@@ -26,7 +28,7 @@ class ComplaintSubmittedAdmin extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['mail'];
+        return ['database'];
     }
 
     /**
@@ -45,7 +47,7 @@ class ComplaintSubmittedAdmin extends Notification
      *
      * @return array<string, mixed>
      */
-    public function toArray(object $notifiable): array
+    public function toDatabase(object $notifiable): array
     {
         $transactionId = $this->complaint->transaction_no;
         $user = $this->complaint->user;

@@ -14,7 +14,10 @@ class StaffController extends Controller
     {
         // Ensure only superadmin can access
         $this->middleware(function ($request, $next) {
-            if (auth()->user()->role !== 'superadmin') {
+            $user = auth()->user();
+            $allowed = ['superadmin', 'super admin', 'super_admin'];
+
+            if (!in_array(strtolower($user->user_type ?? ''), $allowed) && !in_array(strtolower($user->role ?? ''), $allowed)) {
                 abort(403, 'Unauthorized. Only superadmin can manage staff.');
             }
             return $next($request);

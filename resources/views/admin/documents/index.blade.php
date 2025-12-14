@@ -11,15 +11,15 @@
 		</div>
 		<div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
 			<p class="text-3xl font-bold text-black">{{ $pendingCount ?? 0 }}</p>
-			<p class="text-medium font-semibold text-black mt-1">PENDING</p>
+			<p class="text-medium font-semibold text-black mt-1">pending</p>
 		</div>
 		<div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
 			<p class="text-3xl font-bold text-black">{{ $processingCount ?? 0 }}</p>
-			<p class="text-medium font-semibold text-black mt-1">IN PROGRESS</p>
+			<p class="text-medium font-semibold text-black mt-1">in progress</p>
 		</div>
 		<div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
 			<p class="text-3xl font-bold text-black">{{ $completedCount ?? 0 }}</p>
-			<p class="text-medium font-semibold text-black mt-1">COMPLETED</p>
+			<p class="text-medium font-semibold text-black mt-1">completed</p>
 		</div>
 	</div>
 
@@ -46,9 +46,9 @@
 
 				<select name="status" onchange="this.form.submit()" class="h-8 px-3 text-sm focus:outline-none w-50 border rounded">
 					<option value="">STATUS</option>
-					<option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-					<option value="in progress" {{ request('status') == 'in progress' ? 'selected' : '' }}>In Progress</option>
-					<option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
+					<option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>pending</option>
+					<option value="In Progress" {{ request('status') == 'In Progress' ? 'selected' : '' }}>in progress</option>
+					<option value="Completed" {{ request('status') == 'Completed' ? 'selected' : '' }}>completed</option>
 				</select>
 			</div>
 		</form>
@@ -80,15 +80,15 @@
 					<td class="py-2 px-4">
 						@php
 							$colors = [
-								'pending' => 'bg-orange-200 text-orange-800',
-								'in progress' => 'bg-yellow-200 text-yellow-800',
-								'completed' => 'bg-green-200 text-green-800',
-								'rejected' => 'bg-red-200 text-red-800'
+								'Pending' => 'bg-orange-200 text-orange-800',
+								'In Progress' => 'bg-yellow-200 text-yellow-800',
+								'Completed' => 'bg-green-200 text-green-800',
+								'Rejected' => 'bg-red-200 text-red-800'
 							];
 							$color = $colors[$request->status] ?? 'bg-gray-200 text-gray-800';
 						@endphp
 						<span class="{{ $color }} text-xs font-semibold px-3 py-1 rounded-full w-24 h-6 inline-flex items-center justify-center uppercase">
-							{{ $request->status }}
+							{{ strtolower($request->status) }}
 						</span>
 					</td>
 

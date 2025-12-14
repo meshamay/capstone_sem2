@@ -10,8 +10,9 @@ return new class extends Migration
     {
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('staff_id')->constrained('users')->onDelete('cascade');
-            $table->timestamp('date');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->string('action');
+            $table->text('description')->nullable();
             $table->softDeletes(); 
             $table->timestamps(); 
         });

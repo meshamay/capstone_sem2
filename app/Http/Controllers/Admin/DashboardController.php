@@ -19,9 +19,6 @@ class DashboardController extends Controller
 
     public function index()
     {
-        // Define status constants used in the database (Must be capitalized)
-        $statusCompleted = 'Completed';
-        
         // 1. Calculate Statistics for the Cards
         $totalDocumentRequests = DocumentRequest::count();
         $totalComplaints = Complaint::count();
@@ -33,8 +30,8 @@ class DashboardController extends Controller
             'totalComplaints' => $totalComplaints,
             
             // FIX: Calculate total completed across BOTH models (Document + Complaint)
-            'completed'       => DocumentRequest::where('status', $statusCompleted)->count() 
-                               + Complaint::where('status', $statusCompleted)->count(),
+            'completed'       => DocumentRequest::where('status', 'completed')->count() 
+                               + Complaint::where('status', 'completed')->count(),
         ];
 
         // 2. Fetch Latest Document Requests

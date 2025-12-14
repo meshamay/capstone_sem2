@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Complaint;
 use App\Models\User;
+use App\Models\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -89,6 +90,13 @@ class ComplaintController extends Controller
             
             // 4. Create the Complaint
             $complaint = Complaint::create($complaintData);
+
+            // Log audit
+            AuditLog::create([
+                'user_id' => Auth::id(),
+                'action' => 'Complaint Submitted',
+                'description' => $complaintType,
+            ]);
 
             // 5. Send notification to the user
             $user = Auth::user();
