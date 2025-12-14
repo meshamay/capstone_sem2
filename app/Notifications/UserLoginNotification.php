@@ -51,7 +51,7 @@ class UserLoginNotification extends Notification
             'type' => 'user_login',
             'title' => 'Login Successful',
             'message' => 'You have successfully logged in to the system.',
-            'link' => route('user.homepage'), // Link to user homepage
+            'link' => route('user.homepage'), 
             'login_time' => now()->toDateTimeString(),
         ];
     }

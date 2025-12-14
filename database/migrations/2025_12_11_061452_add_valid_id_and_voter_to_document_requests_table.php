@@ -11,7 +11,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('document_requests', function (Blueprint $table) {
-            // New common fields needed for admin view
             $table->string('valid_id_number', 50)->nullable();
             $table->string('registered_voter', 100)->nullable();
         });

@@ -57,7 +57,7 @@ class DocumentRequestSubmittedAdmin extends Notification
             'type' => 'document_request_submitted',
             'title' => 'New Document Request',
             'message' => "A new document request ({$transactionId}) for {$this->documentRequest->document_type} has been submitted by {$user->first_name} {$user->last_name}.",
-            'link' => url('/documents'), // Admin route to view documents
+            'link' => url('/documents'), 
             'transaction_id' => $transactionId,
         ];
     }

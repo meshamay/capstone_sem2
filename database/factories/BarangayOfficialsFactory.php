@@ -17,7 +17,7 @@ class BarangayOfficialsFactory extends Factory
             'middle_initial' => strtoupper($this->faker->randomLetter),
             'position' => $this->faker->jobTitle,
             'photo_path' => null,
-            'created_by' => 1, // Admin ID
+            'created_by' => 1, 
         ];
     }
 }

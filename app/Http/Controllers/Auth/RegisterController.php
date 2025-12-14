@@ -26,9 +26,7 @@ class RegisterController extends Controller
      */
     public function register(Request $request)
     {
-        // 1. Validate All Inputs
         $validator = Validator::make($request->all(), [
-            // Step 1 Fields
             'first_name'     => 'required|string|max:255',
             'last_name'      => 'required|string|max:255',
             'middle_name'    => 'nullable|string|max:255',
@@ -40,7 +38,6 @@ class RegisterController extends Controller
             'place_of_birth' => 'required|string',
             'photo'          => 'required|image|max:5120', // 5MB Limit
 
-            // Step 2 Fields
             'contact_number' => 'required|string|max:15',
             'email'          => 'nullable|email|unique:users,email',
             'address'        => 'required|string|max:255',
@@ -64,7 +61,6 @@ class RegisterController extends Controller
         $idBackPath = null;
 
         try {
-            // 2. Handle File Uploads
             if ($request->hasFile('photo')) {
                 $photoPath = $request->file('photo')->store('uploads/profile_photos', 'public');
             }
@@ -75,11 +71,7 @@ class RegisterController extends Controller
                 $idBackPath = $request->file('id_back')->store('uploads/ids', 'public');
             }
 
-            // --- ROBUST ID GENERATION FIX ---
-            // 3. Generate Custom Resident ID
-            
-            // Get ALL resident IDs that start with 'RS-' (including deleted ones)
-            // We use pluck to just get the array of strings, e.g., ['RS-00001', 'RS-SUPER01', 'RS-00002']
+           
             $existingIds = User::withTrashed()
                 ->where('resident_id', 'like', 'RS-%')
                 ->pluck('resident_id');
@@ -87,29 +79,22 @@ class RegisterController extends Controller
             $maxNumber = 0;
 
             foreach ($existingIds as $id) {
-                // Remove the 'RS-' prefix (first 3 characters)
                 $numberPart = substr($id, 3);
 
-                // Check if the remaining part is purely digits (0-9)
-                // This ignores 'SUPER01', 'ADMIN', 'TEST', etc.
+
                 if (ctype_digit($numberPart)) {
                     $currentNumber = (int) $numberPart;
                     
-                    // If this number is higher than what we found so far, update maxNumber
                     if ($currentNumber > $maxNumber) {
                         $maxNumber = $currentNumber;
                     }
                 }
             }
 
-            // The new number is simply the highest number found + 1
             $nextNumber = $maxNumber + 1;
 
-            // Format it back to RS-000XX
             $residentId = 'RS-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
-            // --- END OF FIX ---
             
-            // 4. Prepare Data
             $data = $request->only([
                 'first_name', 'last_name', 'middle_name', 'suffix', 'gender', 'age', 
                 'civil_status', 'citizenship', 'place_of_birth', 'contact_number', 
@@ -124,7 +109,6 @@ class RegisterController extends Controller
                 $data['citizenship'] = 'Filipino'; 
             }
 
-            // 5. Create User
             $user = User::create([
                 'resident_id'     => $residentId,
                 'password'        => Hash::make($request->password),
@@ -142,7 +126,6 @@ class RegisterController extends Controller
         } catch (\Exception $e) {
             Log::error('Registration Failed: ' . $e->getMessage());
 
-            // Cleanup files on failure
             if ($photoPath && Storage::disk('public')->exists($photoPath)) Storage::disk('public')->delete($photoPath);
             if ($idFrontPath && Storage::disk('public')->exists($idFrontPath)) Storage::disk('public')->delete($idFrontPath);
             if ($idBackPath && Storage::disk('public')->exists($idBackPath)) Storage::disk('public')->delete($idBackPath);

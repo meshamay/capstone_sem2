@@ -12,7 +12,6 @@ class StaffController extends Controller
 {
     public function __construct()
     {
-        // Ensure only superadmin can access
         $this->middleware(function ($request, $next) {
             $user = auth()->user();
             $allowed = ['superadmin', 'super admin', 'super_admin'];
@@ -72,13 +71,13 @@ class StaffController extends Controller
             'user_type' => 'admin',
             'role' => $request->role,
             'status' => 'approved',
-            'gender' => 'Male', // Default
-            'age' => 25, // Default
-            'civil_status' => 'Single', // Default
-            'birthdate' => now()->subYears(25)->toDateString(), // Default
-            'place_of_birth' => 'Unknown', // Default
-            'contact_number' => '0000000000', // Default
-            'address' => 'Admin Address', // Default
+            'gender' => 'Male', 
+            'age' => 25, 
+            'civil_status' => 'Single', 
+            'birthdate' => now()->subYears(25)->toDateString(), 
+            'place_of_birth' => 'Unknown', 
+            'contact_number' => '0000000000', 
+            'address' => 'Admin Address', 
         ]);
 
         return redirect()->route('admin.staffs.index')->with('success', 'Admin staff created successfully.');

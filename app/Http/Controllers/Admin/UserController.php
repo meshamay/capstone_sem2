@@ -15,23 +15,17 @@ class UserController extends Controller
      */
     public function index()
     {
-        // --- 1. Fetch Statistics for the Cards ---
         $totalResidents = User::count();
         $maleCount      = User::where('gender', 'Male')->count();
         $femaleCount    = User::where('gender', 'Female')->count();
-        // Assumes you have an 'archived' status or will be using soft deletes.
-        // Let's count soft-deleted users for the archive count.
         $archivedCount  = User::onlyTrashed()->count();
 
 
-        // --- 2. Fetch the User List for the Table ---
-        // Using paginate is better than User::all() for large numbers of users.
-        // It automatically creates "Next" and "Previous" page links.
-        $users = User::latest()->paginate(10); // Get 10 latest registered users per page
+        
+        $users = User::latest()->paginate(10); 
 
 
-        // --- 3. Load the View and Pass All Data to It ---
-        // We use compact() here as a clean way to pass many variables.
+        
         return view('admin.users.index', compact(
             'users',
             'totalResidents',
@@ -72,7 +66,6 @@ class UserController extends Controller
      */
     public function archive(User $user)
     {
-        // This is the same as deleting, assuming you have SoftDeletes set up.
         $user->delete(); 
         return redirect()->route('admin.users.index')->with('success', 'User archived successfully.');
     }
@@ -99,7 +92,6 @@ class UserController extends Controller
      */
     public function restore($id)
     {
-        // Find the user in the trash and restore them.
         User::withTrashed()->find($id)->restore();
         return redirect()->route('admin.users.index')->with('success', 'User restored successfully.');
     }

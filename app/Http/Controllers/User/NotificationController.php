@@ -10,16 +10,14 @@ class NotificationController extends Controller
 {
     public function getUnread()
     {
-        // Fetch unread notifications for the logged-in user
         $notifications = Auth::user()->unreadNotifications;
         
-        // Format them for Javascript
         $formatted = $notifications->map(function ($n) {
             return [
                 'id' => $n->id,
                 'message' => $n->data['message'],
                 'link' => $n->data['link'] ?? '#',
-                'created_at' => $n->created_at->diffForHumans(), // e.g. "5 mins ago"
+                'created_at' => $n->created_at->diffForHumans(), 
             ];
         });
 

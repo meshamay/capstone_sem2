@@ -13,17 +13,14 @@ class ResidentManagementController extends Controller
      */
     public function index(Request $request)
     {
-        // 1. Calculate Stats (Counts for the Cards)
-        // We use 'user_type' => 'resident' to ensure we don't count admins/staff
+        
         $totalResidents = User::where('user_type', 'resident')->count();
         $maleCount      = User::where('user_type', 'resident')->where('gender', 'Male')->count();
         $femaleCount    = User::where('user_type', 'resident')->where('gender', 'Female')->count();
         $archivedCount  = User::where('user_type', 'resident')->where('status', 'archived')->count();
 
-        // 2. Start the Database Query
         $query = User::where('user_type', 'resident');
 
-        // --- SEARCH FILTER ---
         if ($request->has('search') && $request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -33,21 +30,17 @@ class ResidentManagementController extends Controller
             });
         }
 
-        // --- GENDER FILTER ---
         if ($request->has('gender') && $request->filled('gender')) {
             $query->where('gender', $request->gender);
         }
 
-        // --- STATUS FILTER ---
         if ($request->has('status') && $request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        // 3. Fetch Data (Paginated)
-        // withQueryString() ensures filters are kept when you click "Next Page"
+
         $users = $query->latest()->paginate(10)->withQueryString();
 
-        // 4. Return to View
         return view('admin.users.index', compact(
             'users',
             'totalResidents',

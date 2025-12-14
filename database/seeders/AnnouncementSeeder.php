@@ -10,10 +10,8 @@ class AnnouncementSeeder extends Seeder
 {
     public function run(): void
     {
-        // Get the first admin or super admin as the creator
         $creator = User::whereIn('user_type', ['admin', 'super admin'])->first();
 
-        // Make sure we have one before seeding
         if (!$creator) {
             $this->command->warn('⚠️ No admin user found. Please seed users first.');
             return;

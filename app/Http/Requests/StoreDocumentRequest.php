@@ -24,14 +24,11 @@ class StoreDocumentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Ensure you include ALL fields from your document request form here!
             'document_type' => ['required', 'string', 'max:50'],
             'purpose' => ['nullable', 'string', 'max:255'],
             
-            // This is the new field rule:
             'length_of_residency' => ['required', 'string', 'max:100'], 
 
-            // Add other fields (e.g., resident_id, contact_number, etc.) here
         ];
     }
 }

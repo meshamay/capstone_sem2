@@ -39,7 +39,7 @@ class DocumentRequested extends Notification
         return [
             'message' => "You requested a {$this->documentType}.",
             'tracking_number' => $this->trackingNumber,
-            'link' => route('user.document-requests.index'), // Link to redirect when clicked
+            'link' => route('user.document-requests.index'), 
             'created_at' => now(),
         ];
     }

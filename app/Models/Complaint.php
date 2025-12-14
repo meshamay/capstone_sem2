@@ -10,7 +10,6 @@ class Complaint extends Model
 {
     use HasFactory;
 
-    // These match the columns you are saving in your User Controller
     protected $fillable = [
         'user_id',
         'transaction_no',
@@ -25,10 +24,7 @@ class Complaint extends Model
         'date_completed',
     ];
 
-    /**
-     * Link to the User (Complainant).
-     * We use 'withTrashed()' so Admins can still see complaints from deleted/archived users.
-     */
+    
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class)->withTrashed();

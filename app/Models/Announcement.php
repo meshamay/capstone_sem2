@@ -10,7 +10,6 @@ use Carbon\Carbon;
 
 class Announcement extends Model
 {
-    // Added Notifiable back to the traits
     use HasFactory, SoftDeletes, Notifiable; 
 
     protected $fillable = [
@@ -23,7 +22,6 @@ class Announcement extends Model
         'created_by',
     ];
 
-    // We cast these to 'date' or 'datetime' so Carbon functions work
     protected $casts = [
         'start_date' => 'datetime', 
         'end_date' => 'datetime',
@@ -34,8 +32,7 @@ class Announcement extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    // --- Helper for the UI ---
-    // This calculates the status label dynamically based on today's date
+    
     public function getDisplayStatusAttribute()
     {
         $now = Carbon::today();
@@ -51,7 +48,6 @@ class Announcement extends Model
         }
     }
 
-    // Scopes for filtering
     public function scopeOngoing($query)
     {
         $now = Carbon::today();

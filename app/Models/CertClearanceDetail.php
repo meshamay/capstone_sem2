@@ -9,7 +9,6 @@ class CertClearanceDetail extends Model
 {
     use HasFactory;
 
-    // This matches the table name in your migration
     protected $table = 'cert_clearance_details';
 
     protected $fillable = [

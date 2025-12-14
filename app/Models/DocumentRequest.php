@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 
-// Import the child models so we can link to them
 use App\Models\CertClearanceDetail;
 use App\Models\CertIndigencyDetail;
 use App\Models\CertResidencyDetail;
@@ -21,11 +20,11 @@ class DocumentRequest extends Model
     protected $table = 'document_requests';
 
     protected $fillable = [
-        'resident_id',      // Links to the User who requested it
-        'document_type',    // Clearance, Indigency, Residency, Business Permit
-        'purpose',          // Generic purpose (optional, since specific tables have details)
+        'resident_id',      
+        'document_type',    
+        'purpose',          
         'date_requested',   
-        'status',           // pending, in progress, completed
+        'status',           
         'processed_by',     
         'tracking_number',
         'length_of_residency',

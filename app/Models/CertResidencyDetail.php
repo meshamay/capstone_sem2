@@ -15,8 +15,8 @@ class CertResidencyDetail extends Model
         'document_request_id',
         'civil_status',
         'citizenship',
-        'resident_years', // <--- ADDED THIS (Fixes the N/A issue)
-        'purpose'         // <--- Added this just in case you store specific purpose here too
+        'resident_years', 
+        'purpose'         
     ];
 
     public function documentRequest()

@@ -21,10 +21,8 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->integer('priority')->default(0);
             
-            // 🚀 FIX: ADDED MISSING COLUMN
             $table->unsignedBigInteger('created_by')->nullable();
-            // Note: You may optionally add a foreign key constraint here:
-            // $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
+           
 
             $table->timestamps();
         });

@@ -11,9 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // The table is already standard, no changes needed
-        // Schema::table('notifications', function (Blueprint $table) {
-        // });
+    
     }
 
     /**
@@ -22,10 +20,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('notifications', function (Blueprint $table) {
-            // Reverse: drop standard columns
             $table->dropColumn(['type', 'notifiable_type', 'notifiable_id', 'data', 'read_at']);
             
-            // Add back custom columns
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('message');
             $table->string('link')->nullable();

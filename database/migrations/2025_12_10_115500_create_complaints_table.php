@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('complaints', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // The user who filed the complaint
-            $table->string('transaction_no')->unique();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); 
             $table->date('incident_date');
             $table->time('incident_time');
             $table->string('defendant_name');
@@ -24,7 +23,7 @@ return new class extends Migration
             $table->text('complaint_statement');
             $table->enum('status', ['Pending', 'In Progress', 'Completed'])->default('Pending');
             $table->timestamp('date_completed')->nullable();
-            $table->timestamps(); // created_at for date_filed, and updated_at
+            $table->timestamps(); 
         });
     }
 

@@ -11,7 +11,7 @@ class AuditLogController extends Controller
 {
     public function index(Request $request)
     {
-        // Check if user is superadmin
+        
         $user = Auth::user();
         $allowedTypes = ['super admin', 'super_admin', 'superadmin'];
         if (!in_array(strtolower($user->user_type ?? ''), $allowedTypes) && !in_array(strtolower($user->role ?? ''), $allowedTypes)) {
@@ -20,7 +20,7 @@ class AuditLogController extends Controller
 
         $query = AuditLog::with('user');
 
-        // Apply date filters
+        
         if ($request->filled('from_date')) {
             $query->whereDate('created_at', '>=', $request->from_date);
         }
@@ -28,7 +28,7 @@ class AuditLogController extends Controller
             $query->whereDate('created_at', '<=', $request->to_date);
         }
 
-        // Apply role filter
+        
         if ($request->filled('role') && $request->role !== 'ROLE') {
             $query->whereHas('user', function ($q) use ($request) {
                 $q->where('role', $request->role);

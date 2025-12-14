@@ -16,17 +16,13 @@ class UserController extends \Illuminate\Routing\Controller
         $this->middleware(['auth']);
 
         $this->middleware(function ($request, $next) {
-            // FIX 3: Changed auth()->user() to Auth::user() for better stability
             $user = Auth::user();
 
-            // Safety check: if for some reason user is null (logged out), let auth middleware handle it
             if (!$user) {
                 return $next($request);
             }
 
-            // Check if user is authorized
-            // Note: Ensure your database column is 'user_type'.
-            // If you used 'role' in the previous step, change this to $user->role
+            
             if (!in_array($user->user_type, ['admin', 'super admin'])) {
                 abort(403, 'Unauthorized action.');
             }
@@ -48,10 +44,8 @@ class UserController extends \Illuminate\Routing\Controller
 
     public function store(Request $request)
     {
-        // Now this works because we imported Log at the top
         Log::info('Store Request Data:', $request->all());
-        Log::info('Store Request Files:', $request->allFiles()); // Changed files->all() to allFiles() for Laravel best practice
-
+        Log::info('Store Request Files:', $request->allFiles()); 
         $validated = $request->validate([
             'last_name' => 'required|string|max:255',
             'first_name' => 'required|string|max:255',
@@ -113,7 +107,6 @@ class UserController extends \Illuminate\Routing\Controller
 
     public function update(Request $request, User $user)
     {
-        // Now this works because we imported Log
         Log::info('Update Request Data:', $request->all());
         Log::info('Update Request Files:', $request->allFiles());
 
@@ -190,7 +183,6 @@ class UserController extends \Illuminate\Routing\Controller
         return redirect()->route('users.index')->with('success', 'User restored successfully!');
     }
 
-    // --- Status Functions ---
 
     public function approve($id)
     {

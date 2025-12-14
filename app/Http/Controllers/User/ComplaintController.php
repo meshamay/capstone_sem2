@@ -22,19 +22,16 @@ class ComplaintController extends Controller
     {
         $user = Auth::user();
 
-        // Get all complaints for the authenticated user, ordered by the latest.
         $complaints = Complaint::where('user_id', $user->id)
             ->latest()
             ->get();
 
-        // Calculate stats for the summary cards.
         $stats = [
             'pending' => $complaints->where('status', 'Pending')->count(),
             'in_progress' => $complaints->where('status', 'In Progress')->count(),
             'completed' => $complaints->where('status', 'Completed')->count(),
         ];
 
-        // Pass the complaints and stats to the view.
         return view('user.complaints.index', compact('complaints', 'stats', 'user'));
     }
 
@@ -43,35 +40,28 @@ class ComplaintController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validation based on User Modal HTML names
         $validatedData = $request->validate([
             'incident_date'         => 'required|date',
             'incident_time'         => 'required|date_format:H:i',
             'defendant_name'        => 'required|string|max:255',
             'defendant_address'     => 'required|string|max:255',
-            // Values must match DB ENUM: High, Medium, Low
             'level_urgency'         => 'required|in:High,Medium,Low', 
-            // 'description' is the select field for complaint_type
             'description'           => 'required|string|max:255',    
-            'specifyInput'          => 'nullable|string|max:255',    // Used when 'Others' is selected
+            'specifyInput'          => 'nullable|string|max:255',    
             'complaint_statement'   => 'required|string|min:10',
         ]);
 
         DB::beginTransaction();
 
         try {
-            // 2. Generate Tracking Number
             $trackingNumber = 'CMP-' . strtoupper(Str::random(8));
             
-            // Determine the final complaint type (handling 'Others' + specifyInput)
             $complaintType = $validatedData['description'];
             if ($complaintType === 'Others' && !empty($validatedData['specifyInput'])) {
                 $complaintType = $validatedData['specifyInput'];
             }
-            // Ensure the type is not too long for the DB column
             $complaintType = Str::limit($complaintType, 255); 
 
-            // 3. Prepare Data for Model Creation
             $complaintData = [
                 'user_id'             => Auth::id(),
                 'transaction_no'      => $trackingNumber,
@@ -80,7 +70,6 @@ class ComplaintController extends Controller
                 'defendant_name'      => $validatedData['defendant_name'],
                 'defendant_address'   => $validatedData['defendant_address'],
                 
-                // Map select values
                 'level_urgency'       => $validatedData['level_urgency'], 
                 'complaint_type'      => $complaintType, 
                 
@@ -88,23 +77,19 @@ class ComplaintController extends Controller
                 'status'              => 'Pending',
             ];
             
-            // 4. Create the Complaint
             $complaint = Complaint::create($complaintData);
 
-            // Log audit
             AuditLog::create([
                 'user_id' => Auth::id(),
                 'action' => 'Complaint Submitted',
                 'description' => $complaintType,
             ]);
 
-            // 5. Send notification to the user
             $user = Auth::user();
             if ($user) {
                 $user->notify(new ComplaintSubmitted($complaint));
             }
 
-            // Notify admins
             $admins = User::whereIn('role', ['admin', 'super admin', 'super_admin'])
                           ->orWhereIn('user_type', ['admin', 'super admin', 'super_admin'])
                           ->get();
@@ -114,7 +99,6 @@ class ComplaintController extends Controller
 
             DB::commit();
 
-            // Return JSON Success Response for AJAX
             return response()->json([
                 'message' => 'Complaint filed successfully.',
                 'tracking_number' => $trackingNumber
@@ -122,15 +106,12 @@ class ComplaintController extends Controller
 
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
-            // This captures validation errors (422)
             return response()->json(['errors' => $e->errors()], 422);
 
         } catch (\Exception $e) {
             DB::rollBack();
-            // Handle critical database or server errors
             return response()->json(['message' => 'Failed to file complaint.', 'details' => $e->getMessage()], 500);
         }
     }
     
-    // ... (Other admin methods like index and show go here) ...
 }

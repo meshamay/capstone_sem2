@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->char('middle_initial', 1)->nullable();
             $table->string('position');
             $table->string('photo_path')->nullable();
-            $table->unsignedBigInteger('created_by'); // FK to users table
+            $table->unsignedBigInteger('created_by'); 
             $table->timestamps();
             $table->softDeletes();
         });

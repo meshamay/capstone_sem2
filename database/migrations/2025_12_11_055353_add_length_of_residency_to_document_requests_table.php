@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('document_requests', function (Blueprint $table) {
-            // Adds the new column. It is set to nullable for flexibility.
             $table->string('length_of_residency', 100)->nullable()->after('user_id'); 
         });
     }

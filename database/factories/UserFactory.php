@@ -17,7 +17,6 @@ class UserFactory extends Factory
             'first_name' => fake()->firstName(),
             'middle_name' => fake()->optional()->lastName(),
             
-            // --- FIXED: Added Age ---
             'age' => fake()->numberBetween(18, 80), 
             
             'birthdate' => fake()->date(),
@@ -30,7 +29,7 @@ class UserFactory extends Factory
             'address' => fake()->address(),
             'username' => fake()->unique()->userName(),
             'password' => Hash::make('password123'),
-            'user_type' => 'user', // or 'resident' depending on your logic
+            'user_type' => 'user', 
         ];
     }
 }

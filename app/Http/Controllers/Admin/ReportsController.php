@@ -91,7 +91,6 @@ class ReportsController extends Controller
         $month = $request->get('month', date('m'));
         $format = $request->get('format', 'pdf'); // pdf or excel, but for now pdf
 
-        // Gather data similar to index
         $stats = [
             'totalUsers' => User::count(),
             'totalResidents' => User::where('role', 'user')->count(),
@@ -157,7 +156,6 @@ class ReportsController extends Controller
             return $pdf->download('BARIS_Report_' . $year . '_' . $monthName . '.pdf');
         }
 
-        // For excel, not implemented yet
         return response()->json(['message' => 'Excel export not implemented.']);
     }
 }

@@ -10,16 +10,14 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Create 10 random user accounts (Factory handles age now)
         User::factory()->count(10)->create();
 
-        // 2. Create default Admin account
         User::create([
             'last_name' => 'Admin',
             'first_name' => 'System',
             'birthdate' => '1990-01-01',
             
-            'age' => 35, // <--- ADDED THIS
+            'age' => 35, 
             
             'place_of_birth' => 'Manila',
             'gender' => 'Male',
@@ -31,16 +29,15 @@ class UserSeeder extends Seeder
             'username' => 'admin',
             'password' => Hash::make('Admin@123'),
             'user_type' => 'admin',
-            'resident_id' => 'RS-ADMIN01', // Optional: added for consistency
+            'resident_id' => 'RS-ADMIN01', 
         ]);
 
-        // 3. Create default Super Admin account
         User::create([
             'last_name' => 'Super',
             'first_name' => 'Admin',
             'birthdate' => '1985-01-01',
             
-            'age' => 40, // <--- ADDED THIS
+            'age' => 40, 
             
             'place_of_birth' => 'Quezon City',
             'gender' => 'Female',
@@ -52,7 +49,7 @@ class UserSeeder extends Seeder
             'username' => 'superadmin',
             'password' => Hash::make('Super@123'),
             'user_type' => 'super admin',
-            'resident_id' => 'RS-SUPER01', // Optional: added for consistency
+            'resident_id' => 'RS-SUPER01', 
         ]);
     }
 }

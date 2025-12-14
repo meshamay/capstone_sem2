@@ -13,10 +13,8 @@ class UserProfileController extends Controller
      */
     public function index()
     {
-        // Get the currently logged-in user
         $user = Auth::user();
 
-        // ✅ FIXED: Points to resources/views/user/user-profile/index.blade.php
         return view('user.user-profile.index', compact('user'));
     }
 
@@ -27,14 +25,12 @@ class UserProfileController extends Controller
     {
         $user = Auth::user();
 
-        // Validate data
         $validated = $request->validate([
             'contact_number' => 'required|string|max:15',
             'email'          => 'required|email|unique:users,email,' . $user->id,
             'address'        => 'required|string|max:255',
         ]);
 
-        // Update database
         $user->update($validated);
 
         return redirect()->route('user.profile')->with('success', 'Profile updated successfully!');

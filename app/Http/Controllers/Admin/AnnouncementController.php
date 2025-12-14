@@ -32,7 +32,7 @@ class AnnouncementController extends Controller
      */
     public function create()
     {
-        // This is fine if you have a separate create view
+        
         return view('admin.announcements.create');
     }
 
@@ -51,14 +51,14 @@ class AnnouncementController extends Controller
             'priority' => 'nullable|integer|min:0',
         ]);
 
-        // Default status to 'active' when not provided by the form
+        
         $validated['status'] = $validated['status'] ?? 'active';
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('announcements', 'public');
         }
 
-        $validated['created_by'] = auth()->id(); // This line now targets the new column
+        $validated['created_by'] = auth()->id(); 
 
         $announcement = Announcement::create($validated);
 
@@ -66,26 +66,17 @@ class AnnouncementController extends Controller
             ->with('success', 'Announcement created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(Announcement $announcement)
     {
         // Redirect to index since we are using a modal for viewing details
         return redirect()->route('admin.announcements.index');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * FIX: Redirects to the index page because editing is handled by a modal there.
-     * NOTE: The actual edit button in the index view must now call a JavaScript function,
-     * not this route directly.
-     */
+    
     public function edit(Announcement $announcement)
     {
-        // 🚀 FIX: Prevent the "View [admin.announcements.edit] not found." error.
-        // Since you are using a modal on the index page, we redirect back to the index.
-        // The modal logic must be handled client-side (JavaScript).
+        
         return redirect()->route('admin.announcements.index')->with('edit_id', $announcement->id);
     }
 
@@ -104,11 +95,9 @@ class AnnouncementController extends Controller
             'priority' => 'nullable|integer|min:0',
         ]);
 
-        // Preserve existing status or default to 'active' if not provided
         $validated['status'] = $validated['status'] ?? $announcement->status ?? 'active';
 
         if ($request->hasFile('image')) {
-            // Delete old image if exists
             if ($announcement->image) {
                 Storage::disk('public')->delete($announcement->image);
             }
@@ -126,7 +115,6 @@ class AnnouncementController extends Controller
      */
     public function destroy(Announcement $announcement)
     {
-        // Delete image if exists
         if ($announcement->image) {
             Storage::disk('public')->delete($announcement->image);
         }

@@ -48,13 +48,11 @@ class User extends Authenticatable
         'birthdate' => 'date',
     ];
 
-    // Existing Document Request Relationship
     public function documentRequests(): HasMany
     {
         return $this->hasMany(DocumentRequest::class, 'resident_id');
     }
 
-    // ✅ NEW: Complaint Relationship
     public function complaints(): HasMany
    {
     return $this->hasMany(Complaint::class, 'user_id');

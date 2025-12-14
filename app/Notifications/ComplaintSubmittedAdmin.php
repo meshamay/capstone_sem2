@@ -56,7 +56,7 @@ class ComplaintSubmittedAdmin extends Notification
             'type' => 'complaint_submitted',
             'title' => 'New Complaint Filed',
             'message' => "A new complaint ({$transactionId}) has been filed by {$user->first_name} {$user->last_name}.",
-            'link' => route('admin.complaints.index'), // Admin route to view complaints
+            'link' => route('admin.complaints.index'), 
             'transaction_id' => $transactionId,
         ];
     }
