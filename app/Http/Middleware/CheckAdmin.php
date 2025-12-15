@@ -16,19 +16,22 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check()) {
-            $user = Auth::user();
-            
-            
-            $allowedTypes = ['admin', 'super admin', 'super_admin'];
-
-            $userType = strtolower($user->user_type ?? '');
-            $userRole = strtolower($user->role ?? '');
-
-            
-            if (in_array($userType, $allowedTypes) || in_array($userRole, $allowedTypes)) {
-                return $next($request);
+        if (!Auth::check()) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Session expired'], 401);
             }
+            return redirect()->route('login')->with('error', 'Session expired. Please login again.');
+        }
+
+        $user = Auth::user();
+        
+        $allowedTypes = ['admin', 'super admin', 'super_admin', 'superadmin'];
+
+        $userType = strtolower($user->user_type ?? '');
+        $userRole = strtolower($user->role ?? '');
+
+        if (in_array($userType, $allowedTypes) || in_array($userRole, $allowedTypes)) {
+            return $next($request);
         }
 
         return redirect()->route('home')->with('error', 'Unauthorized access.');
