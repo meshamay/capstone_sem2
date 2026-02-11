@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\UserRegistrationApproved;
+use App\Notifications\UserRegistrationRejected;
 use Illuminate\Http\Request;
 
 class ResidentManagementController extends Controller
@@ -35,7 +37,7 @@ class ResidentManagementController extends Controller
         }
 
         if ($request->has('status') && $request->filled('status')) {
-            $query->where('status', $request->status);
+            $query->whereRaw('LOWER(status) = ?', [strtolower($request->status)]);
         }
 
 
@@ -65,7 +67,8 @@ class ResidentManagementController extends Controller
     public function accept(User $user)
     {
         $user->update(['status' => 'approved']); // or 'active' depending on your logic
-        return back()->with('success', 'User accepted successfully.');
+        $user->notify(new UserRegistrationApproved($user));
+        return back()->with('success', 'User accepted successfully. Approval email sent.');
     }
 
     /**
@@ -74,16 +77,19 @@ class ResidentManagementController extends Controller
     public function approve(User $user)
     {
         $user->update(['status' => 'approved']);
-        return back()->with('success', 'User approved successfully.');
+        $user->notify(new UserRegistrationApproved($user));
+        return back()->with('success', 'User approved successfully. Approval email sent.');
     }
 
     /**
      * Reject a user.
      */
-    public function reject(User $user)
+    public function reject(Request $request, User $user)
     {
+        $reason = $request->input('reason');
         $user->update(['status' => 'reject']);
-        return back()->with('success', 'User registration rejected.');
+        $user->notify(new UserRegistrationRejected($user, $reason));
+        return back()->with('success', 'User registration rejected. Rejection email sent.');
     }
 
     /**

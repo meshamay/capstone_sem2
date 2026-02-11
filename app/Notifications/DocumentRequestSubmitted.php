@@ -30,7 +30,8 @@ class DocumentRequestSubmitted extends Notification
         $transactionId = $this->documentRequest->tracking_number;
 
         return [
-            'type' => 'document_submitted',
+            'type' => 'document',
+            'category' => 'document_submitted',
             'title' => 'Request Submitted',
             'message' => "Your document request {$transactionId} for a {$this->documentRequest->document_type} has been submitted successfully.",
             'link' => route('user.document-requests.index'), 

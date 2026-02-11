@@ -7,6 +7,7 @@ use App\Notifications\AdminLoginNotification;
 use App\Notifications\UserLoginNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -30,20 +31,27 @@ class LoginController extends Controller
 
         $loginType = filter_var($credentials['username'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        if (Auth::attempt([$loginType => $credentials['username'], 'password' => $credentials['password']])) {
+        // Find user to decide which guard to use
+        $candidate = User::where($loginType, $credentials['username'])->first();
+        $adminRoles = ['admin', 'super admin'];
+        $shouldUseAdminGuard = $candidate && (
+            in_array(strtolower($candidate->user_type ?? ''), array_map('strtolower', $adminRoles)) ||
+            in_array(strtolower($candidate->role ?? ''), array_map('strtolower', $adminRoles))
+        );
 
-            $user = Auth::user();
+        $guard = $shouldUseAdminGuard ? Auth::guard('admin') : Auth::guard();
+
+        if ($guard->attempt([$loginType => $credentials['username'], 'password' => $credentials['password']])) {
+
+            $user = $guard->user();
 
             
-            $adminRoles = ['admin', 'super admin',];
-
-            $isAdmin = in_array($user->user_type, $adminRoles) || 
-                       in_array($user->role, $adminRoles);
+            $isAdmin = $shouldUseAdminGuard;
 
            
             if (!$isAdmin && $user->status !== 'approved' && $user->status !== 'Active') {
                 
-                Auth::logout();
+                $guard->logout();
 
                 $errorMessage = match ($user->status) {
                     'pending' => 'Your account is pending admin approval. You cannot log in yet.',
@@ -56,9 +64,14 @@ class LoginController extends Controller
             }
 
 
-            $request->session()->regenerate();
+            // Regenerate the appropriate session for the guard used
+            if ($isAdmin) {
+                $request->session()->regenerate();
+            } else {
+                $request->session()->regenerate();
+            }
 
-            $user = Auth::user();
+            // Notify on the same guard's user instance to avoid null
             if ($isAdmin) {
                 $user->notify(new AdminLoginNotification());
             } else {
@@ -67,7 +80,6 @@ class LoginController extends Controller
 
             
             if ($isAdmin) {
-                
                 return redirect()->route('admin.dashboard');
             }
 

@@ -1,58 +1,81 @@
-<section id="about" class="bg-white py-16 px-4 font-sans text-slate-900">
-    <div class="max-w-7xl mx-auto">
-        <h2 class="font-barlow font-black text-4xl md:text-5xl text-center uppercase tracking-tight mb-8 text-black">
-            ABOUT US
-        </h2>
+<section id="about" class="relative bg-gradient-to-br from-white via-blue-50/30 to-slate-50 py-12 sm:py-16 md:py-20 lg:py-24 px-3 sm:px-4 font-sans text-slate-900 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle, #0052CC 1px, transparent 1px); background-size: 30px 30px;"></div>
+    </div>
 
+    <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+            <h2 class="font-barlow text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black mb-3 sm:mb-4 md:mb-6 tracking-tight text-[#0052CC]">
+                About Us
+            </h2>
+            <div class="w-16 sm:w-20 md:w-24 h-1 md:h-1.5 bg-gradient-to-r from-[#0052CC] via-[#1565C0] to-[#FFD700] mx-auto rounded-full"></div>
+        </div>
 
-        <div class="space-y-4 text-justify text-sm md:text-base leading-relaxed text-gray-800 mb-12">
+        <!-- History Content -->
+        <div class="space-y-3 sm:space-y-4 md:space-y-6 text-justify text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed text-slate-700 mb-8 sm:mb-10 md:mb-12 lg:mb-12">
             <p>
                 Barangay Daang Bakal was named after the Rail Road of the Philippine National Railway (PNR) based on the ancient people. It is one of the Barangays included in District 1 by Local Political Division.
             </p>
+            
             <p>
                 The Official Logo of the Barangay has the following features: the PNR Rail Road where the name Daang Bakal came, it was the path from Manila to Bicol Provinces and vice versa. The Bravo 9 is used because Daang Bakal is the 9th Barangay in the City of Mandaluyong when alphabetically arranged.
             </p>
+            
             <p>
-                Barangay Daang Bakal is located within the city and has a total land area of 16.74 hectares, which constitute 1.54% of the total land area of Mandaluyong City of 1,124.97 hectares. It is one of the barangays which belongs to District 1 by Local Political Division. It is composed of 10 streets namely, Sen. Gonzales formerly Daang Bakal, P. Martinez, Shaw Boulevard, N. Romualdez, Haig, F. Bernando, Magalona, V. Fabella, J. Tiosejo, and General Kalentong.
+                Barangay Daang Bakal is located within the city and has a total land area of <span class="font-bold text-[#0052CC]">16.74 hectares</span>, which constitute 1.54% of the total land area of Mandaluyong City of 1,124.97 hectares. It is one of the barangays which belongs to District 1 by Local Political Division. It is composed of 10 streets namely, Sen. Gonzales formerly Daang Bakal, P. Martinez, Shaw Boulevard, N. Romualdez, Haig, F. Bernando, Magalona, V. Fabella, J. Tiosejo, and General Kalentong.
             </p>
+            
             <p>
                 Barangay Daang Bakal is prone to flood due to its location. One of its corners is bound in San Juan River and Maytunays Creek which is both bodies of water.
             </p>
+            
             <p>
-                Barangay Daang Bakal Hall is located at 553-J. Vicente Fabella Street; it is at the back of Jose Rizal University Elementary Building. Though we started small, our beginning was like a toll gate beside Sevilla Bridge in Shaw Boulevard but with the grace of God we are now occupying 1, 168.5sq.mts. with 255 sq.mts. roof Deck Area and 646 sq. mts. open space. It was turnover by City Mayor Menchie Abalos and former Benhur Abalos on July 18, 2018.
+                Barangay Daang Bakal Hall is located at <span class="font-bold text-[#0052CC]">553-J. Vicente Fabella Street</span>; it is at the back of Jose Rizal University Elementary Building. Though we started small, our beginning was like a toll gate beside Sevilla Bridge in Shaw Boulevard but with the grace of God we are now occupying 1,168.5 sq.mts. with 255 sq.mts. roof Deck Area and 646 sq. mts. open space. It was turnover by City Mayor Menchie Abalos and former Benhur Abalos on <span class="font-bold text-[#0052CC]">July 18, 2018</span>.
             </p>
         </div>
 
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <div class="text-center">
-                <h3 class="font-barlow font-bold text-2xl uppercase mb-3 text-black">VISION</h3>
-                <p class="text-base text-gray-800 px-4">
+        <!-- Vision & Mission -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+            <!-- Vision Card -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 text-center border border-blue-200">
+                <h3 class="font-barlow font-black text-lg sm:text-2xl md:text-3xl uppercase mb-2 sm:mb-3 md:mb-4 text-[#0052CC] tracking-tight">VISION</h3>
+                <p class="text-xs sm:text-base md:text-lg text-slate-700 leading-relaxed">
                     To aid in providing sustainability for the common good.
                 </p>
             </div>
-            <div class="text-center">
-                <h3 class="font-barlow font-bold text-2xl uppercase mb-3 text-black">MISSION</h3>
-                <p class="text-base text-gray-800 px-4">
+
+            <!-- Mission Card -->
+            <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 text-center border border-blue-200">
+                <h3 class="font-barlow font-black text-lg sm:text-2xl md:text-3xl uppercase mb-2 sm:mb-3 md:mb-4 text-[#0052CC] tracking-tight">MISSION</h3>
+                <p class="text-xs sm:text-base md:text-lg text-slate-700 leading-relaxed">
                     We, the officials and staff of Barangay Daang Bakal, working as a community, fully commits to be the vehicle of continuous development of the Barangay guided by excellence, equality, and transparency in all its services.
                 </p>
             </div>
         </div>
 
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-           
-            <div class="flex justify-center h-100">
-                <img src="{{ asset('https://scontent.fmnl4-6.fna.fbcdn.net/v/t1.15752-9/567136845_686703804025260_3669394910331637243_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=MDiFsUTDzKcQ7kNvwFQ0Q5z&_nc_oc=AdmMvwyRITdTwhnqxGNJUpAoDgku390fkRYq8Lc_1kjs_HlIpIFQx4NJ4T8XujvEKe6bW_cYyHMZ7EL8Udf1ELx1&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&oh=03_Q7cD4AH65nuAs279571_k8ndqnypyCgkmZmIPKUg30vB9wFzEQ&oe=6954C86F') }}" alt="Nation Builders Award" class="h-full w-auto object-contain shadow-lg rounded-sm">
-            </div>
-
-
-            <div class="flex justify-center h-100">
-                <img src="{{ asset('https://scontent.fmnl4-6.fna.fbcdn.net/v/t1.15752-9/566509588_1346788317488251_3929295742020162042_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=cgBzuWoUZT0Q7kNvwGd8Uf9&_nc_oc=AdmhB2iwFqbpIFMUBOz8y9pKMEIvWEPwfXJeP1xMmRRdIEteVXypxz67oRPsaQvpqgrNxxpNZ5sHWVC5oW9xlP5X&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&oh=03_Q7cD4AEaAy5LiGBZMZSA-4ACzpEDjkZwra7El6i_0EIPeSAKZw&oe=6954BA88') }}" alt="Barangay Captain Award" class="h-full w-auto object-contain shadow-lg rounded-sm">
-            </div>
+        <!-- Awards Section -->
+        <div class="text-center mb-6 sm:mb-8">
+            <h3 class="font-barlow text-2xl sm:text-3xl md:text-4xl font-black text-[#0052CC] mb-3 sm:mb-4">Awards & Recognition</h3>
+            <div class="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#0052CC] to-[#FFD700] mx-auto rounded-full"></div>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
+            <!-- Nation Builders Award -->
+            <div class="overflow-hidden bg-slate-100">
+                <img src="{{ asset('images/Barangay Award.png') }}" 
+                     alt="Nation Builders Award" 
+                     class="w-full h-auto object-cover">
+            </div>
 
+            <!-- Barangay Captain Award -->
+            <div class="overflow-hidden bg-slate-100">
+                <img src="{{ asset('images/National_Award.png') }}" 
+                     alt="Barangay Captain Award" 
+                     class="w-full h-auto object-cover">
+            </div>
+        </div>
     </div>
 </section>
 

@@ -51,12 +51,17 @@ class ComplaintSubmittedAdmin extends Notification
     {
         $transactionId = $this->complaint->transaction_no;
         $user = $this->complaint->user;
+        $complaintType = $this->complaint->complaint_type;
+        $dateTime = $this->complaint->created_at->format('d/m/Y');
+        $fullName = trim("{$user->first_name} {$user->last_name}");
 
         return [
-            'type' => 'complaint_submitted',
+            'type' => 'complaint',
+            'category' => 'complaint_submitted',
             'title' => 'New Complaint Filed',
-            'message' => "A new complaint ({$transactionId}) has been filed by {$user->first_name} {$user->last_name}.",
-            'link' => route('admin.complaints.index'), 
+            'message' => "({$fullName}) ({$transactionId}) submitted a Complaint about {$complaintType}.",
+            'date_filed' => $dateTime,
+            'link' => url('/admin/complaints'),
             'transaction_id' => $transactionId,
         ];
     }

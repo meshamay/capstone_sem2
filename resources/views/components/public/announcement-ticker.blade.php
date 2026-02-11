@@ -1,4 +1,4 @@
-<div class="bg-[#2c4356] text-white py-2 px-4 shadow-inner border-b border-[#1f303d] relative z-40">
+<div class="bg-[#2c4356] text-white py-2 px-4 shadow-inner border-b border-[#1f303d] relative z-40 fixed top-20 md:top-24 left-0 right-0 w-full">
     <div class="max-w-[1920px] mx-auto flex items-center">
         <span class="font-bold text-white text-sm sm:text-base mr-4 whitespace-nowrap z-10 bg-[#2c4356] pr-2">
             Latest Announcements:

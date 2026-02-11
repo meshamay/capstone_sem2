@@ -1,95 +1,113 @@
-<section id="services" class="bg-[#A2C4D9]/50 py-16 px-4">
+<section id="services" class="bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50 py-12 sm:py-16 md:py-20 lg:py-20 px-3 sm:px-4">
     <div class="max-w-[1920px] mx-auto">
 
+        <!-- Header -->
+        <div class="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+            <h2 class="font-barlow font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#0052CC] mb-2 sm:mb-3 md:mb-4">
+                OUR SERVICES
+            </h2>
+            <div class="w-16 sm:w-20 md:w-24 h-1 md:h-1.5 bg-gradient-to-r from-[#0052CC] via-[#1565C0] to-[#FFD700] mx-auto rounded-full mb-3 sm:mb-4 md:mb-6"></div>
+            <p class="text-slate-600 text-xs sm:text-sm md:text-base lg:text-base font-light mx-auto px-2 sm:px-4">Essential barangay services designed to serve our community with efficiency and care</p>
+        </div>
 
-        <h2 class="font-barlow font-black text-4xl md:text-5xl text-center uppercase tracking-tight mb-10 text-black">
-            Barangay Services
-        </h2>
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4 md:gap-6 max-w-7xl mx-auto">
 
+            <!-- Barangay Clearance -->
+            <div class="group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:-translate-y-2 relative">
+                <!-- Colored Header -->
+                <div class="h-1 bg-gradient-to-r from-[#0052CC] to-[#1565C0]"></div>
+                
+                <div class="p-6 text-center bg-white">
+                    <!-- Icon -->
+                    <div class="mx-auto mb-3 flex h-32 w-32 items-center justify-center">
+                        <img src="/images/BARANGAY CLEARANCE.png" alt="Barangay Clearance" class="h-28 w-28 object-contain" />
+                    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-
-
-            <div
-                class="bg-[#de9f98] p-6 rounded-xl shadow-lg flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-                <h3 class="font-barlow font-bold text-lg text-white uppercase tracking-wide mb-4">
-                    Barangay Clearance
-                </h3>
-
-
-                <div class="w-32 h-32 bg-white/20 rounded-xl p-2 mb-4 overflow-hidden">
-                    <img src="https://scontent.fmnl4-3.fna.fbcdn.net/v/t1.15752-9/590334759_831873966285063_133462749599187358_n.png?_nc_cat=109&ccb=1-7&_nc_sid=9f807c&_nc_ohc=gdymUsmq_PIQ7kNvwGyX_q2&_nc_oc=AdnpGunSJcH3aok6Y5Ru_TvMqkTwX4U4KoTfhzV4fuclDkU2t3UqicyrwFkgxjZ0LCQkN5LYvLxprJiohHxFOz4s&_nc_zt=23&_nc_ht=scontent.fmnl4-3.fna&oh=03_Q7cD4AFFUYqhG-wHrG-d2Jw4vze4PnNFlHh6BF8FYAtNb_h78g&oe=6954E332"
-                        alt="Barangay Clearance" class="rounded-lg w-full h-full object-cover">
+                    <!-- Title -->
+                    <h3 class="font-barlow font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0052CC] transition-colors">
+                        Barangay Clearance
+                    </h3>
+                    
+                    <!-- Description -->
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Barangay Clearance certifies that the individual is of good moral character and has no pending cases or obligations within the barangay. It is commonly required for employment, business permits, or other legal and government transactions.
+                    </p>
                 </div>
-
-
-                <p class="font-sans text-white text-xs leading-relaxed opacity-95">
-                    Barangay Clearance certifies that the individual is of good moral character and has no pending cases
-                    or obligations within the barangay. It is commonly required for employment, business permits, or
-                    other legal and government transactions.
-                </p>
             </div>
 
+            <!-- Barangay Certificate -->
+            <div class="group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:-translate-y-2 relative">
+                <!-- Colored Header -->
+                <div class="h-1 bg-gradient-to-r from-[#1565C0] to-[#0D47A1]"></div>
+                
+                <div class="p-6 text-center bg-white">
+                    <!-- Icon -->
+                    <div class="mx-auto mb-3 flex h-32 w-32 items-center justify-center">
+                        <img src="/images/BARANGAY CERTIFICATE.png" alt="Barangay Certificate" class="h-28 w-28 object-contain" />
+                    </div>
 
-            <div
-                class="bg-[#8f94ac] p-6 rounded-xl shadow-lg flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-                <h3 class="font-barlow font-bold text-lg text-white uppercase tracking-wide mb-4">
-                    Barangay Certificate
-                </h3>
-
-
-                <div class="w-32 h-32 bg-white/20 rounded-xl p-2 mb-4 overflow-hidden">
-                    <img src="https://scontent.fmnl4-7.fna.fbcdn.net/v/t1.15752-9/591284756_2330301380766425_2356008541020401900_n.png?_nc_cat=104&ccb=1-7&_nc_sid=9f807c&_nc_ohc=qyG4C2o2JiMQ7kNvwECuG0Z&_nc_oc=AdkwiIxYz61o6FBBdeNKtqbLPoI_BVHD7OpZyknHu65QdmoUwgSjey5aDyEv870HOrvvxurS5_5k8-oggbmHaQXQ&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&oh=03_Q7cD4AGN-LgNixh5v7AO_kSnyQD3mnZfkjfTjd2302YBNw4rDg&oe=6954C08E"
-                        alt="Barangay Certificate" class="w-full h-full object-cover rounded-lg">
+                    <!-- Title -->
+                    <h3 class="font-barlow font-bold text-xl text-slate-900 mb-3 group-hover:text-[#1565C0] transition-colors">
+                        Barangay Certificate
+                    </h3>
+                    
+                    <!-- Description -->
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        A Barangay Certificate is an official document issued for various purposes, such as proof of identity, residency, or other personal declarations. It serves as formal confirmation of information verified by the barangay.
+                    </p>
                 </div>
-
-
-                <p class="font-sans text-white text-xs leading-relaxed opacity-95">
-                    A Barangay Certificate is an official document issued for various purposes, such as proof of
-                    identity, residency, or other personal declarations. It serves as formal confirmation of information
-                    verified by the barangay.
-                </p>
             </div>
 
+            <!-- Indigency Clearance -->
+            <div class="group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:-translate-y-2 relative">
+                <!-- Colored Header -->
+                <div class="h-1 bg-gradient-to-r from-[#FFD700] to-[#FFC107]"></div>
+                
+                <div class="p-6 text-center bg-white">
+                    <!-- Icon -->
+                    <div class="mx-auto mb-3 flex h-32 w-32 items-center justify-center">
+                        <img src="/images/INDIGENCY CLEARANCE.png" alt="Indigency Clearance" class="h-28 w-28 object-contain" />
+                    </div>
 
-            <div
-                class="bg-[#ba9f76] p-6 rounded-xl shadow-lg flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-                <h3 class="font-barlow font-bold text-lg text-white uppercase tracking-wide mb-4">
-                    Indigency Clearance
-                </h3>
-
-
-                <div class="w-32 h-32 bg-white/20 rounded-xl p-2 mb-4 overflow-hidden">
-                    <img src="https://scontent.fmnl4-6.fna.fbcdn.net/v/t1.15752-9/590622829_1549768549700706_4609927200594667789_n.png?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_ohc=hFe_BqGJK1MQ7kNvwHqcg7v&_nc_oc=AdmdfPtAcbUPJOi-1BU1oExSU789mtQ06Vzb8dTjxWfHa09QCNCJy-6btj_QfFk-fqgNzaF67U5WAEoD7J-2XhJd&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&oh=03_Q7cD4AEMMz9NReJDr2sptXOU1cBttZ_DWNSbI34T7ZGQY6wCPA&oe=6954ACD9    "
-                        alt="Indigency Clearance" class="w-full h-full object-cover rounded-lg">
+                    <!-- Title -->
+                    <h3 class="font-barlow font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0052CC] transition-colors">
+                        Indigency Clearance
+                    </h3>
+                    
+                    <!-- Description -->
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        An Indigency Clearance certifies that a person or family belongs to the low-income sector of the community. This document is often used to access government aid, medical assistance, or educational benefits.
+                    </p>
                 </div>
-
-
-                <p class="font-sans text-white text-xs leading-relaxed opacity-95">
-                    An Indigency Clearance certifies that a person or family belongs to the low-income sector of the
-                    community. This document is often used to access government aid, medical assistance, or educational
-                    benefits.
-                </p>
             </div>
 
+            <!-- Resident Certificate -->
+            <div class="group rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-100 hover:-translate-y-2 relative">
+                <!-- Colored Header -->
+                <div class="h-1 bg-gradient-to-r from-[#0D47A1] to-[#0052CC]"></div>
+                
+                <div class="p-6 text-center bg-white">
+                    <!-- Icon -->
+                    <div class="mx-auto mb-3 flex h-32 w-32 items-center justify-center">
+                        <img src="/images/RESIDENT CERTIFICATE.png" alt="Resident Certificate" class="h-28 w-28 object-contain" />
+                    </div>
 
-            <div
-                class="bg-[#80512c] p-6 rounded-xl shadow-lg flex flex-col items-center text-center hover:-translate-y-2 transition-transform duration-300">
-                <h3 class="font-barlow font-bold text-lg text-white uppercase tracking-wide mb-4">
-                    Resident Certificate
-                </h3>
-
-
-                <div class="w-32 h-32 bg-white/20 rounded-xl p-2 mb-4 overflow-hidden">
-                    <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t1.15752-9/592260967_1565283961446102_640064220661461193_n.png?_nc_cat=106&ccb=1-7&_nc_sid=9f807c&_nc_ohc=s9YYgrPSLkEQ7kNvwH1GWXg&_nc_oc=Adna50f2AOU3uYS1g6e2qn9umxlvmvNuWXNXCsfjsNFMCLBCRNcdyYA0i0C4PRudebnqgfwv9pXAJp_548pyVfjn&_nc_zt=23&_nc_ht=scontent.fmnl4-1.fna&oh=03_Q7cD4AHUF1qLcDeyEMYHs6g43B3cIFBEPt3Rg4JE2YlcHALRPQ&oe=6954CE65"
-                        alt="Resident Certificate" class="w-full h-full object-cover rounded-lg">
+                    <!-- Title -->
+                    <h3 class="font-barlow font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0052CC] transition-colors">
+                        Resident Certificate
+                    </h3>
+                    
+                    <!-- Description -->
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        A Resident Certificate verifies that the bearer is a legitimate resident of the barangay. It is typically requested for local transactions, government applications, or other proof-of-address requirements.
+                    </p>
                 </div>
+            </div>
 
-
-                <p class="font-sans text-white text-xs leading-relaxed opacity-95">
-                    A Resident Certificate verifies that the bearer is a legitimate resident of the barangay. It is
-                    typically requested for local transactions, government applications, or other proof-of-address
-                    requirements.
+        </div>
+    </div>
+</section>
                 </p>
             </div>
 

@@ -17,7 +17,7 @@ class DashboardController extends Controller
         $this->middleware('check.admin');
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $totalDocumentRequests = DocumentRequest::count();
         $totalComplaints = Complaint::count();
@@ -31,17 +31,52 @@ class DashboardController extends Controller
                                + Complaint::where('status', 'completed')->count(),
         ];
 
-        $documents = DocumentRequest::with('resident:id,first_name,last_name,resident_id')
-            ->latest('created_at')
-            ->take(10)
-            ->get();
+        // Get filter parameters
+        $type = $request->get('type');
+        $status = $request->get('status');
+        $search = $request->get('search');
 
-        $complaints = Complaint::with('user:id,first_name,last_name,resident_id')
-            ->latest('created_at')
-            ->take(10)
-            ->get();
+        // Build queries based on filters
+        $documentsQuery = DocumentRequest::with('resident:id,first_name,last_name,resident_id');
+        $complaintsQuery = Complaint::with('user:id,first_name,last_name,resident_id');
 
-        $transactions = $documents->concat($complaints)->sortByDesc('created_at')->take(15);
+        // Apply status filter (case-insensitive)
+        if ($status) {
+            $documentsQuery->whereRaw('LOWER(status) = ?', [strtolower($status)]);
+            $complaintsQuery->whereRaw('LOWER(status) = ?', [strtolower($status)]);
+        }
+
+        // Apply search filter
+        if ($search) {
+            $documentsQuery->where(function($q) use ($search) {
+                $q->where('tracking_code', 'like', "%{$search}%")
+                  ->orWhereHas('resident', function($q2) use ($search) {
+                      $q2->where('first_name', 'like', "%{$search}%")
+                         ->orWhere('last_name', 'like', "%{$search}%");
+                  });
+            });
+            $complaintsQuery->where(function($q) use ($search) {
+                $q->where('transaction_no', 'like', "%{$search}%")
+                  ->orWhereHas('user', function($q2) use ($search) {
+                      $q2->where('first_name', 'like', "%{$search}%")
+                         ->orWhere('last_name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        // Apply type filter and fetch results
+        if ($type === 'Document Request') {
+            $documents = $documentsQuery->latest('created_at')->take(15)->get();
+            $transactions = $documents;
+        } elseif ($type === 'Complaint') {
+            $complaints = $complaintsQuery->latest('created_at')->take(15)->get();
+            $transactions = $complaints;
+        } else {
+            // Show both types
+            $documents = $documentsQuery->latest('created_at')->take(10)->get();
+            $complaints = $complaintsQuery->latest('created_at')->take(10)->get();
+            $transactions = $documents->concat($complaints)->sortByDesc('created_at')->take(15);
+        }
         
         return view('admin.dashboard.index', compact(
             'stats', 

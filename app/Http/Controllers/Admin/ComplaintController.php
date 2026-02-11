@@ -22,12 +22,18 @@ class ComplaintController extends Controller
         
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('transaction_no', 'like', '%' . $search . '%')
-                  ->orWhereHas('user', function($q) use ($search) {
-                      $q->where('first_name', 'like', "%{$search}%")
-                        ->orWhere('last_name', 'like', "%{$search}%")
-                        ->orWhere('resident_id', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction_no', 'like', "%{$search}%")
+                  ->orWhereHas('user', function ($uq) use ($search) {
+                      $uq->where('first_name', 'like', "%{$search}%")
+                          ->orWhere('last_name', 'like', "%{$search}%")
+                          ->orWhere('resident_id', 'like', "%{$search}%");
                   });
+            });
+        }
+
+        if ($request->filled('complaint_type')) {
+            $query->where('complaint_type', $request->complaint_type);
         }
         
         if ($request->filled('status')) {
@@ -67,7 +73,7 @@ class ComplaintController extends Controller
 
         $complaint->status = $validated['status'];
 
-        if ($validated['status'] === 'completed') {
+        if ($validated['status'] === 'Completed') {
             $complaint->date_completed = Carbon::now();
         } else {
             $complaint->date_completed = null;

@@ -37,6 +37,9 @@ class DocumentRequested extends Notification
     public function toArray($notifiable)
     {
         return [
+            'type' => 'document',
+            'category' => 'document_requested',
+            'title' => 'Document Requested',
             'message' => "You requested a {$this->documentType}.",
             'tracking_number' => $this->trackingNumber,
             'link' => route('user.document-requests.index'), 

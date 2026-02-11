@@ -38,7 +38,8 @@ class ComplaintStatusUpdated extends Notification
         $status = $this->complaint->status;
 
         return [
-            'type' => 'complaint_status_update',
+            'type' => 'complaint',
+            'category' => 'complaint_status_update',
             'title' => 'Complaint Status Update',
             'message' => "Your complaint {$transactionId} regarding {$this->complaint->complaint_type} is now {$status}.",
             'link' => route('user.complaints.index'),

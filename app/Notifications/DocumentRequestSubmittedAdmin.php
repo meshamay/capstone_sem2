@@ -51,13 +51,24 @@ class DocumentRequestSubmittedAdmin extends Notification
     public function toDatabase(object $notifiable): array
     {
         $transactionId = $this->documentRequest->tracking_number;
-        $user = $this->documentRequest->resident;
+        $user = $this->documentRequest->resident ?? \App\Models\User::find($this->documentRequest->resident_id);
+        $documentType = $this->documentRequest->document_type;
+        
+        // Use date_requested if available, otherwise created_at, otherwise now
+        $date = $this->documentRequest->date_requested ?? $this->documentRequest->created_at ?? now();
+        $dateTime = $date instanceof \Carbon\Carbon ? $date->format('d/m/Y') : \Carbon\Carbon::parse($date)->format('d/m/Y');
+
+        $firstName = $user->first_name ?? 'Unknown';
+        $lastName = $user->last_name ?? 'Resident';
+        $fullName = trim("{$firstName} {$lastName}");
 
         return [
-            'type' => 'document_request_submitted',
+            'type' => 'document',
+            'category' => 'document_request_submitted',
             'title' => 'New Document Request',
-            'message' => "A new document request ({$transactionId}) for {$this->documentRequest->document_type} has been submitted by {$user->first_name} {$user->last_name}.",
-            'link' => url('/documents'), 
+            'message' => "({$fullName}) ({$transactionId}) submitted a Document Request for {$documentType}.",
+            'date_filed' => $dateTime,
+            'link' => url('/admin/documents'), 
             'transaction_id' => $transactionId,
         ];
     }

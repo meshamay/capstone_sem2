@@ -7,40 +7,44 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-    body { }
-    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    body { 
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in { animation: fadeIn 0.5s ease-in-out; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-6 relative">
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-blue-50 via-white to-blue-100">
 
-  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
-       style="background-image: url('https://media.karousell.com/media/photos/products/2025/3/4/lot_for_sale_in_barangay_daang_1741074654_b1a72035');">
-    <div class="absolute inset-0 bg-white/70"></div>
-  </div>
+  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+       style="background-image: url('https://media.karousell.com/media/photos/products/2025/3/4/lot_for_sale_in_barangay_daang_1741074654_b1a72035');"></div>
 
-  <div class="relative z-20 flex flex-col md:flex-row w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-white/20 backdrop-blur-md bg-white/10">
+  <div class="relative z-20 flex flex-col md:flex-row w-full max-w-5xl mx-auto rounded-3xl overflow-hidden shadow-2xl border-2 border-gray-100 bg-white fade-in my-auto">
 
-    <div class="hidden md:flex md:w-1/2 relative">
-      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/a2e3f3195425217.Y3JvcCwyMzAxLDE4MDAsNDUwLDA.jpg"  alt="Left Background" class="absolute inset-0 w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-linear-to-b from-black/70 via-black/50 to-black/60"></div>
-      <div class="relative z-10 p-8 text-center text-white flex flex-col justify-center items-center">
-        <h1 class="text-3xl font-bold mb-3 tracking-wide">Welcome Back!</h1>
-        <p class="text-base opacity-80 leading-relaxed">
-          Sign in to continue accessing seamless document requests and efficient service management.
-        </p>
+    <div class="hidden md:flex md:w-1/2 relative" style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%);">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('{{ asset('images/login.png') }}');"></div>
+      <div class="absolute inset-0 bg-black/10"></div>
+      <div class="relative z-10 p-12 text-white flex flex-col justify-center items-center h-full translate-x-3 translate-y-40">
+        <div class="border-2 border-[#134573] rounded-2xl p-6 bg-white/5 backdrop-blur-sm max-w-sm">
+          <h1 class="text-3xl font-bold mb-3 tracking-tight text-white drop-shadow-lg text-center">Welcome Back!</h1>
+          <p class="text-base leading-relaxed text-center text-white drop-shadow-lg">
+            Sign in to continue accessing seamless document requests and efficient service management.
+          </p>
+        </div>
       </div>
     </div>
 
-    <div class="w-full md:w-1/2 p-8" style="background-color: #F0F2F5;">
-      <h2 class="text-2xl font-bold text-center mb-5 text-gray-900">Login</h2>
+    <div class="w-full md:w-1/2 p-6 sm:p-8 md:p-12 bg-white">
+      <h2 class="text-2xl sm:text-3xl font-bold text-center mb-2 bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">Login</h2>
+      <p class="text-center text-gray-500 text-xs sm:text-sm mb-6 sm:mb-8">Enter your credentials to access your account</p>
 
       @if ($errors->any())
-          <div class="mb-4 rounded-lg bg-red-100 p-4 text-sm text-red-700" role="alert">
-              <ul>
+          <div class="mb-6 rounded-xl bg-red-50 border-l-4 border-red-500 p-4 text-sm text-red-700" role="alert">
+              <div class="font-semibold mb-1">Please correct the following errors:</div>
+              <ul class="list-disc list-inside space-y-1">
                   @foreach ($errors->all() as $error)
                       <li>{{ $error }}</li>
                   @endforeach
@@ -48,49 +52,57 @@
           </div>
       @endif
       @if (session('success'))
-          <div class="mb-4 rounded-lg bg-green-100 p-4 text-sm text-green-700" role="alert">
-              <strong>Success!</strong> {{ session('success') }}
+          <div class="mb-6 rounded-xl bg-green-50 border-l-4 border-green-500 p-4 text-sm text-green-700" role="alert">
+              <strong class="font-semibold">Success!</strong> {{ session('success') }}
           </div>
       @endif
-<form id="loginForm" action="{{ route('login.post') }}" method="POST" class="space-y-4">
+<form id="loginForm" action="{{ route('login.post') }}" method="POST" class="space-y-5">
         @csrf
         <div>
-          <label for="username" class="block text-gray-700 mb-1 font-medium text-sm">Username or Email</label>
+          <label for="username" class="block text-gray-700 mb-2 font-semibold text-sm">Username or Email</label>
           <input type="text" id="username" name="username" placeholder="Enter your username or email" required
-            class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-[#00000080]
-                   focus:outline-none focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition duration-150" />
+            class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 text-gray-700 bg-gray-50
+                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200" />
         </div>
 
             <div>
-          <label for="password" class="block text-gray-700 mb-1 font-medium text-sm">Password</label>
+          <label for="password" class="block text-gray-700 mb-2 font-semibold text-sm">Password</label>
           <div class="relative">
             <input type="password" id="password" name="password" placeholder="••••••••" required
-                   class="w-full border border-gray-300 rounded-xl px-3 py-2.5 pr-10 text-[#00000080]
-                      focus:outline-none focus:ring-4 focus:ring-blue-200 focus:border-blue-500 transition duration-150" />
+                   class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 text-gray-700 bg-gray-50
+                      focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200" />
             <button type="button" id="togglePassword"
-            class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 transition">
-            👁
+            class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+            <svg id="eyeOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
             </button>
           </div>
         </div>
 
         <button type="submit"
-          class="w-full py-2.5 rounded-xl font-semibold shadow-md hover:bg-blue-700
-                 focus:outline-none focus:ring-4 focus:ring-blue-300 transition transform hover:scale-[1.02] active:scale-[0.98]"
-          style="background-color: #A2C4D9C7; color: #000000;">
+          class="w-full py-3 rounded-xl font-semibold shadow-lg text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800
+                 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]">
           Sign In
         </button>
 
-        <p class="text-center text-[#00000080] text-sm mt-4 pt-3 border-t border-gray-200">
-          Don’t have an account?
-          <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-600 font-semibold hover:underline transition duration-150">
+        <p class="text-center text-gray-600 text-sm mt-6 pt-5 border-t-2 border-gray-100">
+          Don't have an account?
+          <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-700 font-semibold hover:underline transition duration-150">
             Create one
           </a>
         </p>
 
         <p class="text-center mt-3 text-sm">
-          <a href="{{ url('/') }}" class="text-[#00000080] hover:text-gray-900 hover:underline transition duration-150">
-            &larr; Back to Home
+          <a href="{{ url('/') }}" class="text-gray-500 hover:text-gray-700 hover:underline transition duration-150 flex items-center justify-center gap-1">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Home
           </a>
         </p>
       </form>
@@ -100,11 +112,20 @@
   <script>
     const togglePassword = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('password');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
 
     togglePassword.addEventListener('click', () => {
       const type = passwordInput.type === 'password' ? 'text' : 'password';
       passwordInput.type = type;
-      togglePassword.textContent = type === 'password' ? '👁' : '🙈';
+      
+      if (type === 'password') {
+        eyeOpen.classList.remove('hidden');
+        eyeClosed.classList.add('hidden');
+      } else {
+        eyeOpen.classList.add('hidden');
+        eyeClosed.classList.remove('hidden');
+      }
     });
   </script>
 

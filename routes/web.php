@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ComplaintController as AdminComplaintController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\BrgyOfficialsController;
+use App\Http\Controllers\Admin\AdminProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -117,7 +118,7 @@ Route::middleware(['auth'])->group(function () {
 // ========================================================================
 // 5. ADMIN ROUTES
 // ========================================================================
-Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth:admin', 'check.admin'])->prefix('admin')->name('admin.')->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -126,6 +127,7 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     Route::get('/users', [ResidentManagementController::class, 'index'])->name('users.index');
     Route::get('/users/{user}', [ResidentManagementController::class, 'show'])->name('users.show');
     Route::put('/users/{user}/accept', [ResidentManagementController::class, 'accept'])->name('users.accept');
+    Route::put('/users/{user}/reject', [ResidentManagementController::class, 'reject'])->name('users.reject');
     Route::put('/users/{user}/archive', [ResidentManagementController::class, 'archive'])->name('users.archive');
     Route::delete('/users/{user}', [ResidentManagementController::class, 'destroy'])->name('users.destroy');
 
@@ -141,7 +143,7 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
     Route::resource('complaints', AdminComplaintController::class)->only(['index', 'show', 'update']);
 
     // --- STAFFS ---
-    Route::resource('staffs', StaffController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('staffs', StaffController::class)->only(['index', 'create', 'store', 'show', 'update']);
 
     // --- BARANGAY OFFICIALS ---
     Route::resource('brgy-officials', BrgyOfficialsController::class, ['names' => 'brgyOfficials'])->only(['index', 'store', 'update', 'destroy']);
@@ -152,4 +154,12 @@ Route::middleware(['auth', 'check.admin'])->prefix('admin')->name('admin.')->gro
 
     // --- AUDIT LOGS ---
     Route::get('/auditlogs', [App\Http\Controllers\Admin\AuditLogController::class, 'index'])->name('auditlogs.index');
+
+    // --- ADMIN PROFILE ---
+    Route::get('/profile', [AdminProfileController::class, 'index'])->name('profile');
+    Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+
+    // --- ADMIN NOTIFICATION API ENDPOINTS ---
+    Route::get('/api/notifications', [NotificationController::class, 'index'])->name('api.notifications.index');
+    Route::patch('/api/notifications/{id}', [NotificationController::class, 'markAsRead'])->name('api.notifications.markAsRead');
 });

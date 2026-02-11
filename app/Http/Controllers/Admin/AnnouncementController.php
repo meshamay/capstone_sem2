@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -12,9 +13,41 @@ class AnnouncementController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $announcements = Announcement::latest()->paginate(10);
+        $statusFilter = $request->query('status');
+        $dateFilter = $request->query('date');
+
+        $query = Announcement::query();
+
+        if ($dateFilter) {
+            $date = Carbon::parse($dateFilter)->startOfDay();
+            $query->whereDate('start_date', '<=', $date)
+                  ->where(function ($q) use ($date) {
+                      $q->whereDate('end_date', '>=', $date)
+                        ->orWhereNull('end_date');
+                  });
+        }
+
+        if ($statusFilter) {
+            $today = Carbon::today();
+            switch (strtolower($statusFilter)) {
+                case 'ongoing':
+                    $query->ongoing();
+                    break;
+                case 'ended':
+                    $query->ended();
+                    break;
+                case 'upcoming':
+                    $query->where('start_date', '>', $today)->where('status', '!=', 'inactive');
+                    break;
+                case 'inactive':
+                    $query->where('status', 'inactive');
+                    break;
+            }
+        }
+
+        $announcements = $query->latest()->paginate(10)->appends($request->query());
         $totalAnnouncements = Announcement::count();
         $ongoingCount = Announcement::ongoing()->count();
         $endedCount = Announcement::ended()->count();
@@ -23,7 +56,9 @@ class AnnouncementController extends Controller
             'announcements',
             'totalAnnouncements',
             'ongoingCount',
-            'endedCount'
+            'endedCount',
+            'statusFilter',
+            'dateFilter'
         ));
     }
 

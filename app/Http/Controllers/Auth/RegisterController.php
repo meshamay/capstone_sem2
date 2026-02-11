@@ -36,15 +36,17 @@ class RegisterController extends Controller
             'civil_status'   => 'required|string',
             'dob'            => 'required|date',
             'place_of_birth' => 'required|string',
-            'photo'          => 'required|image|max:5120', // 5MB Limit
+            'photo'          => 'required|image|max:2048', // 2MB Limit (PHP upload_max_filesize limit)
 
             'contact_number' => 'required|string|max:15',
             'email'          => 'nullable|email|unique:users,email',
             'address'        => 'required|string|max:255',
+            'barangay'       => 'required|string|max:255',
+            'city_municipality' => 'nullable|string|max:255',
             'username'       => 'required|string|unique:users,username',
             'password'       => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
-            'id_front'       => 'required|image|max:5120',
-            'id_back'        => 'required|image|max:5120',
+            'id_front'       => 'required|image|max:2048',
+            'id_back'        => 'required|image|max:2048',
             'agree'          => 'required|accepted',
         ]);
 
@@ -98,7 +100,7 @@ class RegisterController extends Controller
             $data = $request->only([
                 'first_name', 'last_name', 'middle_name', 'suffix', 'gender', 'age', 
                 'civil_status', 'citizenship', 'place_of_birth', 'contact_number', 
-                'email', 'address', 'username'
+                'email', 'address', 'barangay', 'city_municipality', 'username'
             ]);
 
             $data['middle_name'] = $request->filled('middle_name') ? $request->middle_name : null;

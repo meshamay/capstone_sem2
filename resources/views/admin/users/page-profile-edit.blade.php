@@ -29,7 +29,7 @@
 
 
 <!-- TOP NAVBAR -->
-<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow bg-[#134573CC] text-white shadow-md z-30 flex items-center justify-between px-6">
+<nav id="top-navbar" class="fixed top-0 left-0 w-full h-20 font-barlow text-white shadow-lg z-30 flex items-center justify-between px-6 border-b border-white/10" style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%);">
 
 
 
@@ -38,7 +38,7 @@
 
         <!-- LOGOS SIDE BY SIDE (NO OVERLAP) -->
         <div class="flex items-center space-x-3">
-        <label for="sidebar-toggle" class="cursor-pointer md:hidden">
+        <label for="sidebar-toggle" class="cursor-pointer md:hidden p-2 rounded-lg hover:bg-white/10 transition duration-200">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -63,10 +63,10 @@
  <div class="flex items-center space-x-5">
 <div x-data="{ open: false }" class="relative">
   <!-- Bell Icon Button -->
-  <button @click="open = !open" class="relative p-2 rounded-full hover:bg-gray-100">
+  <button @click="open = !open" class="relative p-2 rounded-lg hover:bg-white/10 transition duration-200">
     <!-- Bell Icon -->
     <svg xmlns="http://www.w3.org/2000/svg"
-         class="h-6 w-6 text-white-700"
+         class="h-6 w-6 text-white"
          fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
         d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002

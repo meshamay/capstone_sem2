@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class StaffController extends Controller
@@ -26,9 +27,31 @@ class StaffController extends Controller
     /**
      * Display a listing of admin staff.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $staff = User::where('user_type', 'admin')->get();
+        $query = User::where('user_type', 'admin');
+
+        if ($request->filled('search')) {
+            $term = $request->string('search');
+            $query->where(function ($q) use ($term) {
+                $q->where('username', 'like', "%{$term}%")
+                  ->orWhere('email', 'like', "%{$term}%")
+                  ->orWhere('first_name', 'like', "%{$term}%")
+                  ->orWhere('last_name', 'like', "%{$term}%")
+                  ->orWhere('resident_id', 'like', "%{$term}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $status = $request->string('status');
+            if ($status === 'Active') {
+                $query->whereIn(DB::raw('LOWER(status)'), ['approved', 'active']);
+            } elseif ($status === 'Inactive') {
+                $query->whereIn(DB::raw('LOWER(status)'), ['inactive', 'archived', 'reject', 'blocked', 'disabled', 'pending']);
+            }
+        }
+
+        $staff = $query->orderBy('last_name')->get();
         return view('admin.staffs.index', compact('staff'));
     }
 
@@ -45,7 +68,24 @@ class StaffController extends Controller
      */
     public function show(User $staff)
     {
-        return view('admin.staffs.show', compact('staff'));
+        try {
+            // Always return JSON for API endpoint
+            return response()->json([
+                'id' => $staff->id,
+                'first_name' => $staff->first_name,
+                'last_name' => $staff->last_name,
+                'username' => $staff->username,
+                'email' => $staff->email,
+                'role' => $staff->role,
+                'status' => $staff->status,
+                'created_at' => $staff->created_at,
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Staff member not found',
+                'message' => $e->getMessage()
+            ], 404);
+        }
     }
     public function store(Request $request)
     {
@@ -60,7 +100,26 @@ class StaffController extends Controller
             'role' => 'required|in:admin,superadmin',
         ]);
 
+        // Generate unique resident_id
+        $maxNumber = 0;
+        $existingIds = User::withTrashed()
+            ->where('resident_id', 'like', 'RS-%')
+            ->pluck('resident_id');
+
+        foreach ($existingIds as $id) {
+            $numberPart = substr($id, 3);
+            if (ctype_digit($numberPart)) {
+                $currentNumber = (int) $numberPart;
+                if ($currentNumber > $maxNumber) {
+                    $maxNumber = $currentNumber;
+                }
+            }
+        }
+        $nextNumber = $maxNumber + 1;
+        $residentId = 'RS-' . str_pad($nextNumber, 5, '0', STR_PAD_LEFT);
+
         User::create([
+            'resident_id' => $residentId,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'middle_name' => $request->middle_name,
@@ -68,6 +127,7 @@ class StaffController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'plain_password' => $request->password,
             'user_type' => 'admin',
             'role' => $request->role,
             'status' => 'approved',
@@ -81,5 +141,42 @@ class StaffController extends Controller
         ]);
 
         return redirect()->route('admin.staffs.index')->with('success', 'Admin staff created successfully.');
+    }
+
+    /**
+     * Update the specified staff member's status.
+     */
+    public function update(Request $request, User $staff)
+    {
+        $request->validate([
+            'last_name' => 'nullable|string|max:255',
+            'first_name' => 'nullable|string|max:255',
+            'username' => 'nullable|string|max:255|unique:users,username,' . $staff->id,
+            'password' => 'nullable|string|min:8',
+        ]);
+
+        try {
+            $updateData = [];
+
+            if ($request->filled('last_name')) {
+                $updateData['last_name'] = $request->last_name;
+            }
+            if ($request->filled('first_name')) {
+                $updateData['first_name'] = $request->first_name;
+            }
+            if ($request->filled('username')) {
+                $updateData['username'] = $request->username;
+            }
+            if ($request->filled('password')) {
+                $updateData['password'] = Hash::make($request->password);
+                $updateData['plain_password'] = $request->password;
+            }
+
+            $staff->update($updateData);
+
+            return redirect()->route('admin.staffs.index')->with('success', 'Staff member updated successfully.');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.staffs.index')->with('error', 'Failed to update staff member: ' . $e->getMessage());
+        }
     }
 }

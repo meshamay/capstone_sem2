@@ -26,6 +26,8 @@ class AuthController extends Controller
             'id_front' => 'required|image|max:5120',
             'id_back' => 'required|image|max:5120',
             'address' => 'required|string',
+            'barangay' => 'required|string|max:255',
+            'city_municipality' => 'nullable|string|max:255',
             'username' => 'required|string|unique:users',
             'password' => 'required|string|min:8|confirmed',
             'agree' => 'required',
@@ -41,7 +43,10 @@ class AuthController extends Controller
             'contact_number' => $request->contact_number, 'email' => $request->email,
             'id_front_path' => $request->file('id_front')->store('user_ids', 'public'),
             'id_back_path' => $request->file('id_back')->store('user_ids', 'public'),
-            'address' => $request->address, 'username' => $request->username,
+            'address' => $request->address,
+            'barangay' => $request->barangay,
+            'city_municipality' => $request->city_municipality,
+            'username' => $request->username,
             'password' => Hash::make($request->password),
         ]);
 

@@ -9,7 +9,12 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $user = Auth::user();
+        // Try admin guard first, then web guard
+        $user = Auth::guard('admin')->user() ?? Auth::guard('web')->user();
+        
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
 
         return response()->json([
             'unread' => $user->unreadNotifications,
@@ -20,7 +25,14 @@ class NotificationController extends Controller
 
     public function markAsRead($id)
     {
-        $notification = Auth::user()->notifications()->findOrFail($id);
+        // Try admin guard first, then web guard
+        $user = Auth::guard('admin')->user() ?? Auth::guard('web')->user();
+        
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
+
+        $notification = $user->notifications()->findOrFail($id);
         $notification->markAsRead();
         
         return response()->json(['success' => true]);

@@ -4,163 +4,226 @@
 @section('content')
 
 
-<main class="fflex-1 p-11 fixed top-[60px] left-[220px] 
-    w-[calc(100vw-200px)] h-[calc(100vh-60px)] 
-    overflow-hidden bg-gray-100" > 
-  <h1 class="text-3xl font-bold mb-6">STAFFS</h1>
+<style>
+    /* Full-screen backdrop shared by all modals - only blur content, not navbar/sidebar */
+    #modal-backdrop {
+        position: fixed;
+        top: 80px;
+        left: 240px;
+        width: calc(100vw - 240px);
+        height: calc(100vh - 80px);
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        z-index: 110;
+        pointer-events: auto;
+    }
+
+    /* Keep modal content crisp above the blur */
+    .modal-container {
+        filter: none !important;
+        pointer-events: auto;
+        z-index: 120;
+    }
+</style>
 
 
-    <div class="flex justify-between items-center mb-6">
-        <div class="flex items-center space-x-4">
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-                <input type="text" placeholder="Search..." class="w-96 h-8 border border-gray-300 rounded-lg pl-10 pr-3 text-sm focus:outline-none" />
-            </div>
+<main class="flex-1 p-8 fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
+	<div class="flex items-center justify-between mb-8">
+		<div>
+			<h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">STAFF MANAGEMENT</h1>
+			<p class="text-gray-500 text-sm mt-1">Manage and organize barangay staff members.</p>
+		</div>
+	</div>
+
+	{{-- Search and Filter --}}
+	<div class="flex justify-between items-center mb-6 gap-4">
+		<form method="GET" action="{{ route('admin.staffs.index') }}" class="flex items-center gap-3 flex-1">
+			<div class="relative w-full max-w-md">
+				<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+					<svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+					</svg>
+				</div>
+				<input type="text" name="search" value="{{ request('search') }}" placeholder="Search staff..." class="w-full h-10 border border-gray-200 rounded-lg pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition" />
+			</div>
+
+			<div class="flex gap-2 w-fit">
+				<select name="status" onchange="this.form.submit()" class="h-10 px-4 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition bg-white w-32">
+					<option value="" disabled {{ request('status') ? '' : 'selected' }}>Status</option>
+					<option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>Active</option>
+					<option value="Inactive" {{ request('status') == 'Inactive' ? 'selected' : '' }}>Inactive</option>
+				</select>
+			</div>
+		</form>
+
+	<button onclick="openModal('addStaffModal')" class="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105">
+		<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+			<path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+		</svg>
+		<span class="text-sm">Add Staff</span>
+	</button>
+	</div>
 
 
-            <select class="h-8 px-3 text-sm focus:outline-none">
-                <option>STATUS</option>
-                <option>Active</option>
-                <option>Inactive</option>
-            </select>
-        </div>
-
-
-        <button onclick="openModal('addStaffModal')" class="flex items-center space-x-2 bg-[#A2C4D9C7] font-semibold px-2 py-1 rounded-lg shadow-sm hover:bg-[#C1D2E1] transition">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-            </svg>
-            <span>ADD STAFF</span>
-        </button>
-    </div>
-
-
-    <div class="bg-white shadow-md rounded-lg overflow-hidden">
-        <table class="table table-zebra w-full">
-            <thead class="bg-[#134573] text-white">
-                <tr class="text-sm whitespace-nowrap">
-                    <th class="py-2 px-5 border-b border-gray-200">STAFF ID NO.</th>
-                    <th class="py-2 px-5 border-b border-gray-200">LAST NAME</th>
-                    <th class="py-2 px-5 border-b border-gray-200">FIRST NAME</th>
-                    <th class="py-2 px-5 border-b border-gray-200">ROLE</th>
-                    <th class="py-2 px-5 border-b border-gray-200">DATE REGISTERED</th>
-                    <th class="py-2 px-5 border-b border-gray-200">STATUS</th>
-                    <th class="py-2 px-5 border-b border-gray-200 text-center">ACTION</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($staff as $member)
-                <tr class="text-sm whitespace-nowrap">
-                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->username }}</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->last_name }}</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->first_name }}</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ ucfirst($member->role) }}</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">{{ $member->created_at->format('d/m/Y') }}</td>
-                    <td class="py-2 px-5 text-center border-b border-gray-200">
-                        <span class="bg-green-200 text-green-800 text-xs font-semibold px-3 py-1 rounded-full w-20 h-6 inline-flex items-center justify-center">{{ ucfirst($member->status) }}</span>
-                    </td>
-                    <td class="py-2 px-5 border-b border-gray-200">
-                        <div class="flex justify-center items-center gap-2">
+	{{-- Table --}}
+	<div class="bg-white shadow-xl rounded-xl overflow-hidden h-[calc(100vh-380px)] overflow-y-auto border border-gray-100">
+		<table class="w-full text-sm">
+			<thead style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%); color: white; position: sticky; top: 0; z-index: 10;" class="shadow-sm">
+				<tr class="text-xs font-semibold uppercase tracking-widest text-center">
+					<th class="py-5 px-6">Staff ID</th>
+					<th class="py-5 px-6">Last Name</th>
+					<th class="py-5 px-6">First Name</th>
+					<th class="py-5 px-6">Role</th>
+					<th class="py-5 px-6">Date Registered</th>
+					<th class="py-5 px-6">Status</th>
+					<th class="py-5 px-6">Action</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-gray-100">
+				@forelse($staff as $member)
+				<tr class="hover:bg-blue-50/70 transition-colors duration-150 ease-in-out text-center">
+					<td class="py-5 px-6 font-semibold text-gray-900">{{ $member->resident_id ?? 'N/A' }}</td>
+					<td class="py-5 px-6 text-gray-700">{{ $member->last_name }}</td>
+					<td class="py-5 px-6 text-gray-700">{{ $member->first_name }}</td>
+					<td class="py-5 px-6 text-gray-600">{{ ucfirst($member->role) }}</td>
+					<td class="py-5 px-6 text-gray-600 text-sm">{{ $member->created_at->format('d/m/Y') }}</td>
+					<td class="py-5 px-6">
+						@php
+						    $statusRaw = strtolower($member->status ?? '');
+						    $isActive = in_array($statusRaw, ['approved','active']);
+						    $badge = $isActive ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-gray-100 text-gray-800 border border-gray-300';
+						    $label = $isActive ? 'Active' : 'Inactive';
+						@endphp
+						<span class="{{ $badge }} text-xs font-bold px-3 py-2 rounded-full inline-block shadow-sm">{{ $label }}</span>
+					</td>
+					<td class="py-5 px-6 text-center">
+						<div class="flex items-center justify-center gap-2">
                             <div class="relative group">
-                                <button onclick="openModal('viewStaffModal')" class="w-7 h-7 flex items-center justify-center rounded hover:bg-blue-100 transition">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6 fill-blue-600">
-                                        <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z" />
-                                        <circle cx="12" cy="12" r="4" fill="white" />
-                                        <circle cx="12" cy="12" r="2" fill="#1d72f1ff" />
+                                    <button
+                                        type="button"
+                                        onclick="viewStaff(this)"
+                                        data-last-name="{{ $member->last_name }}"
+                                        data-first-name="{{ $member->first_name }}"
+                                        data-username="{{ $member->username }}"
+                                        data-password="{{ $member->plain_password }}"
+                                        data-password-hash="{{ $member->password }}"
+                                        data-date-created="{{ $member->created_at->format('d/m/Y') }}"
+                                        class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-blue-50 transition-all duration-200 hover:shadow-md">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">View</span>
+                                <span class="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-50">View Staff</span>
                             </div>
                             <div class="relative group">
-                                <button onclick="openModal('editStaffModal')" class="w-7 h-7 flex items-center justify-center rounded hover:bg-gray-200 transition text-gray-500 hover:text-gray-800">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
-                                        <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+                                <button onclick="editStaff('{{ $member->id }}','{{ $member->last_name }}','{{ $member->first_name }}','{{ $member->username }}','{{ $member->created_at->format('d/m/Y') }}')" class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-gray-50 transition-all duration-200 hover:shadow-md text-gray-600 hover:text-gray-800">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">Edit</span>
+                                <span class="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-50">Edit Staff</span>
                             </div>
                             <div class="relative group">
-                                <button onclick="openModal('deleteModal')" class="w-7 h-7 flex items-center justify-center rounded hover:bg-red-100 transition text-red-500 hover:text-red-800">
-                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm4 0a1 1 0 012 0v6a1 1 0 11-2 0V8z" clip-rule="evenodd" />
+                                <button onclick="openModal('deleteModal')" class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-red-50 transition-all duration-200 hover:shadow-md text-red-600 hover:text-red-700">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                     </svg>
                                 </button>
-                                <span class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-800 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity">Delete</span>
+                                <span class="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-white bg-gray-900 rounded whitespace-nowrap opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 z-50">Delete Staff</span>
                             </div>
                         </div>
                     </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="7" class="py-4 px-5 text-center border-b border-gray-200">No staff members found.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-
+				</tr>
+				@empty
+				<tr>
+					<td colspan="7" class="py-6 px-5 text-center text-gray-500">No staff members found.</td>
+				</tr>
+				@endforelse
+			</tbody>
+		</table>
+	</div>
 
 </main>
 
+{{-- Shared Backdrop for All Modals --}}
+<div id="modal-backdrop" class="hidden"></div>
+
 
 <!-- ADD STAFF MODAL -->
-<div id="addStaffModal" class="hidden fixed top-[80px] left-[240px] right-0 bottom-0 bg-black/40 flex items-center justify-center z-50">
-    <div class="bg-gray-100 w-[600px] rounded-xl shadow-2xl overflow-hidden">
-        <div class="bg-[#134573CC] px-3 py-3 flex items-center gap-3">
-            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Seal" class="w-12 h-12 rounded-full object-cover">
-            <h2 class="text-white font-semibold text-lg tracking-wide font-['Barlow_Semi_Condensed']">Barangay Daang Bakal</h2>
+<div id="addStaffModal" class="modal-container hidden fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] flex items-center justify-center z-[120]">
+    <div class="bg-white w-[700px] rounded-3xl shadow-2xl overflow-hidden border-2 border-gray-100">
+        <div class="px-6 py-4 flex items-center gap-3" style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%);">
+            <h2 class="text-white font-bold text-xl tracking-wide font-['Barlow_Semi_Condensed']">Add New Staff</h2>
         </div>
         <div class="p-8">
             <form action="{{ route('admin.staffs.store') }}" method="POST" novalidate>
                 @csrf
-                <div class="grid grid-cols-2 gap-5 mb-4">
+                <div class="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Last Name:</label>
-                        <input type="text" name="last_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name:</label>
+                        <input type="text" name="last_name" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">First Name:</label>
-                        <input type="text" name="first_name" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-5 mb-4">
-                    <div>
-                        <label class="block text-sm font-medium text-black mb-1">User Name:</label>
-                        <input type="text" name="username" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-black mb-1">Email:</label>
-                        <input type="email" name="email" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">First Name:</label>
+                        <input type="text" name="first_name" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-5 mb-4">
+                <div class="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Password:</label>
-                        <input type="password" name="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">User Name:</label>
+                        <input type="text" name="username" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Confirm Password:</label>
-                        <input type="password" name="password_confirmation" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Email:</label>
+                        <input type="email" name="email" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-5 mb-8">
+                <div class="grid grid-cols-2 gap-4 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Role:</label>
-                        <select name="role" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white" required>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Password:</label>
+                        <div class="relative">
+                            <input type="password" id="addPassword" name="password" class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200" required>
+                            <button type="button" onclick="togglePasswordVisibility('addPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+                                <svg id="addPassword-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="addPassword-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password:</label>
+                        <div class="relative">
+                            <input type="password" id="addPasswordConfirmation" name="password_confirmation" class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200" required>
+                            <button type="button" onclick="togglePasswordVisibility('addPasswordConfirmation')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+                                <svg id="addPasswordConfirmation-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="addPasswordConfirmation-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Role:</label>
+                        <select name="role" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
                             <option value="admin">Admin</option>
                             <option value="superadmin">Super Admin</option>
                         </select>
                     </div>
-                    <div></div>
                 </div>
                 <div class="flex justify-end gap-3">
-                    <button type="button" onclick="closeModal('addStaffModal')" class="bg-[#A2C4D9C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm transition shadow-sm">CANCEL</button>
-                    <button type="submit" class="bg-[#239549C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm transition shadow-sm">ADD</button>
+                    <button type="button" onclick="closeModal('addStaffModal')" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-semibold transition-all duration-200 border border-gray-300 hover:shadow-md">CANCEL</button>
+                    <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 hover:shadow-lg transform hover:scale-105">ADD</button>
                 </div>
             </form>
         </div>
@@ -169,42 +232,51 @@
 
 
 <!-- VIEW STAFF MODAL -->
-<div id="viewStaffModal" class="hidden fixed top-[80px] left-[240px] right-0 bottom-0 bg-black/40 flex items-center justify-center z-50">
-    <div class="bg-gray-100 w-[600px] rounded-xl shadow-2xl overflow-hidden">
-        <div class="bg-[#134573CC] px-3 py-3 flex items-center gap-3">
-            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Seal" class="w-12 h-12 rounded-full object-cover">
-            <h2 class="text-white font-semibold text-lg tracking-wide font-['Barlow_Semi_Condensed']">Barangay Daang Bakal</h2>
+<div id="viewStaffModal" class="modal-container hidden fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] flex items-center justify-center z-[120]">
+    <div class="bg-white w-[650px] rounded-3xl shadow-2xl overflow-hidden border-2 border-gray-100">
+        <div class="px-6 py-4 flex items-center gap-3" style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%);">
+            <h2 class="text-white font-bold text-xl tracking-wide font-['Barlow_Semi_Condensed']">Staff Details</h2>
         </div>
         <div class="p-8">
             <div class="grid grid-cols-2 gap-5 mb-4">
                 <div>
-                    <label class="block text-sm font-medium text-black mb-1">Last Name:</label>
-                    <input type="text" value="Bassig" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name:</label>
+                    <input type="text" id="viewLastName" readonly class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-black mb-1">First Name:</label>
-                    <input type="text" value="Richard" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">First Name:</label>
+                    <input type="text" id="viewFirstName" readonly class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700">
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-5 mb-4">
                 <div>
-                    <label class="block text-sm font-medium text-black mb-1">User Name:</label>
-                    <input type="text" value="richiebassig" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">User Name:</label>
+                    <input type="text" id="viewUsername" readonly class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-black mb-1">Password:</label>
-                    <input type="password" value="kaprichie123" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Password:</label>
+                    <div class="relative">
+                        <input type="password" id="viewPassword" readonly class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200" value="••••••••">
+                        <button type="button" onclick="togglePasswordVisibility('viewPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+                            <svg id="viewPassword-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <svg id="viewPassword-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-5 mb-8">
                 <div>
-                    <label class="block text-sm font-medium text-black mb-1">Date Created:</label>
-                    <input type="text" value="20/11/2025" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Date Created:</label>
+                    <input type="text" id="viewDateCreated" readonly class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700">
                 </div>
-                <div></div>
             </div>
-            <div class="flex justify-end gap-3">
-                <button type="button" onclick="closeModal('viewStaffModal')" class="bg-[#A2C4D9C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm">CLOSE</button>
+            <div class="flex justify-end gap-3 mt-6">
+                <button type="button" onclick="closeModal('viewStaffModal')" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-semibold transition-all duration-200 border border-gray-300 hover:shadow-md">Close</button>
             </div>
         </div>
     </div>
@@ -212,54 +284,72 @@
 
 
 <!-- EDIT STAFF MODAL -->
-<div id="editStaffModal" class="hidden fixed top-[80px] left-[240px] right-0 bottom-0 bg-black/40 flex items-center justify-center z-50">
-    <div class="bg-gray-100 w-[600px] rounded-xl shadow-2xl overflow-hidden">
-        <div class="bg-[#134573CC] px-3 py-3 flex items-center gap-3">
-            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Barangay Seal" class="w-12 h-12 rounded-full object-cover">
-            <h2 class="text-white font-semibold text-lg tracking-wide font-['Barlow_Semi_Condensed']">Barangay Daang Bakal</h2>
+<div id="editStaffModal" class="modal-container hidden fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] flex items-center justify-center z-[120]">
+    <div class="bg-white w-[650px] rounded-3xl shadow-2xl overflow-hidden border-2 border-gray-100">
+        <div class="px-6 py-4 flex items-center gap-3" style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%);">
+            <h2 class="text-white font-bold text-xl tracking-wide font-['Barlow_Semi_Condensed']">Edit Staff Member</h2>
         </div>
         <div class="p-8">
-            <form action="" method="POST" novalidate>
+            <form id="editStaffForm" action="" method="POST" novalidate>
                 @csrf
                 @method('PUT')
                 <div class="grid grid-cols-2 gap-5 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Last Name:</label>
-                        <input type="text" value="Bassig" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-black font-small">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name:</label>
+                        <input type="text" id="editLastName" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">First Name:</label>
-                        <input type="text" value="Richard" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-black font-small">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">First Name:</label>
+                        <input type="text" id="editFirstName" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                     </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">User Name:</label>
+                    <input type="text" id="editUsername" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                 </div>
                 <div class="grid grid-cols-2 gap-5 mb-4">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">User Name:</label>
-                        <input type="text" value="richiebassig" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-black font-small">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Password:</label>
+                        <div class="relative">
+                            <input type="password" id="editPassword" placeholder="Leave blank to keep current" class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200">
+                            <button type="button" onclick="togglePasswordVisibility('editPassword')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+                                <svg id="editPassword-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="editPassword-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password:</label>
+                        <div class="relative">
+                            <input type="password" id="editPasswordConfirm" placeholder="Confirm new password" class="w-full border-2 border-gray-300 rounded-xl px-4 py-3 pr-12 bg-gray-50 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200">
+                            <button type="button" onclick="togglePasswordVisibility('editPasswordConfirm')" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-blue-600 transition duration-200 p-1">
+                                <svg id="editPasswordConfirm-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                <svg id="editPasswordConfirm-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-5 mb-4">
+                <div class="grid grid-cols-2 gap-5 mb-6">
                     <div>
-                        <label class="block text-sm font-medium text-black mb-1">Password:</label>
-                        <input type="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-black mb-1">Confirm Password:</label>
-                        <input type="password" class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-5 mb-8">
-                    <div>
-                        <label class="block text-sm font-medium text-black mb-1">Date Created:</label>
-                        <input type="text" value="20/11/2025" readonly class="h-10 w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none bg-white text-gray-500">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Date Created:</label>
+                        <input type="text" id="editDateCreated" readonly class="w-full rounded-lg border border-gray-300 px-3 py-2.5 bg-gray-50 text-gray-700">
                     </div>
                     <div></div>
                 </div>
 
-
-                <div class="flex justify-end gap-3">
-                    <button type="button" onclick="closeModal('editStaffModal')" class="bg-[#A2C4D9C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm transition shadow-sm">CANCEL</button>
-                    <button type="submit" class="bg-[#239549C7] text-black font-semibold py-1.5 px-3 rounded-lg text-sm transition shadow-sm">SAVE CHANGES</button>
+                <div class="flex justify-end gap-4 mt-6">
+                    <button type="button" onclick="closeModal('editStaffModal')" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-semibold transition-all duration-200 border border-gray-300 hover:shadow-md">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 hover:shadow-lg transform hover:scale-105">Save Changes</button>
                 </div>
             </form>
         </div>
@@ -268,36 +358,123 @@
 
 
 <!-- DELETE STAFF MODAL -->
-<div id="deleteModal" class="hidden fixed top-[80px] left-[240px] right-0 bottom-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-gray-100 w-[480px] rounded-2xl shadow-xl p-10 text-center">
-        <h2 class="font-extrabold text-xl mb-3 text-black tracking-wide">Are you sure you want to delete <br> this Staff?</h2>
-        <br>
-        <p class="text-sm text-black leading-relaxed mb-5">This action cannot be undone.</p>
+<div id="deleteModal" class="modal-container hidden fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] flex items-center justify-center z-[120]">
+    <div class="bg-white w-[520px] rounded-3xl shadow-2xl p-10 text-center border-2 border-gray-100 transform transition-all">
+        
+        <!-- Icon Badge -->
+        <div class="flex justify-center mb-6">
+            <div class="w-24 h-24 rounded-full bg-gradient-to-br from-red-50 to-red-100 border-4 border-red-500 flex items-center justify-center shadow-lg">
+                <svg class="w-12 h-12 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Title -->
+        <h2 class="font-bold text-2xl mb-4 text-gray-800 tracking-tight">Delete Staff Member</h2>
+        
+        <!-- Description -->
+        <div class="bg-red-50 rounded-xl p-4 mb-6 border border-red-200">
+            <p class="text-sm text-gray-700 leading-relaxed">
+                Are you sure you want to delete this staff member? This action cannot be undone and will permanently remove their account.
+            </p>
+        </div>
 
-
-        <div class="flex justify-center gap-5">
-            <button onclick="closeModal('deleteModal')" class="mt-4 bg-[#A2C4D9CC] px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">CANCEL</button>
-            <button onclick="confirmDelete()" class="mt-4 bg-[#F01136E6] px-6 py-1 rounded-2xl text-sm font-semibold text-black transition">DELETE</button>
+        <div class="flex justify-center gap-4 mt-6">
+            <button onclick="closeModal('deleteModal')" class="px-8 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-semibold transition-all duration-200 hover:shadow-md border border-gray-300">Cancel</button>
+            <button onclick="confirmDelete()" class="px-8 py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 hover:shadow-lg transform hover:scale-105">Delete Staff</button>
         </div>
     </div>
 </div>
 
 
 <script>
-    function openModal(modalId) {
-        document.getElementById(modalId)?.classList.remove('hidden');
-        document.getElementById('main-content')?.classList.add('blur-sm');
+    const backdrop = document.getElementById('modal-backdrop');
+    if (backdrop && backdrop.parentElement !== document.body) {
+        document.body.appendChild(backdrop);
     }
 
+    function showBackdrop() {
+        if (backdrop) backdrop.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideBackdrop() {
+        if (backdrop) backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) {
+            console.warn('Modal not found:', modalId);
+            return;
+        }
+        modal.classList.remove('hidden');
+        showBackdrop();
+    }
 
     function closeModal(modalId) {
-        document.getElementById(modalId)?.classList.add('hidden');
-        document.getElementById('main-content')?.classList.remove('blur-sm');
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.add('hidden');
+        hideBackdrop();
     }
 
+    function viewStaff(button) {
+        const lastName = button?.dataset?.lastName || 'N/A';
+        const firstName = button?.dataset?.firstName || 'N/A';
+        const username = button?.dataset?.username || 'N/A';
+        const password = button?.dataset?.password || '';
+        const passwordHash = button?.dataset?.passwordHash || '';
+        const dateCreated = button?.dataset?.dateCreated || 'N/A';
+
+        // Populate the view modal with staff data passed directly
+        document.getElementById('viewLastName').value = lastName;
+        document.getElementById('viewFirstName').value = firstName;
+        document.getElementById('viewUsername').value = username;
+        document.getElementById('viewPassword').value = password || passwordHash || '••••••••';
+        document.getElementById('viewDateCreated').value = dateCreated;
+        
+        // Open the modal
+        openModal('viewStaffModal');
+    }
 
     function confirmDelete() {
+        // TODO: Hook up actual delete if needed; for now just close.
         closeModal('deleteModal');
+    }
+
+    function editStaff(id, lastName, firstName, username, dateCreated) {
+        // Populate edit form fields with the selected staff's data
+        document.getElementById('editLastName').value = lastName || '';
+        document.getElementById('editFirstName').value = firstName || '';
+        document.getElementById('editUsername').value = username || '';
+        document.getElementById('editPassword').value = '';
+        document.getElementById('editPasswordConfirm').value = '';
+        document.getElementById('editDateCreated').value = dateCreated || '';
+
+        // Point the form to the staff update route
+        const form = document.getElementById('editStaffForm');
+        form.action = `/admin/staffs/${id}`;
+
+        openModal('editStaffModal');
+    }
+
+    function togglePasswordVisibility(fieldId) {
+        const field = document.getElementById(fieldId);
+        const eyeOpen = document.getElementById(fieldId + '-eye-open');
+        const eyeClosed = document.getElementById(fieldId + '-eye-closed');
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            eyeOpen.classList.add('hidden');
+            eyeClosed.classList.remove('hidden');
+        } else {
+            field.type = 'password';
+            eyeOpen.classList.remove('hidden');
+            eyeClosed.classList.add('hidden');
+        }
     }
 </script>
 

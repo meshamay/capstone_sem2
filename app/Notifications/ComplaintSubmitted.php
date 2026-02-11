@@ -37,7 +37,8 @@ class ComplaintSubmitted extends Notification
         $transactionId = $this->complaint->transaction_no;
 
         return [
-            'type' => 'complaint_submitted',
+            'type' => 'complaint',
+            'category' => 'complaint_submitted',
             'title' => 'Complaint Filed',
             'message' => "Your complaint request {$transactionId} has been submitted successfully.",
             'link' => route('user.complaints.index'), 

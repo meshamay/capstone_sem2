@@ -1,35 +1,39 @@
 <div id="hero"
-    class="relative w-full h-[85vh] flex flex-col justify-center items-center bg-cover bg-center overflow-hidden"
-    style="background-image: url('{{ asset('https://scontent.fmnl4-4.fna.fbcdn.net/v/t1.15752-9/589857416_1407122071076659_2064279860799739426_n.png?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=kysV9d9OKk8Q7kNvwGSRiss&_nc_oc=AdlbyKrMcFioFAvZXlxAjTYCcfwIjH548cGAylXyPYQDUddxke-flTUtUft4z8CryQ8mr0K7VJCvw06xAewhG5XW&_nc_zt=23&_nc_ht=scontent.fmnl4-4.fna&oh=03_Q7cD4AFkKei0P4nRaorn_K1x7_25E_84KN7KjKu2wBurxBDI6Q&oe=6954B056') }}'); background-color: #333;">
+    class="relative w-full h-screen sm:h-[85vh] flex flex-col justify-center items-center overflow-hidden pt-16 sm:pt-20 md:pt-24"
+    style="background-image: url('{{ asset('images/Background_pic.png') }}'); background-size: cover; background-position: center 40%; background-repeat: no-repeat;">
 
+    <!-- Dark Overlay for better text readability -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0052CC]/80 via-[#1565C0]/80 to-[#0D47A1]/80"></div>
 
-    <div class="absolute inset-0 bg-black/25"></div>
+    <!-- Decorative Yellow Accent Bars -->
+    <div class="absolute top-0 left-0 right-0 h-2 bg-[#FFD700] z-10"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-2 bg-[#FFD700] z-10"></div>
+    
+    <!-- Yellow accent elements -->
+    <div class="hidden sm:block absolute top-20 right-10 w-40 h-40 bg-[#FFD700] rounded-lg opacity-10 blur-3xl"></div>
+    <div class="hidden sm:block absolute bottom-20 left-10 w-48 h-48 bg-[#FFD700] rounded-lg opacity-10 blur-3xl"></div>
 
+    <!-- Overlay for better text readability -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20"></div>
 
-    <div class="relative z-10 flex flex-col items-center w-full max-w-[90rem] px-4">
+    <div class="relative z-10 flex flex-col items-center justify-center w-full max-w-[90rem] px-4 text-center mt-0 sm:mt-28">
+        <!-- Main Heading with Color Accent -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black text-white mb-3 sm:mb-6 font-barlow tracking-tight leading-tight">
+            Welcome to <span class="text-[#FFD700]">Barangay Daang Bakal</span>
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="text-base sm:text-lg md:text-xl text-white/95 mb-8 sm:mb-10 max-w-3xl font-light leading-relaxed">
+            Your trusted source for <span class="text-[#FFD700] font-semibold">barangay services</span> and <span class="text-[#FFD700] font-semibold">community updates</span>
+        </p>
 
-
-        <h2 class="font-barlow text-white/90 text-3xl sm:text-4xl md:text-5xl lg:text-6xl
-           font-bold tracking-[0.15em] uppercase drop-shadow-md mb-10 leading-tight ml-28">
-            WELCOME TO
-        </h2>
-
-
-        <div class="w-full flex justify-end pt-25 mr-96">
-            <p class="font-sans text-white text-base sm:text-xl md:text-2xl font-normal tracking-wide drop-shadow-md">
-                We Serve and Protect.
-            </p>
-        </div>
-
-
-        <a href="{{ route('register') }}" class="group flex items-center gap-3 bg-[#A2C4D9C7] hover:bg-[#94B8CC] text-black
-                  px-8 py-4 rounded-md text-sm sm:text-base font-bold uppercase tracking-wider
-                  transition-all duration-200 hover:scale-105 shadow-xl backdrop-blur-sm mt-14">
-            <span>REGISTER TO ACCESS BARANGAY SERVICES</span>
-
-
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor" class="w-5 h-5 transition-transform group-hover:translate-x-1">
+        <!-- CTA Button with Modern Design -->
+        <a href="{{ route('register') }}" class="group inline-flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-[#FFD700] to-[#FFC107] hover:from-[#FFC107] hover:to-[#FFB300] text-white
+              px-5 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl text-xs sm:text-sm md:text-base font-extrabold tracking-wide mt-6 sm:mt-12 md:mt-44
+              transition-all duration-300 hover:scale-105 shadow-2xl hover:shadow-3xl backdrop-blur-sm border border-[#FFD700]/50 flex-wrap justify-center">
+            <span>Register to Access Services</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                stroke="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
             </svg>
         </a>

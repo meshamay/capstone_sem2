@@ -2,76 +2,120 @@
 
 @section('content')
 
-<main class="flex-1 p-11 fixed top-[60px] left-[250px] w-[calc(100vw-250px)] h-[calc(100vh-60px)] overflow-hidden bg-gray-100">
-  <h1 class="text-3xl font-bold mb-8">DASHBOARD</h1>
+<main class="flex-1 p-8 fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">DASHBOARD</h1>
+      <p class="text-gray-500 text-sm mt-1">Welcome back! Here's your system overview.</p>
+    </div>
+  </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
     
-    <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black">{{ $stats['totalUsers'] ?? 0 }}</p>
-      <p class="text-medium font-semibold text-black mt-1">TOTAL USERS</p>
+    <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg hover:border-blue-200 transition duration-300 ease-in-out">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">Total Users</p>
+          <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['totalUsers'] ?? 0 }}</p>
+        </div>
+        <div class="bg-blue-100 p-4 rounded-lg">
+          <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 6a3 3 0 11-6 0 3 3 0 016 0zM6 20h12a6 6 0 00-6-6 6 6 0 00-6 6z" />
+          </svg>
+        </div>
+      </div>
     </div>
 
-    <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black">{{ $stats['totalRequests'] ?? 0 }}</p>
-      <p class="text-medium font-semibold text-black mt-1">TOTAL DOCUMENT REQUESTS</p>
+    <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg hover:border-emerald-200 transition duration-300 ease-in-out">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">Document Requests</p>
+          <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['totalRequests'] ?? 0 }}</p>
+        </div>
+        <div class="bg-emerald-100 p-4 rounded-lg">
+          <svg class="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+      </div>
     </div>
 
-    <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black">{{ $stats['totalComplaints'] ?? 0 }}</p>
-      <p class="text-medium font-semibold text-black mt-1">TOTAL COMPLAINTS</p>
+    <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg hover:border-amber-200 transition duration-300 ease-in-out">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">Complaints</p>
+          <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['totalComplaints'] ?? 0 }}</p>
+        </div>
+        <div class="bg-amber-100 p-4 rounded-lg">
+          <svg class="h-8 w-8 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
     </div>
 
-    <div class="p-4 rounded-lg shadow-md" style="background-color: #EBF0F4;">
-      <p class="text-3xl font-bold text-black">{{ $stats['completed'] ?? 0 }}</p>
-      <p class="text-medium font-semibold text-black mt-1">COMPLETED TRANSACTIONS</p>
+    <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 hover:shadow-lg hover:border-green-200 transition duration-300 ease-in-out">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">Completed</p>
+          <p class="text-4xl font-bold text-gray-900 mt-2">{{ $stats['completed'] ?? 0 }}</p>
+        </div>
+        <div class="bg-green-100 p-4 rounded-lg">
+          <svg class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
 
-  {{-- SEARCH AND FILTERS (Visual Only for Dashboard) --}}
-  <div class="flex justify-between items-center mb-6">
-    <div class="flex items-center space-x-4">
-      <div class="relative">
-        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#00000080]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  {{-- SEARCH AND FILTERS --}}
+  <form method="GET" action="{{ route('admin.dashboard') }}" class="flex justify-between items-center mb-6 gap-4">
+    <div class="flex items-center gap-3 flex-1">
+      <div class="relative w-full max-w-md">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
-        <input type="text" placeholder="Search..." class="w-96 h-8 border border-gray-300 rounded-lg pl-10 pr-2 text-sm focus:outline-none" />
+        <input type="text" name="search" placeholder="Search transactions..." value="{{ request('search') }}" class="w-full h-10 border border-gray-200 rounded-lg pl-11 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition" />
       </div>
 
-      <div class="flex gap-2 w-fit">
-        <select class="h-8 px-3 text-sm focus:outline-none">
-          <option>TYPE</option>
-          <option>Document Request</option>
-          <option>Complaint</option>
-        </select>
-        <select class="h-8 px-3 text-sm focus:outline-none">
-          <option>STATUS</option>
-          <option>Pending</option>
-          <option>In Progress</option>
-          <option>Completed</option>
-        </select>
-      </div>
+      <select name="type" class="h-10 px-4 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition bg-white w-44" onchange="this.form.submit()">
+        <option value="">All Types</option>
+        <option value="Document Request" {{ request('type') == 'Document Request' ? 'selected' : '' }}>Document Request</option>
+        <option value="Complaint" {{ request('type') == 'Complaint' ? 'selected' : '' }}>Complaint</option>
+      </select>
+      <select name="status" class="h-10 px-4 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 transition bg-white w-40" onchange="this.form.submit()">
+        <option value="">All Status</option>
+        <option value="Pending" {{ request('status') == 'Pending' ? 'selected' : '' }}>Pending</option>
+        <option value="In Progress" {{ request('status') == 'In Progress' ? 'selected' : '' }}>In Progress</option>
+        <option value="Completed" {{ request('status') == 'Completed' ? 'selected' : '' }}>Completed</option>
+      </select>
     </div>
-  </div>
+  </form>
 
   {{-- TABLE (Live Transaction Data) --}}
-  <div class="bg-white shadow-md rounded-lg overflow-hidden h-[calc(100vh-380px)] overflow-y-auto">
-    <table class="table table-zebra w-full text-md">
-      <thead style="background-color: #134573; color: white; position: sticky; top: 0; z-index: 10;">
-        <tr class="text-sm whitespace-nowrap text-center">
-          <th class="py-2 px-4 border-b border-gray-200">TRANSACTION NO.</th>
-          <th class="py-2 px-4 border-b border-gray-200">LAST NAME</th>
-          <th class="py-2 px-4 border-b border-gray-200">FIRST NAME</th>
-          <th class="py-2 px-4 border-b border-gray-200">SERVICE TYPE</th>
-          <th class="py-2 px-4 border-b border-gray-200">DESCRIPTION</th>
-          <th class="py-2 px-4 border-b border-gray-200">DATE FILED</th>
-          <th class="py-2 px-4 border-b border-gray-200">DATE COMPLETED</th>
-          <th class="py-2 px-4 border-b border-gray-200">STATUS</th>
+  <div class="bg-white shadow-xl rounded-xl border border-gray-100 overflow-hidden">
+    {{-- Fixed Header --}}
+    <table class="w-full text-sm" style="table-layout: fixed;">
+      <thead style="background: linear-gradient(135deg, #134573 0%, #0d2d47 100%); color: white;" class="shadow-sm">
+        <tr class="text-xs font-semibold uppercase tracking-widest text-center">
+          <th class="py-5 px-6 w-1/8">Transaction No.</th>
+          <th class="py-5 px-6 w-1/8">Last Name</th>
+          <th class="py-5 px-6 w-1/8">First Name</th>
+          <th class="py-5 px-6 w-1/8">Service Type</th>
+          <th class="py-5 px-6 w-1/8">Description</th>
+          <th class="py-5 px-6 w-1/8">Date Filed</th>
+          <th class="py-5 px-6 w-1/8">Date Completed</th>
+          <th class="py-5 px-6 w-1/8 pr-14 text-center pl-16">Status</th>
         </tr>
       </thead>
-      <tbody>
+    </table>
+    {{-- Scrollable Body --}}
+    <div class="overflow-x-auto overflow-y-auto max-h-[360px]">
+      <table class="w-full text-sm" style="table-layout: fixed;">
+        <tbody class="divide-y divide-gray-100">
         
         @forelse ($transactions as $item)
             @php
@@ -86,43 +130,53 @@
                 $serviceType = $isDoc ? 'Document Request' : 'Complaint';
                 $description = $isDoc ? ($item->document_type ?? 'N/A') : ($item->complaint_type ?? 'N/A');
                 
-                // Status Color Logic
-                $statusColor = match($item->status) {
-                    'Pending' => 'bg-orange-200 text-orange-800',
-                    'In Progress' => 'bg-yellow-200 text-yellow-800',
-                    'Completed' => 'bg-green-200 text-green-800',
-                    default => 'bg-gray-200 text-gray-800'
+                // Status Color Logic (case-insensitive)
+                $statusLower = strtolower($item->status);
+                $statusColor = match($statusLower) {
+                    'pending' => 'bg-amber-100 text-amber-800 border border-amber-300',
+                    'in progress' => 'bg-blue-100 text-blue-800 border border-blue-300',
+                    'completed' => 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+                    default => 'bg-gray-100 text-gray-800 border border-gray-300'
                 };
+                // Normalize status display with proper capitalization
+                $statusDisplay = ucfirst(strtolower($item->status));
             @endphp
 
-            <tr class="text-[0.80rem] whitespace-nowrap hover:bg-gray-50">
-                <td class="py-2 px-4 text-center border-b border-gray-200">{{ $transNo }}</td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">{{ $user->last_name ?? 'N/A' }}</td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">{{ $user->first_name ?? 'N/A' }}</td>
-                <td class="py-2 px-4 text-center border-b border-gray-200 font-bold {{ $isDoc ? 'text-blue-600' : 'text-red-600' }}">
-                    {{ $serviceType }}
+            <tr class="hover:bg-blue-50/70 transition-colors duration-150 ease-in-out text-center">
+                <td class="py-5 px-6 w-1/8 font-semibold text-gray-900">{{ $transNo }}</td>
+                <td class="py-5 px-6 w-1/8 text-gray-700">{{ $user->last_name ?? 'N/A' }}</td>
+                <td class="py-5 px-6 w-1/8 text-gray-700">{{ $user->first_name ?? 'N/A' }}</td>
+                <td class="py-5 px-6 w-1/8">
+                    <span class="font-semibold text-sm {{ $isDoc ? 'text-blue-700' : 'text-red-700' }}">
+                        {{ $serviceType }}
+                    </span>
                 </td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">{{ $description }}</td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">{{ $item->created_at->format('d/m/Y') }}</td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">
-                    {{ $item->date_completed ? \Carbon\Carbon::parse($item->date_completed)->format('d/m/Y') : '--/--/----' }}
+                <td class="py-5 px-6 w-1/8 text-gray-600">{{ $description }}</td>
+                <td class="py-5 px-6 w-1/8 text-gray-600 text-sm">{{ $item->created_at->format('d/m/Y') }}</td>
+                <td class="py-5 px-6 w-1/8 text-gray-600 text-sm">
+                    {{ $item->date_completed ? \Carbon\Carbon::parse($item->date_completed)->format('d/m/Y') : '—' }}
                 </td>
-                <td class="py-2 px-4 text-center border-b border-gray-200">
-                    <span class="{{ $statusColor }} text-xs font-semibold px-3 py-1 rounded-full w-24 h-6 inline-flex items-center justify-center">
-                        {{ $item->status }}
+                <td class="py-5 px-6 w-1/8">
+                    <span class="{{ $statusColor }} text-xs font-bold px-3 py-2 rounded-full inline-block whitespace-nowrap shadow-sm">
+                        {{ $statusDisplay }}
                     </span>
                 </td>
             </tr>
         @empty
             <tr>
-                <td colspan="8" class="py-6 text-center text-gray-500">
-                    No recent transactions found.
+                <td colspan="8" class="py-16 text-center text-gray-400 text-sm">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <p class="font-medium">No transactions found</p>
+                    <p class="text-xs mt-1">Try adjusting your search filters</p>
                 </td>
             </tr>
         @endforelse
 
-      </tbody>
-    </table>
+        </tbody>
+      </table>
+    </div>
   </div>
 </main>
 

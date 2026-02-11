@@ -41,6 +41,10 @@ class DocumentManagementController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->filled('document_type')) {
+            $query->where('document_type', $request->document_type);
+        }
+
         $documentRequests = $query->latest()->paginate(10)->withQueryString();
 
         $totalRequests   = DocumentRequest::count();

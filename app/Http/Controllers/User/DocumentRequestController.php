@@ -22,20 +22,40 @@ class DocumentRequestController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
         $residentId = Auth::id();
 
-        // Fetch all requests for the current user, ordered by the most recent
-        $myRequests = DocumentRequest::where('resident_id', $residentId)
-                                     ->latest()
-                                     ->get();
+        // Get filter parameters
+        $search = $request->get('search');
+        $status = $request->get('status');
 
-        // 🚀 ALIGNMENT FIX: Status checks should be lowercase for consistency with DB constraint
+        // Build query
+        $query = DocumentRequest::where('resident_id', $residentId);
+
+        // Apply search filter
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('tracking_number', 'like', "%{$search}%")
+                  ->orWhere('document_type', 'like', "%{$search}%")
+                  ->orWhere('purpose', 'like', "%{$search}%");
+            });
+        }
+
+        // Apply status filter (case-insensitive)
+        if ($status) {
+            $query->whereRaw('LOWER(status) = ?', [strtolower($status)]);
+        }
+
+        // Fetch filtered requests
+        $myRequests = $query->latest()->get();
+
+        // Calculate stats from all requests (not filtered)
+        $allRequests = DocumentRequest::where('resident_id', $residentId)->get();
         $stats = [
-            'pending'    => $myRequests->where('status', 'pending')->count(),
-            'processing' => $myRequests->where('status', 'in progress')->count(),
-            'completed'  => $myRequests->where('status', 'completed')->count(),
+            'pending'    => $allRequests->where('status', 'pending')->count(),
+            'processing' => $allRequests->where('status', 'in progress')->count(),
+            'completed'  => $allRequests->where('status', 'completed')->count(),
         ];
 
         return view('user.document-requests.index', compact('myRequests', 'stats'));
@@ -49,87 +69,134 @@ class DocumentRequestController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Common Validation
-        $request->validate([
-            'document_type'         => 'required|string',
-            'length_of_residency'   => 'required|string|max:100', 
-            'valid_id_number'       => 'required|string|max:50',  
-            'registered_voter'      => 'required|string|in:Yes,No', 
-        ]);
+        $documentType = $request->input('document_type');
+
+        if (!$documentType) {
+            return response()->json([
+                'message' => 'Document type is required.',
+            ], 422);
+        }
 
         DB::beginTransaction();
 
         try {
-            // 2. Generate Tracking Number
             $trackingNumber = 'DOC-' . strtoupper(Str::random(8));
 
-            // 3. Create the Parent Entry
+            // Base payload for the parent record
             $docRequestData = [
-                'resident_id'           => Auth::id(),
-                'tracking_number'       => $trackingNumber,
-                'document_type'         => $request->document_type,
-                'purpose'               => $request->purpose ?? 'Request for ' . $request->document_type,
-                'status'                => 'pending', // 🚀 CRITICAL FIX: Changed to lowercase 'pending'
-                'date_requested'        => now(),
-                'length_of_residency'   => $request->input('length_of_residency'), 
-                'valid_id_number'       => $request->input('valid_id_number'),
-                'registered_voter'      => $request->input('registered_voter'),
+                'resident_id'     => Auth::id(),
+                'tracking_number' => $trackingNumber,
+                'document_type'   => $documentType,
+                'status'          => 'pending',
+                'date_requested'  => now(),
             ];
 
+            $childRelation = null;
+            $childData = [];
+
+            switch ($documentType) {
+                case 'Barangay Certificate':
+                case 'Barangay Clearance':
+                    $validated = $request->validate([
+                        'document_type'       => 'required|string',
+                        'length_of_residency' => 'required|string|max:100',
+                        'valid_id_number'     => 'required|string|max:50',
+                        'registered_voter'    => 'required|string|in:Yes,No',
+                        'purpose'             => 'required|string|max:255',
+                        'cedula_no'           => 'nullable|string|max:255',
+                        'is_voter'            => 'nullable|string',
+                    ]);
+
+                    $docRequestData = array_merge($docRequestData, [
+                        'length_of_residency' => $validated['length_of_residency'],
+                        'valid_id_number'     => $validated['valid_id_number'],
+                        'registered_voter'    => $validated['registered_voter'],
+                        'purpose'             => $validated['purpose'],
+                    ]);
+
+                    $childRelation = $documentType === 'Barangay Certificate' ? 'certificateData' : 'clearanceData';
+                    $childData = [
+                        'purpose'   => $validated['purpose'],
+                        'cedula_no' => $request->input('cedula_no'),
+                    ];
+                    break;
+
+                case 'Certificate of Indigency':
+                    $validated = $request->validate([
+                        'document_type'    => 'required|string',
+                        'purpose'          => 'required|string',
+                        'resident_years'   => 'required|string',
+                        'indigency_category' => 'nullable|string',
+                        'other_purpose'    => 'nullable|string',
+                        'proof_file'       => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+                    ]);
+
+                    $docRequestData = array_merge($docRequestData, [
+                        'length_of_residency' => $validated['resident_years'],
+                        'valid_id_number'     => 'N/A',
+                        'registered_voter'    => 'N/A',
+                        'purpose'             => $validated['purpose'],
+                    ]);
+
+                    if ($request->hasFile('proof_file')) {
+                        $request->file('proof_file')->store('documents', 'public');
+                    }
+
+                    $childRelation = 'indigencyData';
+                    $childData = [
+                        'purpose'           => $validated['purpose'],
+                        'resident_years'    => $validated['resident_years'],
+                        'indigency_category'=> $request->input('indigency_category'),
+                        'other_purpose'     => $request->input('other_purpose'),
+                    ];
+                    break;
+
+                case 'Certificate of Residency':
+                    $validated = $request->validate([
+                        'document_type'    => 'required|string',
+                        'resident_years'   => 'required|string',
+                        'civil_status'     => 'required|string',
+                        'citizenship'      => 'required|string',
+                        'purpose'          => 'required|string',
+                        'valid_id_number'  => 'required|string|max:50',
+                        'registered_voter' => 'required|string|in:Yes,No',
+                    ]);
+
+                    $docRequestData = array_merge($docRequestData, [
+                        'length_of_residency' => $validated['resident_years'],
+                        'valid_id_number'     => $validated['valid_id_number'],
+                        'registered_voter'    => $validated['registered_voter'],
+                        'purpose'             => $validated['purpose'],
+                    ]);
+
+                    $childRelation = 'residencyData';
+                    $childData = [
+                        'resident_years' => $validated['resident_years'],
+                        'civil_status'   => $validated['civil_status'],
+                        'citizenship'    => $validated['citizenship'],
+                        'purpose'        => $validated['purpose'],
+                    ];
+                    break;
+
+                default:
+                    return response()->json([
+                        'message' => 'Unsupported document type.',
+                    ], 422);
+            }
+
+            // Create the parent request now that validation passed
             $docRequest = DocumentRequest::create($docRequestData);
 
             // Log audit
             AuditLog::create([
                 'user_id' => Auth::id(),
                 'action' => 'Document Request Submitted',
-                'description' => $request->document_type,
+                'description' => $documentType,
             ]);
 
-            // 4. Switch Logic to save to the specific Child Table
-            switch ($request->document_type) {
-                
-                case 'Barangay Certificate':
-                case 'Barangay Clearance':
-                    $validated = $request->validate([
-                        'purpose'   => 'required|string|max:255',
-                        'cedula_no' => 'nullable|string|max:255', 
-                        'is_voter'  => 'nullable|string',
-                    ]);
-                    
-                    $relationship = ($request->document_type === 'Barangay Certificate') 
-                        ? 'certificateData' : 'clearanceData';
-                        
-                    unset($validated['is_voter']); 
-                    
-                    $docRequest->{$relationship}()->create($validated);
-                    break;
-
-                case 'Certificate of Indigency':
-                    $validated = $request->validate([
-                        'purpose'           => 'required|string',
-                        'resident_years'    => 'required|string', 
-                        'proof_file'        => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-                    ]);
-                    
-                    if ($request->hasFile('proof_file')) {
-                        $request->file('proof_file')->store('documents', 'public');
-                    }
-                    
-                    unset($validated['proof_file']);
-                    
-                    $docRequest->indigencyData()->create($validated);
-                    break;
-
-                case 'Certificate of Residency':
-                    $validated = $request->validate([
-                        'civil_status'      => 'required|string',
-                        'citizenship'       => 'required|string',
-                        'purpose'           => 'required|string',
-                        'resident_years'    => 'required|string', 
-                    ]);
-                    
-                    $docRequest->residencyData()->create($validated);
-                    break;
+            // Attach child record
+            if ($childRelation && !empty($childData)) {
+                $docRequest->{$childRelation}()->create($childData);
             }
             
             // 5. DISPATCH THE NOTIFICATION
@@ -138,7 +205,8 @@ class DocumentRequestController extends Controller
                 $user->notify(new DocumentRequestSubmitted($docRequest));
             }
 
-            // Notify admins
+            // Notify admins - Load the resident relationship
+            $docRequest->load('resident');
             $admins = User::whereIn('role', ['admin', 'super admin', 'super_admin'])
                           ->orWhereIn('user_type', ['admin', 'super admin', 'super_admin'])
                           ->get();

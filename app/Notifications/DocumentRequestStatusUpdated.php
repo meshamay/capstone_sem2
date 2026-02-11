@@ -30,7 +30,8 @@ class DocumentRequestStatusUpdated extends Notification
         $status = $this->documentRequest->status;
 
         return [
-            'type' => 'document_status_update',
+            'type' => 'document',
+            'category' => 'document_status_update',
             'title' => 'Request Status Update',
             'message' => "Your request {$transactionId} is now {$status}.",
             'link' => route('user.document-requests.index'),

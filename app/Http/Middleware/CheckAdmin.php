@@ -16,8 +16,8 @@ class CheckAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check()) {
-            $user = Auth::user();
+        if (Auth::guard('admin')->check()) {
+            $user = Auth::guard('admin')->user();
             
             
             $allowedTypes = ['admin', 'super admin', 'super_admin'];
