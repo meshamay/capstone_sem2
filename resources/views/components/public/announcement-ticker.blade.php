@@ -14,7 +14,7 @@
                     @endif
                 @empty
                     <span class="text-[#facc15] font-medium text-sm sm:text-base tracking-wide mx-4">
-                        No announcements at the moment.
+                        There are no announcements at the moment.
                     </span>
                 @endforelse
             </div>

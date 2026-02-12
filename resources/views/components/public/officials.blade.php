@@ -6,7 +6,7 @@
     
     <div class="max-w-7xl mx-auto relative z-10">
         <div class="text-center mb-8 sm:mb-12 md:mb-16 lg:mb-20">
-            <h2 class="font-barlow font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl uppercase tracking-tight text-[#0052CC] mb-3 sm:mb-4 md:mb-6">
+            <h2 class="font-sans font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#0052CC] mb-2 sm:mb-3 md:mb-4">
                 BARANGAY OFFICIALS
             </h2>
             <div class="w-16 sm:w-20 md:w-24 h-1 md:h-1.5 bg-gradient-to-r from-[#0052CC] via-[#1565C0] to-[#FFD700] mx-auto rounded-full"></div>
@@ -44,7 +44,7 @@
                                 </div>
                             </div>
                             <div class="text-center">
-                                <h3 class="font-barlow font-bold text-xs sm:text-base md:text-lg text-slate-900 uppercase leading-tight mb-2">
+                                <h3 class="font-sans font-bold text-xs sm:text-sm md:text-base text-slate-900 uppercase leading-tight mb-2">
                                     {{ $captain->first_name }} {{ $captain->middle_initial }}. {{ $captain->last_name }}
                                 </h3>
                                 <div class="inline-flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-0.5 md:py-1 bg-blue-50 rounded-full border border-blue-100">
@@ -79,7 +79,7 @@
                                             </div>
                                         </div>
                                         <div class="text-center">
-                                            <h3 class="font-barlow font-bold text-xs sm:text-base md:text-lg text-slate-900 uppercase leading-tight mb-2">
+                                            <h3 class="font-sans font-bold text-xs sm:text-sm md:text-base text-slate-900 uppercase leading-tight mb-2">
                                                 {{ $official->first_name }} {{ $official->middle_initial }}. {{ $official->last_name }}
                                             </h3>
                                             <div class="inline-flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-0.5 md:py-1 bg-blue-50 rounded-full border border-blue-100">

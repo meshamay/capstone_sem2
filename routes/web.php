@@ -34,7 +34,11 @@ use App\Http\Controllers\Admin\AdminProfileController;
 // ========================================================================
 Route::get('/', function () {
     return view('landing', [
-        'announcements' => Announcement::latest()->take(3)->get(),
+        'announcements' => Announcement::where('status', 'active')
+            ->where('end_date', '>=', now())
+            ->latest()
+            ->take(3)
+            ->get(),
         'officials' => BarangayOfficials::all()
     ]);
 })->name('landing');

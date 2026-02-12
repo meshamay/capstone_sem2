@@ -55,25 +55,48 @@
             </div>
         </div>
 
-        <!-- Awards Section -->
-        <div class="text-center mb-6 sm:mb-8">
-            <h3 class="font-barlow text-2xl sm:text-3xl md:text-4xl font-black text-[#0052CC] mb-3 sm:mb-4">Awards & Recognition</h3>
-            <div class="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#0052CC] to-[#FFD700] mx-auto rounded-full"></div>
+        <!-- Goals & Objectives Section -->
+        <div class="text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+            <h2 class="font-barlow text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-[#0052CC] mb-2 sm:mb-3 md:mb-4">
+                GOALS & OBJECTIVES
+            </h2>
+            <div class="w-16 sm:w-20 md:w-24 h-1 md:h-1.5 bg-gradient-to-r from-[#0052CC] via-[#1565C0] to-[#FFD700] mx-auto rounded-full"></div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 max-w-4xl mx-auto">
-            <!-- Nation Builders Award -->
-            <div class="overflow-hidden bg-slate-100">
-                <img src="{{ asset('images/Barangay Award.png') }}" 
-                     alt="Nation Builders Award" 
-                     class="w-full h-auto object-cover">
-            </div>
-
-            <!-- Barangay Captain Award -->
-            <div class="overflow-hidden bg-slate-100">
-                <img src="{{ asset('images/National_Award.png') }}" 
-                     alt="Barangay Captain Award" 
-                     class="w-full h-auto object-cover">
+        <div class="max-w-4xl mx-auto mb-8 sm:mb-10 md:mb-12 lg:mb-16">
+            <div class="bg-gradient-to-br from-blue-50 to-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-lg hover:shadow-2xl p-6 sm:p-8 md:p-10 border border-[#0052CC] transition-all duration-300">
+                <ul class="space-y-1 text-slate-700 text-sm sm:text-base md:text-lg leading-relaxed flex flex-col items-center">
+                    <li class="flex gap-3 items-center mb-0">
+                        <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Promote excellent performance in health and nutrition</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Promote adequate education for all</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Sustain economic livelihood projects</span>
+                    </li>
+                    <li class="flex gap-3 items-center">
+                        <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Commit and maintain peace and order and safety</span>
+                    </li>
+                    <li class="flex gap-3 items-center mb-2">
+                        <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Advocate in social, culture and environmental concerns</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>

@@ -90,7 +90,7 @@
                 <div class="p-6 text-center bg-white">
                     <!-- Icon -->
                     <div class="mx-auto mb-3 flex h-32 w-32 items-center justify-center">
-                        <img src="/images/RESIDENT CERTIFICATE.png" alt="Resident Certificate" class="h-28 w-28 object-contain" />
+                        <img src="/images/RESIDENT_CERTIFICATE .png" alt="Resident Certificate" class="h-28 w-28 object-contain" />
                     </div>
 
                     <!-- Title -->
