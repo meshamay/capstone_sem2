@@ -41,27 +41,29 @@
 
     <!-- TOP NAVBAR -->
     <nav id="top-navbar"
-         class="fixed top-0 left-0 w-full h-20 font-barlow bg-gradient-to-r from-[#134573] via-[#0f3a5f] to-[#0a2847]
-         text-white shadow-lg z-30 flex items-center justify-between px-6 border-b border-white/10">
+         class="fixed top-0 left-0 w-full h-16 sm:h-20 font-barlow bg-gradient-to-r from-[#134573] via-[#0f3a5f] to-[#0a2847]
+         text-white shadow-lg z-30 flex items-center justify-between px-3 sm:px-6 border-b border-white/10">
 
-        <div class="flex items-center gap-4">
-            <label for="sidebar-toggle" class="cursor-pointer md:hidden p-2 rounded-lg hover:bg-white/10 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
-                     viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </label>
+        <div class="flex items-center gap-2 sm:gap-4">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <label for="sidebar-toggle" class="cursor-pointer md:hidden p-2 rounded-lg hover:bg-white/10 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none"
+                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </label>
 
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mandaluyong_seal.svg/1024px-Mandaluyong_seal.svg.png"
-                 class="w-12 h-12 rounded-lg shadow-md">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mandaluyong_seal.svg/1024px-Mandaluyong_seal.svg.png"
+                     class="w-8 h-8 sm:w-12 sm:h-12 rounded-lg shadow-md">
 
-            <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa"
-                 class="w-12 h-12 rounded-full object-cover ring-2 ring-white/30 shadow-md">
+                <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                     class="w-8 h-8 sm:w-12 sm:h-12 rounded-full object-cover ring-2 ring-white/30 shadow-md">
 
-            <div>
-                <h1 class="text-lg font-bold bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">Barangay Daang Bakal</h1>
-                <p class="text-sm text-blue-100 font-medium">Mandaluyong City</p>
+                <div class="hidden sm:flex flex-col">
+                    <h1 class="font-poppins font-semibold text-[10px] sm:text-xs md:text-sm lg:text-base leading-tight tracking-wide !text-white">Barangay Daang Bakal</h1>
+                    <span class="font-poppins text-[8px] sm:text-[9px] md:text-xs lg:text-sm font-semibold !text-white">City of Mandaluyong</span>
+                </div>
             </div>
         </div>
 

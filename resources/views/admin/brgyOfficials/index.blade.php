@@ -27,7 +27,7 @@
 <main class="flex-1 p-8 fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
     <div class="flex items-center justify-between mb-8">
         <div>
-            <h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">BARANGAY OFFICIALS</h1>
+            <h1 class="text-4xl font-semibold font-poppins bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">BARANGAY OFFICIALS</h1>
             <p class="text-gray-500 text-sm mt-1">Manage and organize your barangay leadership records.</p>
         </div>
         <button onclick="openModal('addOfficialModal')" class="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-105">

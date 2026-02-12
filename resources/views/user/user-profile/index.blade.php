@@ -108,7 +108,7 @@
 
 <br>
 
-<main class="flex flex-col lg:flex-row justify-center items-center h-screen overflow-hidden px-4 sm:px-6 lg:px-8 py-4 sm:py-6 gap-8 text-[#1e2e3d] pt-20 sm:pt-24 lg:pt-28">
+<main class="flex flex-col lg:flex-row justify-center items-center min-h-screen overflow-hidden px-4 sm:px-6 lg:px-8 py-6 sm:py-8 gap-8 text-[#1e2e3d]">
 
     <section class="w-full max-w-4xl flex flex-col bg-white/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/60 p-6 sm:p-8 lg:p-10 hover:shadow-2xl transition-all duration-300 overflow-y-auto max-h-[calc(100vh-150px)]">
       <div class="flex flex-col lg:flex-row items-center gap-6 sm:gap-8 mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-gray-200/50">

@@ -6,7 +6,7 @@
     <div class="max-w-full">
     {{-- Page Header --}}
     <div class="mb-8">
-        <h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">Audit Logs</h1>
+        <h1 class="text-4xl font-semibold font-poppins bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">Audit Logs</h1>
         <p class="text-gray-600">Track and monitor all system activities and user actions</p>
     </div>
 

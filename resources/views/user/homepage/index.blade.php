@@ -6,18 +6,17 @@
         <div class="absolute top-0 right-0 -mt-20 -mr-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-72 h-72 bg-white/5 rounded-full blur-3xl"></div>
         <div class="relative p-4 sm:p-6 md:p-12">
-            <h1 class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 text-white">Welcome back, {{ $user->first_name }}! 👋</h1>
-            <p class="text-blue-100 text-sm sm:text-base md:text-lg leading-relaxed max-w-full font-medium overflow-hidden">
+            <h1 class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold font-poppins mb-3 sm:mb-4 text-white">Welcome back, {{ $user->first_name }}! 👋</h1>
+            <p class="text-blue-100 text-sm sm:text-base md:text-lg leading-relaxed max-w-full font-medium overflow-hidden font-poppins">
                 Access your barangay services quickly. Manage requests, file complaints, and view your history all in one place.
             </p>
 
             <br>
 
-            <div class="flex flex-wrap gap-3 sm:gap-4 md:gap-10 text-xs sm:text-sm font-semibold text-white inline-flex px-3 sm:px-5 md:px-7 py-3 sm:py-4 rounded-lg sm:rounded-xl shadow-lg backdrop-blur-md border border-white/30 bg-white/10">
+            <div class="flex flex-wrap gap-3 sm:gap-4 md:gap-10 text-xs sm:text-sm font-semibold text-white inline-flex px-3 sm:px-5 md:px-7 py-3 sm:py-4 rounded-lg sm:rounded-xl shadow-lg backdrop-blur-md border border-white/30 bg-white/10 font-poppins">
                 <div class="flex items-center gap-2">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd" d="M11.54 22.351l-5.225-5.225a3.125 3.125 0 010-4.418l5.225-5.225a3.125 3.125 0 014.418 0l5.225 5.225a3.125 3.125 0 010 4.418l-5.225 5.225a3.125 3.125 0 01-4.418 0z" clip-rule="evenodd" />
-                        <path d="M12 13a3 3 0 100-6 3 3 0 000 6z" />
+                        <path fill-rule="evenodd" d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" clip-rule="evenodd" />
                     </svg>
                     <span class="truncate max-w-[200px] sm:max-w-none">{{ $user->address ?? 'No address set' }}</span>
                 </div>
@@ -37,11 +36,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-4 sm:mt-6 md:mt-8">
 
         <div class="lg:col-span-2 space-y-4 mt-3 sm:mt-4 md:mt-6">
-            <div class="flex items-center justify-between mb-3 sm:mb-4 md:mb-5">
+            <div class="flex items-center justify-between mb-3 sm:mb-4 md:mb-5 font-poppins">
                 <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2">
                     <div class="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-md">
                         <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25v10.5a1.5 1.5 0 01-1.5 1.5h-12a1.5 1.5 0 01-1.5-1.5v-13.5A1.5 1.5 0 016 3.75h7.5l6 4.5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 3.75v4.5h4.5" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 12h7.5M8.25 15.75h6" />
                         </svg>
                     </div>
                     Recent Activity
@@ -136,7 +137,7 @@
         </div>
 
         <div class="space-y-4 sm:space-y-5 md:space-y-6">
-            <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2 sm:gap-3">
+            <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2 sm:gap-3 font-poppins">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-md">
                     <svg class="w-5 h-5 sm:w-5.5 sm:h-5.5 md:w-6 md:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />

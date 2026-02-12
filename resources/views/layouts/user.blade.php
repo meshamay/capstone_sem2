@@ -37,9 +37,9 @@
                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Mandaluyong_seal.svg/1024px-Mandaluyong_seal.svg.png" class="w-8 h-8 sm:w-12 sm:h-12">
                 <img src="https://tse2.mm.bing.net/th/id/OIP._bP7eQwOSrZjwv-doDDsWAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" class="w-8 h-8 sm:w-12 sm:h-12 rounded-full object-cover">
 
-                <div>
-                    <h1 class="text-xs sm:text-lg md:text-xl font-semibold leading-tight">Barangay Daang Bakal</h1>
-                    <p class="text-xs sm:text-base md:text-lg font-semibold leading-tight">Mandaluyong City</p>
+                <div class="hidden sm:flex flex-col">
+                    <h1 class="font-poppins font-semibold text-[10px] sm:text-xs md:text-sm lg:text-base leading-tight tracking-wide !text-white">Barangay Daang Bakal</h1>
+                    <span class="font-poppins text-[8px] sm:text-[9px] md:text-xs lg:text-sm font-semibold !text-white">City of Mandaluyong</span>
                 </div>
             </a>
         </div>

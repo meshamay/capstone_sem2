@@ -31,7 +31,7 @@
 <main class="flex-1 p-8 fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
 	<div class="flex items-center justify-between mb-8">
 		<div>
-			<h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">STAFF MANAGEMENT</h1>
+			<h1 class="text-4xl font-semibold font-poppins bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">STAFF MANAGEMENT</h1>
 			<p class="text-gray-500 text-sm mt-1">Manage and organize barangay staff members.</p>
 		</div>
 	</div>

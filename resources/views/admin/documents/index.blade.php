@@ -26,7 +26,7 @@
 <main class="flex-1 p-8 fixed top-[80px] left-[240px] w-[calc(100vw-240px)] h-[calc(100vh-80px)] overflow-y-auto bg-gradient-to-br from-gray-50 to-gray-100"> 
 	<div class="flex items-center justify-between mb-8">
 		<div>
-			<h1 class="text-4xl font-bold bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">DOCUMENT REQUEST</h1>
+			<h1 class="text-4xl font-semibold font-poppins bg-gradient-to-r from-[#134573] to-[#0f3a5f] bg-clip-text text-transparent">DOCUMENT REQUEST</h1>
 			<p class="text-gray-500 text-sm mt-1">Track and manage all resident document requests.</p>
 		</div>
 	</div>
@@ -39,9 +39,9 @@
 					<p class="text-gray-500 text-sm font-medium">Total Requests</p>
 					<p class="text-4xl font-bold text-gray-900 mt-2">{{ $totalRequests ?? 0 }}</p>
 				</div>
-				<div class="bg-blue-100 p-4 rounded-lg">
-					<svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+				<div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-xl shadow-sm">
+					<svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
 					</svg>
 				</div>
 			</div>
@@ -52,9 +52,9 @@
 					<p class="text-gray-500 text-sm font-medium">Pending</p>
 					<p class="text-4xl font-bold text-gray-900 mt-2">{{ $pendingCount ?? 0 }}</p>
 				</div>
-				<div class="bg-amber-100 p-4 rounded-lg">
-					<svg class="h-8 w-8 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+				<div class="bg-gradient-to-br from-amber-100 to-amber-200 p-4 rounded-xl shadow-sm">
+					<svg class="h-8 w-8 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
 					</svg>
 				</div>
 			</div>
@@ -65,9 +65,9 @@
 					<p class="text-gray-500 text-sm font-medium">In Progress</p>
 					<p class="text-4xl font-bold text-gray-900 mt-2">{{ $processingCount ?? 0 }}</p>
 				</div>
-				<div class="bg-blue-100 p-4 rounded-lg">
-					<svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2" />
+				<div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-xl shadow-sm">
+					<svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992m0 0V4.356m0 4.992l-3.181-3.182a7.5 7.5 0 10.14 10.568" />
 					</svg>
 				</div>
 			</div>
@@ -78,9 +78,9 @@
 					<p class="text-gray-500 text-sm font-medium">Completed</p>
 					<p class="text-4xl font-bold text-gray-900 mt-2">{{ $completedCount ?? 0 }}</p>
 				</div>
-				<div class="bg-emerald-100 p-4 rounded-lg">
-					<svg class="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+				<div class="bg-gradient-to-br from-emerald-100 to-emerald-200 p-4 rounded-xl shadow-sm">
+					<svg class="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
 					</svg>
 				</div>
 			</div>
